@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WSET2 WSET Maps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f3f2f5; --surface:#ffffff; --fg:#1d1a22; --muted:#6b6573; --line:#dcd8e1; --accent:#7a1f3d;
+  --display:"Gloock", Georgia, "Times New Roman", serif;
+  --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.back{color:var(--accent);text-decoration:none;font-size:.9rem}
+h1{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.2;margin:12px 0 4px}
+h2{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:24px 0 8px;color:var(--accent)}
+h3{font-size:1rem;margin:16px 0 8px}
+h3.submap{color:var(--accent);margin-top:24px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";font-size:1.1rem;line-height:1;color:var(--accent);transition:transform .15s;margin-top:16px}
+details[open]>summary::before{transform:rotate(90deg)}
+summary h2,summary h3{display:inline}
+summary h3{color:var(--accent)}
+details details{margin-left:24px}
+details details>summary::before{font-size:.9rem;margin-top:8px}
+.tools{display:flex;align-items:center;gap:8px;margin:16px 0 0}
+.filter{font:inherit;font-size:.85rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1 1 160px;max-width:280px}
+.filter:focus{outline:none;border-color:var(--accent)}
+.fwrap{position:relative;display:flex;flex:1 1 160px;max-width:280px}
+.fwrap .filter{flex:1 1 auto;max-width:none;min-width:0;padding-right:30px}
+@media (hover:none) and (pointer:coarse){.filter::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}}
+@media not ((hover:none) and (pointer:coarse)){.fclear{display:none !important}.fwrap .filter{padding-right:10px}}
+.fclear{position:absolute;right:2px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font:inherit;font-size:1.1rem;line-height:1;padding:4px 8px;cursor:pointer}
+.fclear:hover{color:var(--accent)}
+.filter:placeholder-shown+.fclear{display:none}
+.count{font-size:.8rem;color:var(--muted)}
+[hidden]{display:none !important}
+mark.hl{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.book{margin:6px 0 0;display:flex;flex-direction:column;gap:2px}
+.book .grapes{font-weight:600;color:var(--accent);color:color-mix(in srgb,var(--fg) 50%,var(--accent))}
+.book .regions{font-size:.85rem;color:var(--muted);list-style:none;margin:0;padding:0}
+.book .regions li{margin:1px 0}
+.book .regions .group{color:var(--fg);font-weight:600}
+figure{margin:12px 0 0}
+figure>a{display:block}
+figcaption a{color:var(--accent)}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:6px}
+/* Full-size viewer */
+dialog.zoom{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto}
+dialog.zoom::backdrop{background:rgba(0,0,0,.85)}
+dialog.zoom img{display:block;max-width:none;margin:auto;cursor:zoom-out}
+dialog.zoom .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.6);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="index.html">← WSET2 Study</a>
+
+<h1>WSET Maps</h1>
+<div class="tools"><input type="search" class="filter" placeholder="Filter sections…" aria-label="Filter sections"><span class="count"></span></div>
+
+<details>
+<summary><h2>Australia</h2></summary>
+
+<details>
+<summary><h3>Australia</h3></summary>
+<figure>
+<a href="images/wset-australia.png" class="zoomable"><img src="images/wset-australia.png" alt="Map of Australia wine regions with their grapes: Margaret River (Cabernet Sauvignon, Merlot, Chardonnay, Sauvignon Blanc) south of Perth; South Eastern Australia (Shiraz, Chardonnay) covering South Australia, New South Wales, Victoria and Tasmania. States and territories: Western Australia, Northern Territory, Queensland, South Australia, New South Wales, Victoria, Tasmania. Also Darwin, Brisbane, Sydney, Adelaide, Melbourne, Hobart, Perth, Indian Ocean, Coral Sea and Tasman Sea; latitudes 10°S to 40°S; altitude shading from 0–200 m to 2000+ m" loading="lazy"></a>
+<figcaption>Australia wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><h3>South Eastern Australia</h3></summary>
+<figure>
+<a href="images/wset-south-eastern-australia.png" class="zoomable"><img src="images/wset-south-eastern-australia.png" alt="Map of South Eastern Australia wine regions with their grapes: in South Australia, Clare Valley (Riesling), Eden Valley (Riesling), Barossa Valley (Shiraz, Grenache, Semillon), Adelaide Hills (Chardonnay, Sauvignon Blanc), McLaren Vale (Grenache) near Adelaide, and Coonawarra (Cabernet Sauvignon); in New South Wales, Hunter Valley (Semillon, Shiraz) on the R. Hunter; in Victoria, Yarra Valley (Pinot Noir, Chardonnay) and Mornington Peninsula (Pinot Noir) near Melbourne. Also Sydney, Canberra, Kangaroo I., King I., Furneaux Group, Bass Strait, R. Darling, R. Lachlan, R. Murrumbidgee, R. Murray, Southern Ocean and Tasman Sea; latitudes 35°S and 40°S; altitude shading from 0 m to 2000+ m" loading="lazy"></a>
+<figcaption>South Eastern Australia wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+
+<details>
+<summary><h2>Chile</h2></summary>
+
+<details>
+<summary><h3>Chile</h3></summary>
+<figure>
+<a href="images/wset-chile.png" class="zoomable"><img src="images/wset-chile.png" alt="Map of Chile wine regions with their grapes: Casablanca Valley (Pinot Noir, Chardonnay, Sauvignon Blanc); Maipo Valley (Cabernet Sauvignon) near Santiago; Colchagua Valley (Cabernet Sauvignon); Central Valley (Cabernet Sauvignon, Merlot, Carmenère, Chardonnay). Also the Andes, Argentina and the Pacific Ocean; latitudes 30° to 38° south; altitude shading from 0–200 m to 6000+ m" loading="lazy"></a>
+<figcaption>Chile wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+
+<details>
+<summary><h2>France</h2></summary>
+
+<details>
+<summary><h3>France</h3></summary>
+<figure>
+<a href="images/wset-france.png" class="zoomable"><img src="images/wset-france.png" alt="Map of France wine regions with their grapes: Champagne (Pinot Noir, Chardonnay, Meunier) near Reims and Troyes; Alsace (Riesling, Pinot Gris, Gewurztraminer) near Strasbourg on the R. Rhine; Loire Valley (Sauvignon Blanc, Chenin Blanc) along the R. Loire; Burgundy (Pinot Noir, Chardonnay) near Dijon; Beaujolais (Gamay) near Lyon; Northern Rhône (Syrah, Viognier) near Valence on the R. Rhône; Southern Rhône (Grenache); Provence (Grenache) near Marseille; Languedoc-Roussillon (Cabernet Sauvignon, Merlot, Syrah, Grenache, Chardonnay, Sauvignon Blanc); Bordeaux (Cabernet Sauvignon, Merlot, Semillon) on the R. Garonne. Also Paris, Lille, R. Seine, Massif Central, Alps, Pyrenees, English Channel, Bay of Biscay, Mediterranean Sea, and Belgium, Luxembourg, Germany, Switzerland, Italy and Spain; latitudes 42°N to 50°N; altitude shading from 0–200 m to 4000+ m" loading="lazy"></a>
+<figcaption>France wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+
+
+<details>
+<summary><h2>Germany and France</h2></summary>
+
+<details>
+<summary><h3>Germany and France</h3></summary>
+<figure>
+<a href="images/wset-germany-france.png" class="zoomable"><img src="images/wset-germany-france.png" alt="Map of Germany and France (Alsace) wine regions with their grapes: Mosel (Riesling) along the R. Mosel and R. Saar; Rheingau (Riesling) on the R. Rhein near Frankfurt; Pfalz (Riesling) near Mannheim; Alsace (Riesling, Pinot Gris, Gewurztraminer) near Strasbourg and Colmar. Also Hamburg, Berlin, Stuttgart, Bodensee, Alps, North Sea, Baltic Sea, and Denmark, Poland, Netherlands, Belgium, Luxembourg, France, Czech Republic, Austria, Switzerland, Slovenia, Croatia and Italy; latitude 50°N; altitude shading from 0–200 m to 4000+ m" loading="lazy"></a>
+<figcaption>Germany and Alsace wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+
+<details>
+<summary><h2>Italy</h2></summary>
+
+<details>
+<summary><h3>Italy</h3></summary>
+<figure>
+<a href="images/wset-italy.png" class="zoomable"><img src="images/wset-italy.png" alt="Map of Italy wine regions with their grapes: Barbera d'Asti (Barbera), Barolo (Nebbiolo), Barbaresco (Nebbiolo), Asti (Moscato) and Gavi (Cortese) near Turin and Genova; Veneto (Pinot Grigio), Prosecco (Glera), Valpolicella (Corvina) and Soave (Garganega) near Venice; Chianti (Sangiovese) near Florence; Brunello di Montalcino (Sangiovese); Verdicchio dei Castelli di Jesi (Verdicchio); Montepulciano d'Abruzzo (Montepulciano); Puglia (Primitivo); Fiano di Avellino (Fiano) near Naples. Also Milan, Rome, Palermo, Alps, Adriatic Sea, Tyrrhenian Sea, and France, Switzerland, Austria, Slovenia, Croatia, Bosnia-Herzegovina, Algeria and Tunisia; latitudes 40°N and 45°N; altitude shading from 0–200 m to 1500+ m" loading="lazy"></a>
+<figcaption>Italy wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+
+<details>
+<summary><h2>New Zealand</h2></summary>
+
+<details>
+<summary><h3>New Zealand</h3></summary>
+<figure>
+<a href="images/wset-new-zealand.png" class="zoomable"><img src="images/wset-new-zealand.png" alt="Map of New Zealand wine regions with their grapes: on the North Island, Hawke's Bay (Cabernet Sauvignon, Merlot, Chardonnay) and Martinborough (Pinot Noir); on the South Island, Marlborough (Pinot Noir, Chardonnay, Sauvignon Blanc) and Central Otago (Pinot Noir). Also Auckland, Christchurch, Southern Alps, Tasman Sea and Pacific Ocean; latitudes 35°S to 45°S; altitude shading from 0–200 m to 2000+ m" loading="lazy"></a>
+<figcaption>New Zealand wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+
+<details>
+<summary><h2>South Africa</h2></summary>
+
+<details>
+<summary><h3>Western Cape</h3></summary>
+<figure>
+<a href="images/wset-western-cape.png" class="zoomable"><img src="images/wset-western-cape.png" alt="Map of the Western Cape wine regions, South Africa, with their grapes: Western Cape (Chardonnay, Pinotage, Chenin Blanc); Constantia (Sauvignon Blanc) near Cape Town; Stellenbosch (Cabernet Sauvignon, Merlot); Elgin (Sauvignon Blanc); Walker Bay (Pinot Noir, Chardonnay). Also Republic of South Africa, Atlantic Ocean and Indian Ocean; latitudes 32°S and 34°S; altitude shading from 0 m to 2000+ m" loading="lazy"></a>
+<figcaption>Western Cape wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+
+<details>
+<summary><h2>Spain and Portugal</h2></summary>
+
+<details>
+<summary><h3>Spain and Portugal</h3></summary>
+<figure>
+<a href="images/wset-spain-portugal.png" class="zoomable"><img src="images/wset-spain-portugal.png" alt="Map of Spain and Portugal wine regions with their grapes: Rías Baixas (Albariño) near Vigo and A Coruña on the R. Miño; Navarra (Garnacha) near Pamplona; Rioja (Tempranillo, Garnacha) on the R. Ebro; Ribera del Duero (Tempranillo) on the R. Duero near Valladolid; Catalunya (Tempranillo) and Priorat (Garnacha) near Barcelona; Port on the R. Douro near Porto; Jerez near Cádiz and Sevilla. Also Santander, León, Zaragoza, Madrid, Valencia, Alicante, Palma, Málaga, Badajoz, Lisbon, Faro, Andorra, R. Minho, R. Tejo / R. Tajo, R. Guadiana, R. Júcar, R. Guadalquivir, Cordillera Cantábrica, Pyrenees, Sierra de Gredos, Sierra de Gúdar, Sierra Nevada, Bay of Biscay, Atlantic Ocean, Mediterranean Sea, France and Morocco; latitudes 36°N to 44°N; altitude shading from 0–200 m to 2000+ m" loading="lazy"></a>
+<figcaption>Spain and Portugal wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+
+<details>
+<summary><h2>USA</h2></summary>
+
+<details>
+<summary><h3>California</h3></summary>
+<figure>
+<a href="images/wset-california.png" class="zoomable"><img src="images/wset-california.png" alt="Map of California wine regions with their grapes: Sonoma (Cabernet Sauvignon, Merlot, Pinot Noir, Chardonnay); Napa (Cabernet Sauvignon, Merlot, Chardonnay, Sauvignon Blanc); Los Carneros (Pinot Noir, Chardonnay); California (Cabernet Sauvignon, Merlot, Chardonnay, Zinfandel); Santa Barbara County (Pinot Noir, Chardonnay). Also San Francisco, Los Angeles, Coast Ranges, Sacramento Valley, San Joaquin Valley, Sierra Nevada, Nevada and the Pacific Ocean; latitudes 36°N to 40°N; altitude shading from 0–100 m to 4000+ m" loading="lazy"></a>
+<figcaption>California wine regions and their grapes. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+</main>
+<dialog class="zoom" aria-label="Full-size map"><button type="button" class="close" aria-label="Close">×</button><img alt=""></dialog>
+<script>
+// Alt-click any section heading to expand/collapse all sections
+document.querySelectorAll('details>summary').forEach(s=>s.addEventListener('click',e=>{
+  if(!e.altKey)return;
+  e.preventDefault();
+  const open=!s.parentElement.open;
+  document.querySelectorAll('details').forEach(d=>d.open=open);
+}));
+// Clear (×) button inside each filter box (iOS Safari doesn't show its own)
+document.querySelectorAll('input.filter').forEach(f=>{
+  const w=document.createElement('span'), b=document.createElement('button');
+  w.className='fwrap'; f.before(w); w.append(f, b);
+  b.type='button'; b.className='fclear'; b.setAttribute('aria-label','Clear filter'); b.textContent='×';
+  b.addEventListener('click',()=>{f.value=''; f.dispatchEvent(new Event('input')); f.focus();});
+});
+// Section filter: shows sections whose name matches (with everything inside them),
+// plus the parent sections on the way down, opened (ignores case and accents)
+const fold=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const filter=document.querySelector('input.filter'), count=document.querySelector('.tools .count');
+const kids=d=>[...d.children].filter(c=>c.tagName==='DETAILS');
+const tops=[...document.querySelectorAll('main>details')];
+const all=[...document.querySelectorAll('main details')];
+const norm=x=>fold(x).replace(/\s+/g,' ');
+// A section's content split into maps: what comes before the first map heading, then one unit per h3.submap
+// Each unit's searchable text: its heading, grapes/regions list and the map image labels (alt text)
+const units=d=>{const u=[[]]; for(const c of d.children){if(c.tagName==='SUMMARY'||c.tagName==='DETAILS')continue; if(c.matches('h3.submap'))u.push([]); u[u.length-1].push(c)}
+  return u.filter(x=>x.length).map(els=>({els,t:els.map(e=>norm(e.textContent+' '+[...e.querySelectorAll('img')].map(i=>i.alt).join(' ')))}))};
+// Highlight matches in section names, map headings and grape/region lists (map image labels can't be highlighted)
+const clearMarks=()=>{const ps=new Set(); document.querySelectorAll('main mark.hl').forEach(m=>{ps.add(m.parentNode); m.replaceWith(m.textContent)}); ps.forEach(p=>p.normalize())};
+const highlight=terms=>{
+  document.querySelectorAll('main summary, main h3.submap, main .book').forEach(root=>{
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(n=>{
+      // Folded text with a map back to positions in the original (accents can change length)
+      let ft='', map=[]; [...n.data].forEach((c,i)=>{const f=fold(c); for(const _ of f){ft+=_; map.push(i)}});
+      const hits=[]; terms.forEach(t=>{let i=ft.indexOf(t); while(i>=0){hits.push([map[i],map[i+t.length-1]+1]); i=ft.indexOf(t,i+t.length)}});
+      if(!hits.length)return;
+      hits.sort((a,b)=>a[0]-b[0]); const merged=[]; hits.forEach(h=>{const l=merged[merged.length-1]; if(l&&h[0]<=l[1])l[1]=Math.max(l[1],h[1]); else merged.push([...h])});
+      const chars=[...n.data], frag=document.createDocumentFragment(); let pos=0;
+      merged.forEach(([s,e])=>{frag.append(chars.slice(pos,s).join('')); const m=document.createElement('mark'); m.className='hl'; m.textContent=chars.slice(s,e).join(''); frag.append(m); pos=e});
+      frag.append(chars.slice(pos).join('')); n.replaceWith(frag);
+    });
+  });
+};
+let saved=null; // open/closed state from before filtering, restored when the filter is cleared
+filter.addEventListener('input',()=>{
+  clearMarks();
+  // Each comma-separated phrase must appear as typed within the section name or its book reference
+  const terms=fold(filter.value).split(',').map(w=>w.trim().replace(/\s+/g,' ')).filter(Boolean);
+  if(terms.length&&!saved)saved=all.map(d=>d.open);
+  if(!terms.length&&saved){all.forEach((d,i)=>{d.open=saved[i];d.hidden=false;units(d).forEach(u=>u.els.forEach(e=>e.hidden=false));});saved=null;count.textContent='';return;}
+  let hits=0;
+  const walk=(d,inherited)=>{
+    const name=norm(d.querySelector(':scope>summary').textContent), us=units(d);
+    const nameHit=terms.length>0&&terms.every(w=>name.includes(w));
+    // Maps inside the section that match on their own (name, grapes/regions list or map labels)
+    let hitUnits=terms.length&&!nameHit&&!inherited?us.filter(u=>terms.every(w=>name.includes(w)||u.t.some(p=>p.includes(w)))):[];
+    // If a specific map matches, drop the section overview (its list names everything, so it would push the match down)
+    const isSub=u=>u.els[0].matches('h3.submap');
+    if(hitUnits.some(isSub))hitUnits=hitUnits.filter(isSub);
+    const own=nameHit||hitUnits.length>0;
+    hits+=nameHit?1:hitUnits.length;
+    us.forEach(u=>u.els.forEach(e=>e.hidden=hitUnits.length>0&&!hitUnits.includes(u)));
+    let below=false;
+    for(const k of kids(d))below=walk(k,inherited||nameHit)||below;
+    const show=!terms.length||inherited||own||below;
+    d.hidden=!show;
+    if(terms.length&&(own||below))d.open=true;
+    return own||below;
+  };
+  tops.forEach(d=>walk(d,false));
+  if(terms.length)highlight(terms);
+  count.textContent=terms.length?`${hits} match${hits===1?'':'es'}`:'';
+});
+// Full-size viewer: opens in-page; close with ×, Escape, or a click on the map or backdrop
+const dlg=document.querySelector('dialog.zoom'), big=dlg.querySelector('img');
+document.querySelectorAll('a.zoomable').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const img=a.querySelector('img');
+  big.src=a.href; big.alt=img.alt;
+  dlg.showModal(); dlg.scrollTo(0,0);
+}));
+dlg.addEventListener('click',()=>dlg.close());
+</script>
+</body>
+</html>
