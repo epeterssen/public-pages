@@ -6,6 +6,7 @@
 <title>WSET2 Regions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="slider.css">
 <style>
 :root{
   --bg:#f3f2f5; --surface:#ffffff; --fg:#1d1a22; --muted:#6b6573; --line:#dcd8e1; --accent:#7a1f3d;
@@ -75,16 +76,10 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 .sortable thead th[aria-sort="ascending"]::after{content:"▲"}
 .sortable thead th[aria-sort="descending"]::after{content:"▼"}
 /* Country chips (page-level): filter Variety by Region and Region by Variety; same look as the test chips */
-.cchips{display:flex;flex-wrap:nowrap;gap:4px;margin:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.cchips::-webkit-scrollbar{display:none}
+.cchips{margin:0}   /* slider rules: slider.css */
 /* Tables still scroll sideways, but without a visible scrollbar (this page only) */
 .scroll{scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
-@media (pointer:fine){.cchips{cursor:grab}.cchips.drag,.cchips.drag .chip{cursor:grabbing;user-select:none}}
-/* One row that slides sideways; fades at an edge only while more chips are hidden that way */
-.cchips.more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
-.cchips.more-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent)}
-.cchips.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:2px 9px;font:500 .75rem var(--body);line-height:1.4;cursor:pointer;flex:none;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -112,6 +107,7 @@ tr.cx{display:none}
 @media (max-width:480px){.gtools .fwrap{flex-basis:96px}}
 .scount{font-family:var(--body);font-size:.85rem;color:var(--muted);font-weight:400}
 </style>
+<script src="slider.js"></script>
 </head>
 <body>
 <main class="wrap">
@@ -701,7 +697,9 @@ openHash(); addEventListener("hashchange",openHash);
   const CS=[]; [tabs[1],...tabs.filter((t,i)=>i!==1)].forEach(t=>{for(const r of t.tb.rows){const c=cOf(r,t.col); if(!CS.includes(c))CS.push(c)}});
   let sel=new Set(CS), terms=[];
   // Remember the chosen countries in this browser
-  try{const p=JSON.parse(store.get("regionsCountries")||"null"); if(Array.isArray(p))sel=new Set(p.filter(c=>CS.includes(c)));}catch(e){}
+  // Shared with the select tests (slider.js); falls back to this page's old setting
+  const saved=sharedCountries.load(CS); if(saved)sel=saved;
+  else try{const p=JSON.parse(store.get("regionsCountries")||"null"); if(Array.isArray(p))sel=new Set(p.filter(c=>CS.includes(c)));}catch(e){}
   // Which table is showing (a section id). Remembered per browser; first visit shows Variety by Region;
   // a #section link (e.g. variety.html#climate) shows that table.
   const hashView=()=>{const id=location.hash.slice(1); return tabs.some(t=>t.id===id)?id:null};
@@ -754,20 +752,7 @@ openHash(); addEventListener("hashchange",openHash);
   }
   addEventListener("hashchange",()=>{const v=hashView(); if(v){view=v; show()}});
 
-  // One-line slider behaviour shared by the chip row and the tab row
-  function slider(el){
-    const edges=()=>{el.classList.toggle("more-l",el.scrollLeft>2);el.classList.toggle("more-r",el.scrollLeft+el.clientWidth<el.scrollWidth-2)};
-    el.addEventListener("scroll",edges,{passive:true}); addEventListener("resize",edges);
-    // A vertical mouse wheel scrolls the row sideways
-    el.addEventListener("wheel",e=>{if(el.scrollWidth<=el.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return; e.preventDefault(); el.scrollLeft+=e.deltaY},{passive:false});
-    // Mouse: press and drag the row sideways; a drag is not a tap
-    let down=null, moved=false;
-    el.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||el.scrollWidth<=el.clientWidth)return; down={x:e.clientX,l:el.scrollLeft}; moved=false});
-    addEventListener("pointermove",e=>{if(!down)return; const dx=e.clientX-down.x; if(!moved&&Math.abs(dx)<5)return; moved=true; el.classList.add("drag"); el.scrollLeft=down.l-dx});
-    addEventListener("pointerup",()=>{down=null; el.classList.remove("drag")});
-    el.addEventListener("click",e=>{if(moved){e.stopPropagation(); e.preventDefault(); moved=false}},true);
-    return edges;
-  }
+  // slider(): in slider.js
   // Redraw a slider's buttons without losing its scroll position
   const redraw=(el,edges,items)=>{const x=el.scrollLeft; el.innerHTML=""; items.forEach(b=>el.appendChild(b)); el.scrollLeft=x; edges()};
 
@@ -779,7 +764,7 @@ openHash(); addEventListener("hashchange",openHash);
       const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=l;
       b.setAttribute("aria-pressed",String(v!=="all"&&sel.has(v)));
       b.title=v==="all"?(full?"Clear all countries":"Select all countries"):"Tap to add or remove "+v;
-      b.onclick=()=>{ if(v==="all")sel=full?new Set():new Set(CS); else sel.has(v)?sel.delete(v):sel.add(v); store.set("regionsCountries",JSON.stringify([...sel])); apply(); draw(); };
+      b.onclick=()=>{ if(v==="all")sel=full?new Set():new Set(CS); else sel.has(v)?sel.delete(v):sel.add(v); sharedCountries.save(sel,CS); apply(); draw(); };
       return b;
     }));
   }

@@ -1,0 +1,9 @@
+/* Shared one-row chip slider (Regions page, Given Variety, Given Region). Loaded before each page's own <style>, so page rules can override it. */
+.cchips{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.cchips::-webkit-scrollbar{display:none}
+.cchips .chip{flex:none;white-space:nowrap}
+@media (pointer:fine){.cchips{cursor:grab}.cchips.drag,.cchips.drag .chip{cursor:grabbing;user-select:none}}
+/* Fade an edge only while more chips are hidden that way */
+.cchips.more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+.cchips.more-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent)}
+.cchips.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
