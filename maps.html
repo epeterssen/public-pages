@@ -31,7 +31,7 @@ summary h2,summary h3{display:inline}
 summary h3{color:var(--accent)}
 details details{margin-left:24px}
 details details>summary::before{font-size:.9rem;margin-top:8px}
-.tools{display:flex;align-items:center;gap:8px;margin:16px 0 0}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0}
 .filter{font:inherit;font-size:.85rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1 1 160px;max-width:280px}
 .filter:focus{outline:none;border-color:var(--accent)}
 .fwrap{position:relative;display:flex;flex:1 1 160px;max-width:280px}
@@ -42,6 +42,14 @@ details details>summary::before{font-size:.9rem;margin-top:8px}
 .fclear:hover{color:var(--accent)}
 .filter:placeholder-shown+.fclear{display:none}
 .count{font-size:.8rem;color:var(--muted)}
+/* No visible page scrollbar (the page still scrolls by wheel, trackpad, touch and keys) */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+/* Expand/collapse every section: the section triangle, pointing down while all are open */
+.xall{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:6px;padding:3px 9px;font:inherit;font-size:.85rem;line-height:1.4;cursor:pointer}
+.xall:hover{border-color:var(--accent)}
+.xall::before{content:"▶";display:inline-block;margin-right:6px;transition:transform .15s}
+.xall[aria-expanded="true"]::before{transform:rotate(90deg)}
 [hidden]{display:none !important}
 mark.hl{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:2px;padding:0 1px}
 .book{margin:6px 0 0;display:flex;flex-direction:column;gap:2px}
@@ -66,7 +74,7 @@ dialog.zoom .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));rig
 <a class="back" href="index.html">← WSET2 Study</a>
 
 <h1>Maps</h1>
-<div class="tools"><input type="search" class="filter" placeholder="Filter sections…" aria-label="Filter sections"><span class="count"></span></div>
+<div class="tools"><input type="search" class="filter" placeholder="Filter sections…" aria-label="Filter sections"><button type="button" class="xall" aria-expanded="false" title="Expand all countries" aria-label="Expand all countries">Countries</button><span class="count"></span></div>
 
 <details>
 <summary><h2>Argentina</h2></summary>
@@ -473,6 +481,16 @@ document.querySelectorAll('details>summary').forEach(s=>s.addEventListener('clic
   const open=!s.parentElement.open;
   document.querySelectorAll('details').forEach(d=>d.open=open);
 }));
+// Buttons next to the filter: each expands its group of sections, or collapses them once they are all open.
+// "Countries" (no data-sec): every section outside the top-level ones marked data-noxall (Varieties, Process).
+// A button with data-sec="id": that section and every section inside it.
+document.querySelectorAll('.xall').forEach(b=>{
+  const name=b.dataset.sec?'of '+b.textContent.trim():b.textContent.trim().toLowerCase(), top=b.dataset.sec&&document.getElementById(b.dataset.sec);
+  const secs=top?[top,...top.querySelectorAll('details')]:[...document.querySelectorAll('main details')].filter(d=>!d.closest('[data-noxall]'));
+  const sync=()=>{const open=secs.every(d=>d.open); b.setAttribute('aria-expanded',open); b.title=(open?'Collapse all ':'Expand all ')+name; b.setAttribute('aria-label',b.title)};
+  b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true'; secs.forEach(d=>d.open=open); sync()});
+  secs.forEach(d=>d.addEventListener('toggle',sync)); sync();
+});
 // Clear (×) button inside each filter box (iOS Safari doesn't show its own)
 document.querySelectorAll('input.filter').forEach(f=>{
   const w=document.createElement('span'), b=document.createElement('button');
