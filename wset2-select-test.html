@@ -278,9 +278,9 @@ const QR=[
 // Mode from the address: ?by=region shows a region and asks for its grapes; otherwise a grape and asks for its regions
 const BY=new URLSearchParams(location.search).get("by")==="region"?"region":"variety";
 const M={
-  variety:{Q:QV,title:"Given Variety",tag:"Variety",ask:(n,c)=>`Which regions${c?" in "+c:""} is ${n} noted for?`,
+  variety:{Q:QV,title:"By Variety",tag:"Variety",ask:(n,c)=>`Which regions${c?" in "+c:""} is ${n} noted for?`,
     intro:"A grape is shown; select every region it is noted for. 1–4 of the 4 options are right. Tap countries to combine them."},
-  region:{Q:QR,title:"Given Region",tag:"Region",ask:n=>`Which grapes is ${n} noted for?`,
+  region:{Q:QR,title:"By Region",tag:"Region",ask:n=>`Which grapes is ${n} noted for?`,
     intro:"Select every grape for the given region."},
 }[BY];
 const Q=M.Q;
@@ -294,7 +294,7 @@ function key(q){let h=0;for(const c of BY+"|"+q.q)h=(h*31+c.charCodeAt(0))|0;ret
 const byKey={}; Q.forEach(q=>byKey[key(q)]=q);
 let stars={}, store=null, mode="none", writing=Promise.resolve();
 function setStatus(t){$("status").textContent=t}
-// Questions for one country: Given Region filters by the region's country; Given Variety uses the country version
+// Questions for one country: By Region filters by the region's country; By Variety uses the country version
 function ctryDeck(ct){return BY==="region"?Q.filter(q=>q.c===ct):Q.filter(q=>q.k[ct]).map(q=>({...q,...q.k[ct],ct}))}
 function starDeck(){return Object.keys(stars).filter(k=>byKey[k]).map(k=>byKey[k])}
 function loadLocal(){try{stars=JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){stars={}}}

@@ -678,7 +678,7 @@ openHash(); addEventListener("hashchange",openHash);
 // Both chip rows and the tabs are one-line sliders. Kept out of the shared table script so that
 // script stays identical across pages; it runs after it and reuses its fold(), clearMarks() and highlight().
 (()=>{
-  const T=[["by-region",0,"Variety by Region"],["by-variety",3,"Region by Variety"],["significant",0,"Significant"],["by-country",0,"By Country"],["climate",0,"Climate"]];   // [section id, Country column, tab label]; Significant Varieties and Climate use a hidden first column
+  const T=[["by-region",0,"By Region"],["by-variety",3,"By Variety"],["significant",0,"Significant"],["by-country",0,"By Country"],["climate",0,"Climate"]];   // [section id, Country column, tab label]; Significant Varieties and Climate use a hidden first column
   const tabs=T.map(([id,col,label])=>{const d=document.getElementById(id); return {id,d,tb:d.querySelector("tbody"),col,label,box:d.querySelector(".scroll"),h:d.querySelector("summary h2")}});
   const cOf=(r,col)=>r.cells[col].textContent.trim();
   const norm=x=>fold(x).replace(/\s+/g," ");
