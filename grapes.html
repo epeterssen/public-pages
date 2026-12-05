@@ -44,6 +44,7 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .widen,.reveal-all{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
 .filter{font:inherit;font-size:.85rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1 1 160px;max-width:280px}
 .filter:focus{outline:none;border-color:var(--accent)}
+.grid td ul{margin:0;padding-left:1.2em}
 .ln{display:block}
 mark.hl{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:2px;padding:0 1px}
 .ln[hidden]{display:none}
@@ -183,7 +184,7 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 <tr><th>Riesling</th><td>Honey, petrol (gasoline)</td><td>Bottle</td></tr>
 <tr><th>Chenin Blanc</th><td>Honey, dried fruit</td><td>Bottle</td></tr>
 <tr><th>Sémillon/Semillon</th><td>Dried fruit, nuts, honey, caramel</td><td>Bottle</td></tr>
-<tr><th>Furmint</th><td>Dried fruit, caramel, nuts</td><td>Oak</td></tr>
+<tr><th>Furmint</th><td>Dried fruit, caramel, nuts</td><td>Oak, bottle</td></tr>
 <tr><th>Chardonnay</th><td>Hazelnut, mushroom</td><td>Bottle</td></tr>
 <tr><th>Sauvignon Blanc</th><td>Honey, nuts</td><td>Bottle</td></tr>
 <tr><th>Pinot Grigio/Pinot Gris</th><td>Ginger, honey</td><td>Bottle</td></tr>
@@ -203,7 +204,24 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 </tbody>
 </table>
 </div>
-<p class="note"><b>Tertiary aromas</b>: Aromas that have their origin in the ageing processes. This could be oxidative (caused by the action of oxygen; due to ageing in oak), which can add tertiary aromas such as coffee or caramel. Alternatively, this could be bottle ageing, which can add tertiary aromas such as petrol (gasoline), honey or mushroom.</p>
+<p class="note"><b>Tertiary aromas</b>: Aromas that have their origin in the ageing processes. This could be oxidative (caused by the action of oxygen; due to ageing in oak), which can add tertiary aromas such as coffee or caramel. Alternatively, this could be bottle ageing, which can add tertiary aromas such as petrol (gasoline), honey or mushroom.<br><b>Oxidation</b>: Almond, hazelnut, walnut, chocolate, coffee, caramel.</p>
+</details>
+
+<details>
+<summary><h2>Methods</h2></summary>
+
+<div class="tools"><button type="button" class="widen" data-key="methodsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter methods"><span class="count"></span></div>
+<div class="scroll">
+<table class="grid sortable">
+<thead><tr><th>Method</th><th>Description</th></tr></thead>
+<tbody>
+<tr><th>Bottle ageing</th><td>White: honey, nut, dried apricot, spice, mushroom, petrol (gasoline; Riesling).<br>Red: fig, prune, meat, wet leaves, mushroom.</td></tr>
+<tr><th>Oxidative ageing</th><td>Almond, hazelnut, walnut, chocolate, coffee, caramel.</td></tr>
+<tr><th>Appassimento</th><td>Widely used in Veneto region. Involves picking grapes and drying them indoors to concentrate sugars, acids, tannins and flavours.<ul><li>Amarone della Valpolicella DOCG: dry to off-dry red wine.</li><li>Recioto della Valpolicella DOCG: Sweet red wine made from partially dried grapes. Grapes have such concentrated sugars that yeast cannot ferment them to dryness.</li></ul></td></tr>
+<tr><th>Asti method</th><td>Variation on tank method used to make sweet, low-alcohol sparkling wines of Asti DOCG in Piemonte in north-west Italy.<ul><li>Does not begin with a dry base wine.</li><li>Instead, juice and yeast begin to ferment in pressurised tank (CO<sub>2</sub> is allowed to escape).</li><li>Part way through, tank is sealed and CO<sub>2</sub> is retained. Fermentation is stopped by filtering out yeast before all sugar has been converted to alcohol.</li><li>The resulting wine is low in alcohol, sweet and sparkling.</li></ul></td></tr>
+</tbody>
+</table>
+</div>
 </details>
 
 </main>
