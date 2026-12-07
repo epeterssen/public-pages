@@ -81,6 +81,13 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 .seg button{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:0;border-left:1px solid var(--line);padding:3px 10px;cursor:pointer}
 .seg button:first-child{border-left:0}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.ttabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.ttabs::-webkit-scrollbar{display:none}
+.tools[hidden],.tools [hidden]{display:none}
+.ttabs .tab{flex:none;white-space:nowrap;border:0;border-bottom:2px solid transparent;background:none;border-radius:0;margin-bottom:-1px;padding:5px 10px 4px;font:500 .8rem var(--body);color:var(--muted);cursor:pointer}
+.ttabs .tab:hover{color:var(--fg)}
+.ttabs .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.ttabs .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -177,8 +184,9 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 <p class="note">Chapters 6–23. High volume = regions the notes name as sources of inexpensive, high-volume wine. Click a column heading to sort; click again to reverse, a third time to restore the original order.</p>
 </details>
 
-<details>
-<summary><h2>Secondary and Tertiary Notes</h2></summary>
+<details id="notes">
+<summary><h2>Notes and Tannins</h2></summary>
+<div class="tpanel" data-tab="Secondary and Tertiary Notes">
 
 <div class="tools"><button type="button" class="widen" data-key="tertiaryWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter tertiary notes"><span class="seg" role="group" aria-label="Show notes"><button type="button" data-t="Secondary" aria-pressed="false">Secondary</button><button type="button" data-t="Tertiary" aria-pressed="false">Tertiary</button><button type="button" data-t="" aria-pressed="true">Both</button></span><span class="count"></span></div>
 <div class="scroll">
@@ -235,43 +243,72 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 </table>
 </div>
 <p class="note"><b>Secondary aromas</b>: Created by post-fermentation winemaking. MLC: malolactic conversion.<br><b>Tertiary aromas</b>: Aromas that have their origin in the ageing processes. This could be oxidative (caused by the action of oxygen; due to ageing in oak), which can add tertiary aromas such as coffee or caramel. Alternatively, this could be bottle ageing, which can add tertiary aromas such as petrol (gasoline), honey or mushroom.<br><b>Oxidation</b>: Almond, hazelnut, walnut, chocolate, coffee, caramel.</p>
-</details>
-
-<details>
-<summary><h2>Tannins</h2></summary>
+</div>
+<div class="tpanel" data-tab="Tannins/Acidity (Black)" hidden>
 
 <div class="tools"><button type="button" class="widen" data-key="tanninsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter tannins"><span class="count"></span></div>
 <div class="scroll">
 <table class="grid groups">
-<thead><tr><th>Grape</th><th>Tannins</th><th>Wine</th><th>Acidity</th></tr></thead>
+<thead><tr><th>Grape</th><th>Tannins</th><th>Acidity</th><th>Wine</th></tr></thead>
 <tbody>
-<tr><th rowspan="3">Pinot Noir</th><td>Low–med</td><td></td><td>High</td></tr>
-<tr><td>Low</td><td>Bourgogne AOC</td><td>High</td></tr>
-<tr><td>Med</td><td>Yarra Valley, Mornington Peninsula (riper style); Central Otago</td><td>—</td></tr>
-<tr><th>Zinfandel/Primitivo</th><td>Med–high</td><td></td><td>Med–high</td></tr>
-<tr><th>Merlot</th><td>Med</td><td>Single-varietal</td><td>Med</td></tr>
-<tr><th rowspan="3">Cabernet Sauvignon</th><td>High</td><td></td><td>High</td></tr>
-<tr><td>High, ripe</td><td>Oakville, Rutherford</td><td>—</td></tr>
-<tr><td>Very high</td><td>Softened by blending</td><td>Very high</td></tr>
-<tr><th rowspan="2">Syrah/Shiraz</th><td>Med–high</td><td>Hunter Valley</td><td>Med–high</td></tr>
-<tr><td>High, ripe</td><td>Barossa Valley</td><td>—</td></tr>
-<tr><th>Gamay</th><td>Low–med</td><td>Beaujolais</td><td>High</td></tr>
-<tr><th>Grenache/Garnacha</th><td>Low–med</td><td></td><td>Low</td></tr>
-<tr><th>Tempranillo</th><td>Med</td><td></td><td>Med</td></tr>
-<tr><th>Carmenère</th><td>High</td><td></td><td>Med–high</td></tr>
-<tr><th>Malbec</th><td>High</td><td></td><td>—</td></tr>
-<tr><th>Pinotage</th><td>Med</td><td></td><td>High</td></tr>
-<tr><th>Nebbiolo</th><td>High</td><td>Barolo DOCG</td><td>High</td></tr>
-<tr><th>Barbera</th><td>Low–med</td><td></td><td>High</td></tr>
-<tr><th rowspan="2">Corvina</th><td>Low–med</td><td></td><td>High</td></tr>
-<tr><td>High</td><td>Amarone della Valpolicella DOCG</td><td>—</td></tr>
-<tr><th rowspan="2">Sangiovese</th><td>High</td><td></td><td>High</td></tr>
-<tr><td>Very high</td><td>Brunello di Montalcino DOCG</td><td>Very high</td></tr>
-<tr><th>Montepulciano</th><td>High</td><td></td><td>Med</td></tr>
+<tr><th rowspan="3">Pinot Noir</th><td>Low–med</td><td>High</td><td></td></tr>
+<tr><td>Low</td><td>High</td><td>Bourgogne AOC</td></tr>
+<tr><td>Med</td><td>—</td><td>Yarra Valley, Mornington Peninsula (riper style); Central Otago</td></tr>
+<tr><th>Zinfandel/Primitivo</th><td>Med–high</td><td>Med–high</td><td></td></tr>
+<tr><th>Merlot</th><td>Med</td><td>Med</td><td></td></tr>
+<tr><th rowspan="2">Cabernet Sauvignon</th><td>High</td><td>High</td><td></td></tr>
+<tr><td>High, ripe</td><td>—</td><td>Oakville, Rutherford</td></tr>
+<tr><th rowspan="2">Syrah/Shiraz</th><td>Med–high</td><td>Med–high</td><td></td></tr>
+<tr><td>High, ripe</td><td>—</td><td>Barossa Valley</td></tr>
+<tr><th>Gamay</th><td>Low–med</td><td>High</td><td></td></tr>
+<tr><th>Grenache/Garnacha</th><td>Low–med</td><td>Low</td><td></td></tr>
+<tr><th>Tempranillo</th><td>Med</td><td>Med</td><td></td></tr>
+<tr><th>Carmenère</th><td>High</td><td>Med–high</td><td></td></tr>
+<tr><th>Malbec</th><td>High</td><td>—</td><td></td></tr>
+<tr><th>Pinotage</th><td>Med</td><td>High</td><td></td></tr>
+<tr><th>Nebbiolo</th><td>High</td><td>High</td><td></td></tr>
+<tr><th>Barbera</th><td>Low–med</td><td>High</td><td></td></tr>
+<tr><th rowspan="2">Corvina</th><td>Low–med</td><td>High</td><td></td></tr>
+<tr><td>High</td><td>—</td><td>Amarone della Valpolicella DOCG</td></tr>
+<tr><th rowspan="2">Sangiovese</th><td>High</td><td>High</td><td></td></tr>
+<tr><td>Very high</td><td>Very high</td><td>Brunello di Montalcino DOCG</td></tr>
+<tr><th>Montepulciano</th><td>High</td><td>Med</td><td></td></tr>
 </tbody>
 </table>
 </div>
-<p class="note">Black grapes only.</p>
+<p class="note">Black grapes only. Wine: the wine both levels are for (empty: the grape in general). —: not given in the book.</p>
+</div>
+<div class="tpanel" data-tab="Acidity (White)" hidden>
+
+<div class="tools"><button type="button" class="widen" data-key="whiteAcidWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter white acidity"><span class="count"></span></div>
+<div class="scroll">
+<table class="grid groups">
+<thead><tr><th>Grape</th><th>Acidity</th><th>Wine</th></tr></thead>
+<tbody>
+<tr><th rowspan="2">Riesling</th><td>High</td><td></td></tr>
+<tr><td>Very high</td><td>Mosel</td></tr>
+<tr><th>Chenin Blanc</th><td>High</td><td></td></tr>
+<tr><th rowspan="2">Sémillon/Semillon</th><td>Med–high</td><td></td></tr>
+<tr><td>High</td><td>Sauternes AOC</td></tr>
+<tr><th>Furmint</th><td>High</td><td></td></tr>
+<tr><th rowspan="3">Chardonnay</th><td>High</td><td>Cool climate; Bourgogne AOC, Chablis AOC, Oregon, Marlborough, Hawke's Bay, Walker Bay</td></tr>
+<tr><td>Med–high</td><td>Moderate climate; Adelaide Hills, Yarra Valley</td></tr>
+<tr><td>Med</td><td>Warm climate; California (Central Valley)</td></tr>
+<tr><th>Sauvignon Blanc</th><td>High</td><td></td></tr>
+<tr><th rowspan="2">Pinot Grigio/Pinot Gris</th><td>Med–high</td><td>Early-harvest style</td></tr>
+<tr><td>Med</td><td>Late-harvest style; Alsace AOC</td></tr>
+<tr><th>Gewurztraminer</th><td>Low–med</td><td></td></tr>
+<tr><th>Viognier</th><td>Low–med</td><td></td></tr>
+<tr><th>Albariño</th><td>High</td><td></td></tr>
+<tr><th>Cortese</th><td>High</td><td></td></tr>
+<tr><th>Garganega</th><td>High</td><td></td></tr>
+<tr><th>Verdicchio</th><td>High</td><td></td></tr>
+<tr><th>Fiano</th><td>Med</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">White grapes only.</p>
+</div>
 </details>
 
 <details>
@@ -419,6 +456,38 @@ document.querySelectorAll("table.groups").forEach(t=>{
     if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
     count.textContent=terms.length?shown+" of "+groups.length:"";
   });
+});
+</script>
+<script>
+// Notes and Tannins: one section, one table per tab. One filter box drives every tab's own (hidden) filter;
+// each tab's toggle, count and Widen button sit in the shared bar and show only on their tab. Chosen tab remembered per browser.
+document.querySelectorAll("details").forEach(d=>{
+  const panels=[...d.querySelectorAll(":scope>.tpanel")]; if(!panels.length)return;
+  const tabs=document.createElement("div"), bar=document.createElement("div"), w=document.createElement("span"), f=document.createElement("input"), x=document.createElement("button");
+  tabs.className="ttabs"; tabs.setAttribute("role","tablist"); bar.className="tools";
+  f.type="search"; f.className="filter"; f.placeholder="Filter…"; f.setAttribute("aria-label","Filter all tabs");
+  x.type="button"; x.className="fclear"; x.setAttribute("aria-label","Clear filter"); x.textContent="×";
+  w.className="fwrap"; w.append(f,x); bar.append(w);
+  const own=panels.map((p,i)=>{
+    const t=p.querySelector(":scope>.tools"); t.hidden=true;
+    [...t.querySelectorAll(".seg,.count,.widen")].forEach(e=>{e.dataset.p=i; bar.append(e);});
+    const b=document.createElement("button"); b.type="button"; b.className="tab"; b.setAttribute("role","tab"); b.textContent=p.dataset.tab; tabs.append(b);
+    return t.querySelector("input.filter");
+  });
+  panels[0].before(tabs,bar);
+  // One Widen button for all tabs: the first tab's button stays visible; the others follow it (each still remembers its own key)
+  const ws=[...bar.querySelectorAll(".widen")], w0=ws[0]; delete w0.dataset.p; ws.slice(1).forEach(b=>{delete b.dataset.p; b.hidden=true;});
+  const sync=()=>ws.slice(1).forEach(b=>{if(b.getAttribute("aria-pressed")!==w0.getAttribute("aria-pressed"))b.click();});
+  w0.addEventListener("click",sync); sync();
+  const key="grapesTab-"+(d.id||""), bs=[...tabs.children];
+  const show=i=>{panels.forEach((p,j)=>p.hidden=j!==i); bs.forEach((b,j)=>b.setAttribute("aria-selected",j===i)); bar.querySelectorAll("[data-p]").forEach(e=>e.hidden=+e.dataset.p!==i); try{localStorage.setItem(key,i)}catch(e){}};
+  bs.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+  let i0=0; try{i0=+localStorage.getItem(key)||0}catch(e){} show(i0<panels.length?i0:0);
+  // Filter text remembered per browser, restored on load
+  const fkey="grapesFilter-"+(d.id||"");
+  f.addEventListener("input",()=>{own.forEach(o=>{o.value=f.value; o.dispatchEvent(new Event("input"));}); try{localStorage.setItem(fkey,f.value)}catch(e){}});
+  try{const v=localStorage.getItem(fkey); if(v){f.value=v; f.dispatchEvent(new Event("input"));}}catch(e){}
+  x.addEventListener("click",()=>{f.value=""; f.dispatchEvent(new Event("input")); f.focus();});
 });
 </script>
 </body>
