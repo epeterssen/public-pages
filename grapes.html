@@ -75,6 +75,12 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 .sortable thead th::after{content:"";display:inline-block;width:1em;margin-left:4px}
 .sortable thead th[aria-sort="ascending"]::after{content:"▲"}
 .sortable thead th[aria-sort="descending"]::after{content:"▼"}
+.pairs tbody th{vertical-align:top}
+.pairs tr.tx{display:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:0;border-left:1px solid var(--line);padding:3px 10px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
 </style>
 </head>
 <body>
@@ -172,39 +178,63 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 </details>
 
 <details>
-<summary><h2>Tertiary Notes</h2></summary>
+<summary><h2>Secondary and Tertiary Notes</h2></summary>
 
-<div class="tools"><button type="button" class="widen" data-key="tertiaryWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter tertiary notes"><span class="count"></span></div>
+<div class="tools"><button type="button" class="widen" data-key="tertiaryWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter tertiary notes"><span class="seg" role="group" aria-label="Show notes"><button type="button" data-t="Secondary" aria-pressed="false">Secondary</button><button type="button" data-t="Tertiary" aria-pressed="false">Tertiary</button><button type="button" data-t="" aria-pressed="true">Both</button></span><span class="count"></span></div>
 <div class="scroll">
-<table class="grid sortable">
-<thead><tr><th>Grape</th><th>Tertiary notes</th><th>Ageing</th></tr></thead>
+<table class="grid pairs">
+<thead><tr><th>Grape</th><th>Type</th><th>Notes</th><th>From</th></tr></thead>
 <tbody>
-<tr><th>Pinot Noir</th><td>Forest floor, mushroom, earth</td><td>Bottle</td></tr>
-<tr><th>Zinfandel/Primitivo</th><td>Earth, meat</td><td>Bottle</td></tr>
-<tr><th>Riesling</th><td>Honey, petrol (gasoline)</td><td>Bottle</td></tr>
-<tr><th>Chenin Blanc</th><td>Honey, dried fruit</td><td>Bottle</td></tr>
-<tr><th>Sémillon/Semillon</th><td>Dried fruit, nuts, honey, caramel</td><td>Bottle</td></tr>
-<tr><th>Furmint</th><td>Dried fruit, caramel, nuts</td><td>Oak, bottle</td></tr>
-<tr><th>Chardonnay</th><td>Hazelnut, mushroom</td><td>Bottle</td></tr>
-<tr><th>Sauvignon Blanc</th><td>Honey, nuts</td><td>Bottle</td></tr>
-<tr><th>Pinot Grigio/Pinot Gris</th><td>Ginger, honey</td><td>Bottle</td></tr>
-<tr><th>Gewurztraminer</th><td>Honey, dried fruit</td><td>Bottle</td></tr>
-<tr><th>Merlot</th><td>Dried fruit, tobacco</td><td>Bottle</td></tr>
-<tr><th>Cabernet Sauvignon</th><td>Dried fruits, earth, forest floor</td><td>Bottle</td></tr>
-<tr><th>Syrah/Shiraz</th><td>Earth, meat</td><td>Bottle</td></tr>
-<tr><th>Grenache/Garnacha</th><td>Earth, meat, dried fruit, caramel</td><td>Bottle</td></tr>
-<tr><th>Tempranillo</th><td>Mushroom, leather, dried fruit</td><td>Oak, bottle</td></tr>
-<tr><th>Carmenère</th><td>Leather, earth</td><td style="color:var(--muted)">Bottle</td></tr>
-<tr><th>Malbec</th><td>Dried fruit, meat</td><td>Bottle</td></tr>
-<tr><th>Garganega</th><td>Honey, almonds</td><td>Bottle</td></tr>
-<tr><th>Verdicchio</th><td>Honey, nuts</td><td>Bottle</td></tr>
-<tr><th>Fiano</th><td>Honey</td><td>Bottle</td></tr>
-<tr><th>Nebbiolo</th><td>Mushrooms, tobacco, leather</td><td>Bottle</td></tr>
-<tr><th>Sangiovese</th><td>Meat, leather</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Pinot Noir</th><td>Secondary</td><td>Smoke, cloves, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Forest floor, mushroom, earth</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Zinfandel/Primitivo</th><td>Secondary</td><td>Vanilla, coffee</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Earth, meat</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Riesling</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, petrol (gasoline)</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Chenin Blanc</th><td>Secondary</td><td>Smoke, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Honey, dried fruit</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Sémillon/Semillon</th><td>Secondary</td><td>Smoke, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, nuts, honey, caramel</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Furmint</th><td>Secondary</td><td>Vanilla, smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, caramel, nuts</td><td>Oak, bottle</td></tr>
+<tr><th rowspan="2">Chardonnay</th><td>Secondary</td><td>Oak: smoke, vanilla, coconut<br>MLC: butter, cream<br>Lees: bread, biscuit</td><td>Oak, MLC, lees</td></tr>
+<tr><td>Tertiary</td><td>Hazelnut, mushroom</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Sauvignon Blanc</th><td>Secondary</td><td>Smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Honey, nuts</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Pinot Grigio/Pinot Gris</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Ginger, honey</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Gewurztraminer</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, dried fruit</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Merlot</th><td>Secondary</td><td>Vanilla, coconut, smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, tobacco</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Cabernet Sauvignon</th><td>Secondary</td><td>Smoke, vanilla, cloves, cedar</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruits, earth, forest floor</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Syrah/Shiraz</th><td>Secondary</td><td>Smoke, spice, vanilla, coconut</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Earth, meat</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Grenache/Garnacha</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Earth, meat, dried fruit, caramel</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Tempranillo</th><td>Secondary</td><td>Vanilla, smoke, cedar, coconut</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Mushroom, leather, dried fruit</td><td>Oak, bottle</td></tr>
+<tr><th rowspan="2">Carmenère</th><td>Secondary</td><td>Coffee, chocolate</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Leather, earth</td><td style="color:var(--muted)">Bottle</td></tr>
+<tr><th rowspan="2">Malbec</th><td>Secondary</td><td>Clove, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, meat</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Pinotage</th><td>Secondary</td><td>Coffee, chocolate, smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>—</td><td>—</td></tr>
+<tr><th rowspan="2">Garganega</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, almonds</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Verdicchio</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, nuts</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Fiano</th><td>Secondary</td><td>Lees: bread, biscuit<br>Oak: smoke</td><td>Lees, oak</td></tr>
+<tr><td>Tertiary</td><td>Honey</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Nebbiolo</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Mushrooms, tobacco, leather</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Sangiovese</th><td>Secondary</td><td>Cloves, cedar</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Meat, leather</td><td>Bottle</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note"><b>Tertiary aromas</b>: Aromas that have their origin in the ageing processes. This could be oxidative (caused by the action of oxygen; due to ageing in oak), which can add tertiary aromas such as coffee or caramel. Alternatively, this could be bottle ageing, which can add tertiary aromas such as petrol (gasoline), honey or mushroom.<br><b>Oxidation</b>: Almond, hazelnut, walnut, chocolate, coffee, caramel.</p>
+<p class="note"><b>Secondary aromas</b>: Created by post-fermentation winemaking. MLC: malolactic conversion.<br><b>Tertiary aromas</b>: Aromas that have their origin in the ageing processes. This could be oxidative (caused by the action of oxygen; due to ageing in oak), which can add tertiary aromas such as coffee or caramel. Alternatively, this could be bottle ageing, which can add tertiary aromas such as petrol (gasoline), honey or mushroom.<br><b>Oxidation</b>: Almond, hazelnut, walnut, chocolate, coffee, caramel.</p>
 </details>
 
 <details>
@@ -314,6 +344,30 @@ document.querySelectorAll('table.sortable').forEach(t=>{
 // Open and scroll to the section named in the URL hash (e.g. variety.html#by-country)
 const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}};
 openHash(); addEventListener("hashchange",openHash);
+</script>
+<script>
+// Secondary and Tertiary Notes: each grape is two rows (grape cell spans both). Runs after the shared filter: keeps the two rows together,
+// and the Secondary / Tertiary / Both toggle shows one or both rows (the grape cell moves to the shown row).
+document.querySelectorAll("table.pairs").forEach(t=>{
+  const tb=t.tBodies[0], tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count"), seg=[...tools.querySelectorAll(".seg button")];
+  const rows=[...tb.rows], pairs=[]; for(let i=0;i<rows.length;i+=2)pairs.push({g:rows[i].cells[0],rs:[rows[i],rows[i+1]]});
+  const norm=x=>fold(x).replace(/\s+/g," "); let type="";
+  const apply=()=>{
+    clearMarks(tb);
+    const terms=fold(f.value).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean); let shown=0;
+    pairs.forEach(p=>{
+      const vis=p.rs.filter(r=>!type||r.cells[r.cells.length-3].textContent===type);
+      p.rs.forEach(r=>r.classList.toggle("tx",!vis.includes(r)));
+      vis[0].prepend(p.g); p.g.rowSpan=vis.length;
+      const cells=vis.flatMap(r=>[...r.cells]); const ok=terms.every(w=>cells.some(c=>norm(c.textContent).includes(w)));
+      p.rs.forEach(r=>r.hidden=!ok); if(ok)shown++;
+    });
+    if(terms.length)highlight(rows.filter(r=>!r.hidden&&!r.classList.contains("tx")).flatMap(r=>[...r.cells]),terms);
+    count.textContent=terms.length?shown+" of "+pairs.length:"";
+  };
+  f.addEventListener("input",apply);
+  seg.forEach(b=>b.addEventListener("click",()=>{type=b.dataset.t; seg.forEach(x=>x.setAttribute("aria-pressed",x===b)); apply();}));
+});
 </script>
 </body>
 </html>
