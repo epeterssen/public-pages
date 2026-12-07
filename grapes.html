@@ -238,6 +238,43 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 </details>
 
 <details>
+<summary><h2>Tannins</h2></summary>
+
+<div class="tools"><button type="button" class="widen" data-key="tanninsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter tannins"><span class="count"></span></div>
+<div class="scroll">
+<table class="grid groups">
+<thead><tr><th>Grape</th><th>Tannins</th><th>Wine</th><th>Acidity</th></tr></thead>
+<tbody>
+<tr><th rowspan="3">Pinot Noir</th><td>Low–med</td><td></td><td>High</td></tr>
+<tr><td>Low</td><td>Bourgogne AOC</td><td>High</td></tr>
+<tr><td>Med</td><td>Yarra Valley, Mornington Peninsula (riper style); Central Otago</td><td>—</td></tr>
+<tr><th>Zinfandel/Primitivo</th><td>Med–high</td><td></td><td>Med–high</td></tr>
+<tr><th>Merlot</th><td>Med</td><td>Single-varietal</td><td>Med</td></tr>
+<tr><th rowspan="3">Cabernet Sauvignon</th><td>High</td><td></td><td>High</td></tr>
+<tr><td>High, ripe</td><td>Oakville, Rutherford</td><td>—</td></tr>
+<tr><td>Very high</td><td>Softened by blending</td><td>Very high</td></tr>
+<tr><th rowspan="2">Syrah/Shiraz</th><td>Med–high</td><td>Hunter Valley</td><td>Med–high</td></tr>
+<tr><td>High, ripe</td><td>Barossa Valley</td><td>—</td></tr>
+<tr><th>Gamay</th><td>Low–med</td><td>Beaujolais</td><td>High</td></tr>
+<tr><th>Grenache/Garnacha</th><td>Low–med</td><td></td><td>Low</td></tr>
+<tr><th>Tempranillo</th><td>Med</td><td></td><td>Med</td></tr>
+<tr><th>Carmenère</th><td>High</td><td></td><td>Med–high</td></tr>
+<tr><th>Malbec</th><td>High</td><td></td><td>—</td></tr>
+<tr><th>Pinotage</th><td>Med</td><td></td><td>High</td></tr>
+<tr><th>Nebbiolo</th><td>High</td><td>Barolo DOCG</td><td>High</td></tr>
+<tr><th>Barbera</th><td>Low–med</td><td></td><td>High</td></tr>
+<tr><th rowspan="2">Corvina</th><td>Low–med</td><td></td><td>High</td></tr>
+<tr><td>High</td><td>Amarone della Valpolicella DOCG</td><td>—</td></tr>
+<tr><th rowspan="2">Sangiovese</th><td>High</td><td></td><td>High</td></tr>
+<tr><td>Very high</td><td>Brunello di Montalcino DOCG</td><td>Very high</td></tr>
+<tr><th>Montepulciano</th><td>High</td><td></td><td>Med</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Black grapes only.</p>
+</details>
+
+<details>
 <summary><h2>Methods</h2></summary>
 
 <div class="tools"><button type="button" class="widen" data-key="methodsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter methods"><span class="count"></span></div>
@@ -367,6 +404,21 @@ document.querySelectorAll("table.pairs").forEach(t=>{
   };
   f.addEventListener("input",apply);
   seg.forEach(b=>b.addEventListener("click",()=>{type=b.dataset.t; seg.forEach(x=>x.setAttribute("aria-pressed",x===b)); apply();}));
+});
+</script>
+<script>
+// Tannins: a grape with several tannin levels spans several rows (grape cell rowspan). Runs after the shared filter and keeps each grape's rows together.
+document.querySelectorAll("table.groups").forEach(t=>{
+  const tb=t.tBodies[0], tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count");
+  const rows=[...tb.rows], groups=[]; rows.forEach(r=>{if(r.cells[0].tagName==="TH")groups.push([r]);else groups[groups.length-1].push(r);});
+  const norm=x=>fold(x).replace(/s+/g," ");
+  f.addEventListener("input",()=>{
+    clearMarks(tb);
+    const terms=fold(f.value).split(",").map(w=>w.trim().replace(/s+/g," ")).filter(Boolean); let shown=0;
+    groups.forEach(g=>{const cells=g.flatMap(r=>[...r.cells]); const ok=terms.every(w=>cells.some(c=>norm(c.textContent).includes(w))); g.forEach(r=>r.hidden=!ok); if(ok)shown++;});
+    if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
+    count.textContent=terms.length?shown+" of "+groups.length:"";
+  });
 });
 </script>
 </body>
