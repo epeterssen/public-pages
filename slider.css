@@ -1,4 +1,4 @@
-/* Shared one-row chip slider (Regions page, Given Variety, Given Region). Loaded before each page's own <style>, so page rules can override it. */
+/* Shared one-row chip slider (Regions page, select tests, Chapter Review). Loaded before each page's own <style>, so page rules can override it. */
 .cchips{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .cchips::-webkit-scrollbar{display:none}
 .cchips .chip{flex:none;white-space:nowrap}

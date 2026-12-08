@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WSET2 Book Text Question Bank</title>
+<link rel="stylesheet" href="slider.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
@@ -29,6 +30,11 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .back{color:var(--accent);text-decoration:none;font-size:.9rem;align-self:flex-start;margin-bottom:-12px}
 .sub{color:var(--muted);margin:0;font-size:.9rem;line-height:1.38}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
+.chiprow{display:flex;align-items:center;gap:4px;min-width:0}
+/* Phones: less space above and below the chip row (as on the select tests) */
+@media (max-width:600px){.chiprow{margin:-8px 0}}
+.cchips{flex:1 1 auto;min-width:0}   /* slider rules: slider.css */
+.chips2{display:flex;align-items:center;gap:4px;flex:none}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:2px 9px;font:500 .75rem var(--body);line-height:1.4;cursor:pointer}
 .chip:disabled{opacity:.45;cursor:default}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
@@ -74,9 +80,16 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .big{font-family:var(--display);font-size:3rem;margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-@media (prefers-reduced-motion: reduce){.fill{transition:none}}
+.chip.sw{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;line-height:1;padding-top:0;padding-bottom:0;border-color:transparent;background:none;color:var(--muted)}
+.chip.sw .trk{width:32px;height:18px;border-radius:9px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.chip.sw .trk::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:left .15s}
+.chip.sw[aria-checked="true"]{color:var(--accent)}
+.chip.sw[aria-checked="true"] .trk{background:var(--accent)}
+.chip.sw[aria-checked="true"] .trk::after{left:16px}
+@media (prefers-reduced-motion: reduce){.fill{transition:none}.chip.sw .trk,.chip.sw .trk::after{transition:none}}
 </style>
 <style>*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
+<script src="slider.js"></script>
 </head>
 <body>
 
@@ -87,7 +100,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
     <p class="sub">All 25 chapters, from the book. Tap chapters to combine them. Select every right answer, then Submit.</p>
     <p class="status" id="status">Loading starred questions…</p>
   </header>
-  <div class="chips" id="chips" role="group" aria-label="Chapter"></div>
+  <div class="chiprow"><div class="cchips" id="chips" role="group" aria-label="Chapter"></div><div class="chips2" id="chips2"></div></div>
   <div>
     <div class="bar"><span id="pos">Question 1 of 0</span><span>Score <b id="score">0/0 (0%)</b></span></div>
     <div class="track"><div class="fill" id="fill"></div></div>
@@ -98,22 +111,24 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 <script>
 const CH={1:"Tasting & Evaluating",2:"Food & Wine Pairing",3:"Storage & Service",4:"Grape-growing",5:"Winemaking",6:"Pinot Noir",7:"Zinfandel/Primitivo",8:"Riesling",9:"Chenin, Semillon, Furmint",10:"Chardonnay",11:"Sauvignon Blanc",12:"Pinot Grigio/Gris",13:"Gewurz, Viognier, Albariño",14:"Merlot",15:"Cabernet Sauvignon",16:"Syrah/Shiraz",17:"Gamay",18:"Grenache/Garnacha",19:"Tempranillo",20:"Carmenère, Malbec, Pinotage",21:"Cortese, Garganega, Verdicchio, Fiano",22:"Nebbiolo, Barbera, Corvina",23:"Sangiovese, Montepulciano",24:"Sparkling Wines",25:"Fortified Wines"};
 // [chapter, question, correct, wrong, wrong, wrong] or [chapter, question, [correct…], [wrong…]] (multiple right answers)
+// S(…) marks a structure question (colour, tannin, acidity, body, flavours, aromas): the Structure switch includes (on) or leaves out (off) these
+const S=q=>(q.s=1,q);
 const Q=[
 [1,"Which are the criteria for judging quality (BLIC)?",["Balance","Length","Intensity","Complexity"],["Acidity","Colour","Clarity","Alcohol","Tannin"]],
 [1,"What sample size is recommended for each tasting glass?","About 5 cL (1.7 US fl oz)","About 10 cL (3.4 US fl oz)","About 2 cL (0.7 US fl oz)","About 15 cL (5 US fl oz)"],
 [1,"Which features of the ISO tasting glass help assess aromas?",["Rounded bowl","Inward-sloping walls"],["Straight walls","Wide rim","Flared rim"]],
-[1,"What is the most common colour for white wines?","Lemon","Lemon-green","Gold","Amber"],
+S([1,"What is the most common colour for white wines?","Lemon","Lemon-green","Gold","Amber"]),
 [1,"A red showing some orange/brown but still more red than brown is…","Garnet","Tawny","Ruby","Purple"],
-[1,"Aromas of cream and butter come from…","Malolactic conversion (secondary)","Oak (secondary)","Autolysis (secondary)","Bottle ageing (tertiary)"],
-[1,"Ageing protected from oxygen (e.g. long in bottle) gives which tertiary aromas?",["Petrol","Honey","Mushroom"],["Coffee","Caramel","Vanilla","Smoke"]],
-[1,"Long oxidative ageing (e.g. long in oak) gives which tertiary aromas?",["Coffee","Caramel"],["Petrol","Honey","Mushroom","Butter","Blossom"]],
+S([1,"Aromas of cream and butter come from…","Malolactic conversion (secondary)","Oak (secondary)","Autolysis (secondary)","Bottle ageing (tertiary)"]),
+S([1,"Ageing protected from oxygen (e.g. long in bottle) gives which tertiary aromas?",["Petrol","Honey","Mushroom"],["Coffee","Caramel","Vanilla","Smoke"]]),
+S([1,"Long oxidative ageing (e.g. long in oak) gives which tertiary aromas?",["Coffee","Caramel"],["Petrol","Honey","Mushroom","Butter","Blossom"]]),
 [1,"What is the medium alcohol range for still wines?","11–13.9% abv","12–14.9% abv","10–12.9% abv","11.5–14.5% abv"],
 [1,"What counts as high alcohol for a fortified wine?","18.5% abv and above","17% abv and above","20% abv and above","16.5% abv and above"],
-[1,"What is the most reliable guide to a wine's acidity?","How much and how long your mouth waters","The burning sensation","How dry the mouth feels","How sweet the wine tastes"],
-[1,"Which component is the main contributor to body?","Alcohol","Acidity","Tannin","Sugar"],
+S([1,"What is the most reliable guide to a wine's acidity?","How much and how long your mouth waters","The burning sensation","How dry the mouth feels","How sweet the wine tastes"]),
+S([1,"Which component is the main contributor to body?","Alcohol","Acidity","Tannin","Sugar"]),
 [1,"A wine positive on three of the four quality criteria is…","Very good","Outstanding","Good","Acceptable"],
-[1,"Red-wine tannin mostly comes from…","The skins, during fermentation","The pulp","The yeast","The cork"],
-[1,"How is a finish judged short?","Pleasant flavours fade while structure (e.g. acid) lingers","Bitterness lingers for a long time","Alcohol heat lingers","Fruit lasts as long as the structure"],
+S([1,"Red-wine tannin mostly comes from…","The skins, during fermentation","The pulp","The yeast","The cork"]),
+S([1,"How is a finish judged short?","Pleasant flavours fade while structure (e.g. acid) lingers","Bitterness lingers for a long time","Alcohol heat lingers","Fruit lasts as long as the structure"]),
 
 [2,"Which food components make wine taste 'harder'?",["Sweetness","Umami"],["Salt","Acid"]],
 [2,"Which food components make wine taste 'softer'?",["Salt","Acid"],["Sweetness","Umami"]],
@@ -166,14 +181,14 @@ const Q=[
 [5,"How is White Zinfandel kept sweet?","Removing the yeast with very fine filters","Fortification","Botrytis grapes","Frozen grapes"],
 [5,"Tokaji Aszú is an example of sweetness from…","Concentrated grape sugars","Fortification","Removing the yeast","Adding sugar to a dry wine"],
 [5,"Malolactic conversion is carried out by…","Bacteria","Yeast","Oak","Oxygen"],
-[5,"Which flavours does new oak give?",["Vanilla","Coconut","Charred wood","Spice"],["Butter","Cream","Biscuit","Petrol"]],
+S([5,"Which flavours does new oak give?",["Vanilla","Coconut","Charred wood","Spice"],["Butter","Cream","Biscuit","Petrol"]]),
 [5,"After how many uses does an oak barrel give very little flavour?","2–3","1","5–6","10"],
-[5,"Lees contact and stirring give a white wine…",["More body","Biscuit/bread flavours"],["More acidity","More tannin","Paler colour"]],
-[5,"As a red ages in bottle, its colour…","Goes ruby → garnet → tawny → brown, getting paler","Gets deeper","Turns purple","Stays the same"],
+S([5,"Lees contact and stirring give a white wine…",["More body","Biscuit/bread flavours"],["More acidity","More tannin","Paler colour"]]),
+S([5,"As a red ages in bottle, its colour…","Goes ruby → garnet → tawny → brown, getting paler","Gets deeper","Turns purple","Stays the same"]),
 [5,"Why does oxygen through oak happen faster in small barrels?","More wine is in contact with wood","The staves are thinner","They are toasted more","They are always new"],
 
 [6,"What climate does Pinot Noir need?","Cool to moderate","Warm to hot","Hot only","Any climate"],
-[6,"Typical Pinot Noir structure?",["Pale–medium colour","High acid","Low–medium tannin"],["Deep colour","Low acid","High tannin"]],
+S([6,"Typical Pinot Noir structure?",["Pale–medium colour","High acid","Low–medium tannin"],["Deep colour","Low acid","High tannin"]]),
 [6,"Why do producers use older and/or larger barrels for Pinot Noir?","Small new oak can overwhelm it","They add more vanilla","They speed oxidation","They are required by law"],
 [6,"The Côte d'Or is split into…","Côte de Nuits (north) and Côte de Beaune (south)","Côte de Beaune (north) and Côte de Nuits (south)","Chablis and Mâcon","Côte de Nuits and Beaujolais"],
 [6,"Which village is in the Côte de Nuits?","Gevrey-Chambertin","Pommard","Beaune","Bourgogne"],
@@ -183,21 +198,21 @@ const Q=[
 [6,"Which South African region is noted for Pinot Noir?","Walker Bay","Western Cape","Casablanca Valley","Mornington Peninsula"],
 [6,"Which Australian regions are noted for Pinot Noir?",["Yarra Valley","Mornington Peninsula"],["Barossa Valley","Clare Valley","Hunter Valley","Eden Valley"]],
 [6,"Why is Central Otago Pinot the ripest in New Zealand?","Mountains block sea breezes and rain","It is closest to the equator","Morning fog","It is irrigated heavily"],
-[6,"Which tertiary aromas develop in aged Pinot Noir?",["Forest floor","Mushroom"],["Petrol","Honey","Coffee","Butter"]],
+S([6,"Which tertiary aromas develop in aged Pinot Noir?",["Forest floor","Mushroom"],["Petrol","Honey","Coffee","Butter"]]),
 [6,"Oregon is better suited to Pinot than most of California because it is…","Further north and cooler","Higher altitude","Further south","Drier"],
 
 [7,"What climate does Zinfandel/Primitivo need?","Warm","Cool","Cool to moderate","Any"],
 [7,"Uneven ripening in Zinfandel means…","Some grapes raisin before others ripen","Grapes ripen too slowly to harvest","Only half the bunch changes colour","Skins split in rain"],
 [7,"Typical alcohol of White Zinfandel?","8–10% abv","11–12% abv","13–14% abv","15–16% abv"],
-[7,"Typical red Zinfandel profile?",["Dry","High alcohol","Full body","Medium–high tannin"],["Off-dry","Low alcohol","Light body","Low tannin"]],
+S([7,"Typical red Zinfandel profile?",["Dry","High alcohol","Full body","Medium–high tannin"],["Off-dry","Low alcohol","Light body","Low tannin"]]),
 [7,"Where in Italy is Primitivo grown?","Puglia","Tuscany","Piedmont","Sicily"],
-[7,"Oak in red Zinfandel adds…",["Vanilla","Coffee"],["Butter","Cream","Petrol","Biscuit"]],
-[7,"Very old Zinfandel vines can develop which tertiary notes?",["Earth","Meat"],["Petrol","Honey","Butter","Caramel"]],
+S([7,"Oak in red Zinfandel adds…",["Vanilla","Coffee"],["Butter","Cream","Petrol","Biscuit"]]),
+S([7,"Very old Zinfandel vines can develop which tertiary notes?",["Earth","Meat"],["Petrol","Honey","Butter","Caramel"]]),
 
-[8,"Why is Riesling usually fermented in inert vessels?","To preserve its floral aromas","To add oak flavour","To soften tannins","To speed fermentation"],
-[8,"Tertiary flavours of aged Riesling?",["Honey","Petrol"],["Mushroom","Forest floor","Coffee","Meat"]],
-[8,"Typical Mosel Riesling?",["Light body","Medium sweetness","Very high acid"],["Full body","Low acid","High alcohol"]],
-[8,"Compared with Mosel, Rheingau Rieslings are…",["Drier","More body"],["Sweeter","Less body","Lower in acidity"]],
+S([8,"Why is Riesling usually fermented in inert vessels?","To preserve its floral aromas","To add oak flavour","To soften tannins","To speed fermentation"]),
+S([8,"Tertiary flavours of aged Riesling?",["Honey","Petrol"],["Mushroom","Forest floor","Coffee","Meat"]]),
+S([8,"Typical Mosel Riesling?",["Light body","Medium sweetness","Very high acid"],["Full body","Low acid","High alcohol"]]),
+S([8,"Compared with Mosel, Rheingau Rieslings are…",["Drier","More body"],["Sweeter","Less body","Lower in acidity"]]),
 [8,"Pfalz is climatically like an extension of…","Alsace","Mosel","Burgundy","Loire"],
 [8,"What is Süssreserve?","Unfermented grape juice added for sweetness","A dry style of Riesling","Botrytised berries","A German PGI"],
 [8,"Which is the lightest Prädikat category?","Kabinett","Spätlese","Auslese","Beerenauslese"],
@@ -213,32 +228,32 @@ const Q=[
 
 [9,"Which is the only permitted grape in Vouvray AOC?","Chenin Blanc","Sémillon","Sauvignon Blanc","Chardonnay"],
 [9,"'Demi-Sec' on a Vouvray label means…","Off-dry/medium","Dry","Sweet","Sparkling"],
-[9,"Why is Chenin Blanc prized in South Africa?","It keeps high acidity in a warm climate","It resists botrytis","It ripens in cool climates only","It is low in alcohol"],
+S([9,"Why is Chenin Blanc prized in South Africa?","It keeps high acidity in a warm climate","It resists botrytis","It ripens in cool climates only","It is low in alcohol"]),
 [9,"Inexpensive South African Chenin is often labelled…","Western Cape","Walker Bay","Stellenbosch Grand Cru","Vouvray"],
-[9,"What does Sémillon add to blends with Sauvignon Blanc in Bordeaux?",["Body","Ageing potential"],["Acidity","Herbaceous notes","Tannin","Floral aromas"]],
+S([9,"What does Sémillon add to blends with Sauvignon Blanc in Bordeaux?",["Body","Ageing potential"],["Acidity","Herbaceous notes","Tannin","Floral aromas"]]),
 [9,"Why is Semillon the most important grape in Sauternes?","It is especially susceptible to botrytis","It ripens earliest","It has the highest acidity","It is the only permitted grape"],
-[9,"Hunter Valley Semillon is typically…",["Light body","Low alcohol","Develops honey and nuts with age"],["Full body","Oaked","High alcohol","Sweet"]],
-[9,"Hunter Valley Semillon has low sugar and high acid because…","The grapes are picked early","The region is cool","It is fermented in oak","Acid is added"],
+S([9,"Hunter Valley Semillon is typically…",["Light body","Low alcohol","Develops honey and nuts with age"],["Full body","Oaked","High alcohol","Sweet"]]),
+S([9,"Hunter Valley Semillon has low sugar and high acid because…","The grapes are picked early","The region is cool","It is fermented in oak","Acid is added"]),
 [9,"Furmint is grown mostly in…","Hungary","Austria","Germany","Australia"],
 [9,"What shows the sweetness of Tokaji Aszú on the label?","Puttonyos (5 or 6, with 6 sweeter)","Prädikat level","Demi-Sec","Vendanges tardives"],
-[9,"Why is Tokaji Aszú amber in colour?","Long oak ageing","Botrytis","Fortification","Skin contact"],
-[9,"Chenin Blanc flavours from least to most ripe?","Apple/lemon → peach → pineapple/mango","Pineapple → peach → apple","Peach → apple → mango","Lemon → mango → apple"],
+S([9,"Why is Tokaji Aszú amber in colour?","Long oak ageing","Botrytis","Fortification","Skin contact"]),
+S([9,"Chenin Blanc flavours from least to most ripe?","Apple/lemon → peach → pineapple/mango","Pineapple → peach → apple","Peach → apple → mango","Lemon → mango → apple"]),
 
-[10,"Typical cool-climate Chardonnay?",["High acid","Light–medium body","Apple","Pear","Lemon","Wet stones"],["Full body","Low acid","Banana","Pineapple","Mango"]],
-[10,"Typical warm-climate Chardonnay?",["Full body","Medium acid","Peach","Pineapple","Banana"],["Light body","High acid","Wet stones","Green apple"]],
-[10,"Acidification is commonplace for…","Warm-climate Chardonnays","Chablis","Cool-climate Chardonnays","Unoaked Chardonnays only"],
-[10,"Tertiary flavours of aged Chardonnay?",["Hazelnut","Mushroom"],["Petrol","Honey","Leather","Tobacco"]],
+S([10,"Typical cool-climate Chardonnay?",["High acid","Light–medium body","Apple","Pear","Lemon","Wet stones"],["Full body","Low acid","Banana","Pineapple","Mango"]]),
+S([10,"Typical warm-climate Chardonnay?",["Full body","Medium acid","Peach","Pineapple","Banana"],["Light body","High acid","Wet stones","Green apple"]]),
+S([10,"Acidification is commonplace for…","Warm-climate Chardonnays","Chablis","Cool-climate Chardonnays","Unoaked Chardonnays only"]),
+S([10,"Tertiary flavours of aged Chardonnay?",["Hazelnut","Mushroom"],["Petrol","Honey","Leather","Tobacco"]]),
 [10,"What is a key concern in Chablis that can limit production?","Frost","Hail","Drought","Botrytis"],
 [10,"Chablis is typically…","Unoaked, fermented in inert vessels","Fermented in new oak","Aged on lees in new barrels","Made with oak chips"],
 [10,"Meursault and Puligny-Montrachet are in the…","Côte de Beaune","Côte de Nuits","Mâconnais","Chablis"],
 [10,"Pouilly-Fuissé AOC is in the…","Mâconnais","Côte de Beaune","Chablis","Loire"],
 [10,"Most Languedoc-Roussillon Chardonnay is labelled…","Pays d'Oc IGP","Bourgogne AOC","Mâcon AOC","Minervois AOC"],
 [10,"Which Australian region's Chardonnay is cooled by altitude?","Adelaide Hills","Yarra Valley","Margaret River","Hunter Valley"],
-[10,"Napa Valley Chardonnay is known for…",["Full body","Tropical fruit","Vanilla and spice from new oak"],["Light body","High acid","Wet stones","Off-dry"]],
-[10,"Malolactic conversion in Chardonnay adds…",["Butter","Cream","Softens harsh acids"],["Bread","Biscuit","Vanilla","Coconut"]],
+S([10,"Napa Valley Chardonnay is known for…",["Full body","Tropical fruit","Vanilla and spice from new oak"],["Light body","High acid","Wet stones","Off-dry"]]),
+S([10,"Malolactic conversion in Chardonnay adds…",["Butter","Cream","Softens harsh acids"],["Bread","Biscuit","Vanilla","Coconut"]]),
 
-[11,"Sauvignon Blanc's characteristic herbaceous aromas?",["Grass","Green bell pepper","Asparagus"],["Mint","Eucalyptus","Rose","Black pepper"]],
-[11,"Typical Sauvignon Blanc structure?",["Dry","Light–medium body","High acidity"],["Full body","Low acidity","Off-dry"]],
+S([11,"Sauvignon Blanc's characteristic herbaceous aromas?",["Grass","Green bell pepper","Asparagus"],["Mint","Eucalyptus","Rose","Black pepper"]]),
+S([11,"Typical Sauvignon Blanc structure?",["Dry","Light–medium body","High acidity"],["Full body","Low acidity","Off-dry"]]),
 [11,"Which is the only white grape permitted in Sancerre and Pouilly-Fumé?","Sauvignon Blanc","Chenin Blanc","Chardonnay","Sémillon"],
 [11,"Touraine AOC Sauvignon Blanc is typically…","Fruity and inexpensive","Oak-aged and age-worthy","Sweet and botrytised","Blended with Chardonnay"],
 [11,"Very good Graves and Pessac-Léognan whites are…","Sauvignon Blanc–Sémillon blends, often oaked, ageing to honey and nuts","Single-varietal unoaked Sauvignon Blanc","Sweet botrytised wines","Chardonnay-based blends"],
@@ -250,29 +265,29 @@ const Q=[
 [11,"In Languedoc-Roussillon, Sauvignon Blanc does best in areas…","Cooled by altitude","Closest to the sea","On flat plains","With the warmest sites"],
 
 [12,"The most common Pinot Grigio style comes from…",["High yields","Harvested early"],["Low yields","Harvested late","Botrytised grapes","Old vines"]],
-[12,"Typical light Italian Pinot Grigio?",["Dry","Light body","Medium–high acid","Pear","Lemon"],["Off-dry","Full body","Mango","Honey"]],
+S([12,"Typical light Italian Pinot Grigio?",["Dry","Light body","Medium–high acid","Pear","Lemon"],["Off-dry","Full body","Mango","Honey"]]),
 [12,"Veneto Pinot Grigio is usually labelled…","delle Venezie DOC or Veneto IGT","Soave DOC","Gavi DOCG","Valpolicella DOC"],
 [12,"Which Italian region makes a more complex, fuller Pinot Grigio?","Friuli-Venezia Giulia","Veneto","Piemonte","Puglia"],
-[12,"Full-bodied Pinot Gris can develop which notes in bottle?",["Ginger","Honey"],["Petrol","Mushroom","Leather","Butter"]],
-[12,"Typical Alsace Pinot Gris?",["Extra-ripe grapes","Medium–full body","Peach","Mango"],["Early-picked grapes","Light body","Lemon","Green apple"]],
+S([12,"Full-bodied Pinot Gris can develop which notes in bottle?",["Ginger","Honey"],["Petrol","Mushroom","Leather","Butter"]]),
+S([12,"Typical Alsace Pinot Gris?",["Extra-ripe grapes","Medium–full body","Peach","Mango"],["Early-picked grapes","Light body","Lemon","Green apple"]]),
 [12,"From which vintage must Alsace labels show sweetness on a standard scale?","2021","2015","2019","2023"],
 [12,"Alsace Grand Cru vineyards are mostly on…","Steep east/south-east foothills of the Vosges","Flat plains by the Rhine","North-facing slopes","Gravel terraces by the river"],
-[12,"Outside Italy and France, 'Pinot Gris' on a label usually signals…","More body and complexity","A lighter, higher-acid style","A sparkling wine","A sweet wine"],
+S([12,"Outside Italy and France, 'Pinot Gris' on a label usually signals…","More body and complexity","A lighter, higher-acid style","A sparkling wine","A sweet wine"]),
 
-[13,"Typical Gewurztraminer?",["Full body","Low–medium acid","High alcohol","Rose","Lychee"],["Light body","High acid","Grass","Wet stones"]],
-[13,"Why is Gewurztraminer typically unoaked?","To preserve its floral aromas","To keep tannins low","To raise acidity","It is required by law"],
+S([13,"Typical Gewurztraminer?",["Full body","Low–medium acid","High alcohol","Rose","Lychee"],["Light body","High acid","Grass","Wet stones"]]),
+S([13,"Why is Gewurztraminer typically unoaked?","To preserve its floral aromas","To keep tannins low","To raise acidity","It is required by law"]),
 [13,"Gewurztraminer's most famous region is…","Alsace AOC","Condrieu AOC","Rías Baixas DO","Mosel"],
 [13,"Where are some of the finest Viogniers made?","Condrieu AOC, Northern Rhône","Alsace AOC","Sancerre AOC","Châteauneuf-du-Pape AOC"],
 [13,"What is unusual about Viognier for an aromatic variety?","Some are oak-aged","It is always sweet","It has high tannin","It is grown only in cool climates"],
-[13,"Typical Viognier?",["Dry","Low–medium acid","High alcohol","Blossom","Peach","Apricot"],["High acid","Light body","Grass","Asparagus"]],
+S([13,"Typical Viognier?",["Dry","Low–medium acid","High alcohol","Blossom","Peach","Apricot"],["High acid","Light body","Grass","Asparagus"]]),
 [13,"Albariño is grown in which Spanish region?","Rías Baixas DO","Rioja DOCa","Priorat DOCa","Catalunya DO"],
 [13,"Rías Baixas suits refreshing whites because it is…",["Cooler than much of Spain","Wetter","Cloudier"],["Hotter","Drier","Higher in altitude"]],
-[13,"Typical Albariño?",["Dry","High acid","Medium body","Lemon","Grapefruit","Peach"],["Low acid","Full body","Rose","Lychee","Grass"]],
+S([13,"Typical Albariño?",["Dry","High acid","Medium body","Lemon","Grapefruit","Peach"],["Low acid","Full body","Rose","Lychee","Grass"]]),
 
-[14,"Just-ripe Merlot gives…",["Light–medium body","Strawberry","Red plum","Green bell pepper"],["Full body","Cooked blackberry","Black plum","Banana"]],
-[14,"Typical single-varietal Merlot structure?",["Dry","Medium acidity","Medium tannins"],["High acidity","High tannins","Off-dry"]],
-[14,"What does Merlot add to blends with Cabernet Sauvignon?",["Red fruit","Lower tannin","Readiness to drink earlier"],["More tannin","More acidity","Black pepper","Floral aromas"]],
-[14,"Aged Merlot develops…",["Dried fruit","Tobacco"],["Petrol","Honey","Banana","Mint"]],
+S([14,"Just-ripe Merlot gives…",["Light–medium body","Strawberry","Red plum","Green bell pepper"],["Full body","Cooked blackberry","Black plum","Banana"]]),
+S([14,"Typical single-varietal Merlot structure?",["Dry","Medium acidity","Medium tannins"],["High acidity","High tannins","Off-dry"]]),
+S([14,"What does Merlot add to blends with Cabernet Sauvignon?",["Red fruit","Lower tannin","Readiness to drink earlier"],["More tannin","More acidity","Black pepper","Floral aromas"]]),
+S([14,"Aged Merlot develops…",["Dried fruit","Tobacco"],["Petrol","Honey","Banana","Mint"]]),
 [14,"Which is the most widely planted variety in Bordeaux?","Merlot","Cabernet Sauvignon","Sémillon","Sauvignon Blanc"],
 [14,"Which rivers meet to form the Gironde?",["Garonne","Dordogne"],["Loire","Rhône"]],
 [14,"The most famous Merlot-dominated wines come from…",["Saint-Émilion","Pomerol"],["Margaux","Pauillac","Graves","Médoc"]],
@@ -281,99 +296,163 @@ const Q=[
 [14,"Most of New Zealand's Merlot comes from…","Hawke's Bay","Marlborough","Central Otago","Martinborough"],
 [14,"Which South African region is known for age-worthy Bordeaux varieties?","Stellenbosch","Walker Bay","Elgin","Constantia"],
 
-[15,"Typical Cabernet Sauvignon?",["Deep colour","High acid","High tannin","Blackcurrant","Mint/green bell pepper"],["Pale colour","Low tannin","Strawberry","Banana"]],
+S([15,"Typical Cabernet Sauvignon?",["Deep colour","High acid","High tannin","Blackcurrant","Mint/green bell pepper"],["Pale colour","Low tannin","Strawberry","Banana"]]),
 [15,"How does gravel help Cabernet Sauvignon on the Left Bank?",["It drains quickly","It holds heat into the evening"],["It retains water in drought","It reflects light to cool the vines","It adds tannin"]],
-[15,"New oak adds which flavours to Cabernet Sauvignon?",["Smoke","Vanilla","Cloves","Cedar"],["Butter","Cream","Bread","Banana"]],
-[15,"Aged Cabernet Sauvignon develops…",["Dried fruit","Earth","Forest floor"],["Petrol","Honey","Ginger","Banana"]],
+S([15,"New oak adds which flavours to Cabernet Sauvignon?",["Smoke","Vanilla","Cloves","Cedar"],["Butter","Cream","Bread","Banana"]]),
+S([15,"Aged Cabernet Sauvignon develops…",["Dried fruit","Earth","Forest floor"],["Petrol","Honey","Ginger","Banana"]]),
 [15,"In a poor Bordeaux vintage, the proportion of Merlot may rise because…","Cabernet Sauvignon struggled to ripen","Merlot was frosted","Cabernet is too sweet","Merlot is cheaper"],
 [15,"'Château' on a Bordeaux label means…","The wine is from the producer's own grapes","It comes from a grand building","It is a Grand Cru Classé","It is from the Right Bank"],
 [15,"Cru Bourgeois applies to…","Médoc wines not classified as Grand Cru Classé","Right Bank classified wines","Sweet wines of Sauternes","All Bordeaux Supérieur wines"],
 [15,"Chile's most widely planted variety?","Cabernet Sauvignon","Carmenère","Merlot","País"],
 [15,"Maipo and Colchagua are sub-regions of…","Central Valley","Casablanca Valley","Mendoza","Stellenbosch"],
 [15,"A Cape Blend is…","Cabernet and/or Merlot blended with Pinotage","Chenin Blanc with Viognier","Syrah with Grenache","Cabernet with Carmenère"],
-[15,"Coonawarra Cabernet is known for…",["Mint","Pronounced blackcurrant","Smoke","Cedar"],["Cooked fruit","Red cherry","Banana","Light body"]],
+S([15,"Coonawarra Cabernet is known for…",["Mint","Pronounced blackcurrant","Smoke","Cedar"],["Cooked fruit","Red cherry","Banana","Light body"]]),
 [15,"Which Napa sub-region in the far north is warmest?","Calistoga","Oakville","Rutherford","Los Carneros"],
 
-[16,"Typical moderate-climate Syrah?",["Medium body","Fresh black fruit","Herbal notes","Black pepper"],["High alcohol","Cooked black fruit","Liquorice","Banana"]],
-[16,"Typical warm-climate Shiraz?",["Full body","High alcohol","Cooked black fruit","Liquorice"],["Light body","Red cherry","Banana","Low alcohol"]],
-[16,"Which is the only black grape permitted in Northern Rhône AOC wines?","Syrah","Grenache","Mourvèdre","Gamay"],
-[16,"What is sometimes co-fermented with Syrah in Côte Rôtie?","A small amount of Viognier","Grenache","Marsanne","Cabernet Sauvignon"],
+S([16,"Typical moderate-climate Syrah?",["Medium body","Fresh black fruit","Herbal notes","Black pepper"],["High alcohol","Cooked black fruit","Liquorice","Banana"]]),
+S([16,"Typical warm-climate Shiraz?",["Full body","High alcohol","Cooked black fruit","Liquorice"],["Light body","Red cherry","Banana","Low alcohol"]]),
+[16,"Which is the only black grape permitted in Northern Rhône AOC wines?","Syrah","Grenache","Pinot Noir","Gamay"],
+[16,"What is sometimes co-fermented with Syrah in Côte Rôtie?","A small amount of Viognier","Grenache","Chardonnay","Cabernet Sauvignon"],
 [16,"Hermitage AOC is…","One steep, south-facing slope","A large flat area around a hill","A cool northern plateau","A coastal appellation"],
 [16,"Why is Crozes-Hermitage usually cheaper than Hermitage?","Higher yields and easier mechanisation","It is in the Southern Rhône","It uses Grenache","It isn't oak-aged"],
 [16,"Which is Australia's most widely planted grape?","Shiraz","Chardonnay","Cabernet Sauvignon","Grenache"],
-[16,"Hunter Valley Shiraz is typically…",["Medium body","Fresh black fruit","Ageing to earth and meat"],["Full body","Cooked fruit","High alcohol","Sweet"]],
-[16,"Tertiary flavours of aged Syrah/Shiraz?",["Dried fruit","Leather","Meat","Earth"],["Petrol","Honey","Hazelnut","Banana"]],
-[16,"Syrah is most commonly blended with…","Grenache","Cabernet Sauvignon","Pinot Noir","Tempranillo"],
+S([16,"Hunter Valley Shiraz is typically…",["Medium body","Fresh black fruit","Ageing to earth and meat"],["Full body","Cooked fruit","High alcohol","Sweet"]]),
+S([16,"Tertiary flavours of aged Syrah/Shiraz?",["Dried fruit","Leather","Meat","Earth"],["Mushroom","Tobacco","Forest floor","Honey"]]),
+[16,"Syrah is most commonly blended with…","Grenache","Nebbiolo","Pinot Noir","Tempranillo"],
+[16,"Côte Rôtie AOC…",["Is at the northern limit of where Syrah will ripen","Gives complex, peppery Syrah","Has exceptionally steep, stony slopes"],["Is in the Southern Rhône","Is one south-facing slope","Is larger and flatter than Hermitage"]],
+S([16,"Oak maturation of Syrah/Shiraz…",["Softens tannins","Adds smoke","Adds spice"],["Adds butter","Adds banana","Raises acidity"]]),
+S([16,"Typical Barossa Valley Shiraz?",["Full body","High, ripe tannins","Cooked black fruit","Black pepper","Vanilla and coconut from oak"],["Light body","Low tannins","Fresh red fruit","Herbal notes"]]),
+[16,"Hunter Valley summers are very hot, but ripening is slowed by…",["High cloud cover","Sea breezes"],["High altitude","Morning fog","Large stones","Ocean currents"]],
+[16,"Inexpensive high-volume Australian Shiraz is usually labelled…","South Eastern Australia","Barossa Valley","Hunter Valley","McLaren Vale"],
+[16,"In Languedoc-Roussillon, Syrah is found…",["In blends such as Minervois AOC","As single-varietal Pays d'Oc IGP"],["As Côtes du Rhône AOC","Only in rosé","Only in sparkling wine"]],
+[16,"Why are Northern Rhône wines expensive to produce?","Many vineyards are too steep for machinery, so work is done by hand","Yields are very high","The grapes are dried indoors","The wines are aged under flor"],
+[16,"Outside France and Australia, using the name Syrah or Shiraz…","Can indicate the style of the wine","Indicates the country of origin","Is a legal quality level","Means the wine is a blend"],
 
-[17,"Typical Gamay?",["High acid","Low–medium tannin","Raspberry","Red cherry","Red plum"],["High tannin","Low acid","Blackberry","Blackcurrant"]],
-[17,"Beaujolais winemaking techniques can create aromas of…",["Banana","Candy"],["Vanilla","Coconut","Butter","Smoke"]],
+S([17,"Typical Gamay?",["High acid","Low–medium tannin","Raspberry","Red cherry","Red plum"],["High tannin","Low acid","Blackberry","Blackcurrant"]]),
+S([17,"Beaujolais winemaking techniques can create aromas of…",["Banana","Candy"],["Vanilla","Coconut","Butter","Smoke"]]),
 [17,"Where is Beaujolais?","Directly south of Burgundy","North of Champagne","In the Southern Rhône","In the Loire Valley"],
 [17,"Beaujolais hierarchy from bottom to top?","Beaujolais AOC → Beaujolais Villages AOC → crus","Beaujolais Villages → Beaujolais AOC → crus","Crus → Beaujolais Villages → Beaujolais AOC","Beaujolais AOC → crus → Beaujolais Villages"],
 [17,"How many Beaujolais crus have their own appellation?","Ten","Five","Twelve","Seven"],
 [17,"Which is a Beaujolais cru?","Fleurie","Pommard","Condrieu","Vouvray"],
-[17,"Beaujolais AOC grapes come mostly from…","Flat, fertile vineyards in the south","Steep slopes in the north","The Côte d'Or","Granite hills of the crus"],
+[17,"Beaujolais AOC grapes come mostly from…","Flat, fertile vineyards in the south","Steep slopes in the north","The Côte d'Or","The ten cru villages"],
+[17,"Gamay is usually fermented in…","Inert vessels","New-oak barrels","Old-oak barrels","A solera"],
+S([17,"Beaujolais winemakers commonly aim to…",["Maximise colour extraction","Minimise tannin extraction"],["Maximise tannin extraction","Minimise colour extraction","Add oak flavours"]]),
+[17,"Beaujolais Villages AOC grapes ripen better thanks to…",["Sloped vineyards with more sun","Warm, well-drained soils"],["Flat, fertile vineyards","High yields","Large stones","Sea breezes"]],
+S([17,"Why are Beaujolais wines sometimes served lightly chilled?","To emphasise their fresh red-fruit flavours","To hide high tannins","To mask high alcohol","To soften high acidity"]),
+[17,"Wines from the Beaujolais crus are…",["The most concentrated and structured of the region","Sometimes able to develop in bottle"],["The lightest-bodied of the region","Mostly from the flat south","Aged in oak for years"]],
+[17,"What is Beaujolais' climate?","Moderate","Cool","Warm","Hot"],
 
-[18,"Ripe Grenache grapes typically have…",["High sugar","Low acidity","Thin skins"],["Low sugar","High acidity","Thick skins"]],
+S([18,"Ripe Grenache grapes typically have…",["High sugar","Low acidity","Thin skins"],["Low sugar","High acidity","Thick skins"]]),
 [18,"Grenache rosé is made by…","Short maceration","Blending red and white","Fortification","Appassimento"],
 [18,"Why do Châteauneuf-du-Pape's large stones help Grenache?","They absorb heat by day and release it at night","They retain water","They cool the vines","They add minerality"],
 [18,"Côtes du Rhône AOC grapes come almost entirely from…","The Southern Rhône","The Northern Rhône","Provence","Languedoc"],
 [18,"Spain's most powerful, full-bodied Garnacha wines come from…","Priorat DOCa","Navarra DO","Rioja DOCa","Rías Baixas DO"],
 [18,"Provence is best known for…","Dry, pale rosé","Sweet fortified reds","Sparkling whites","Full-bodied oaked reds"],
 [18,"Which Australian regions have many very old Grenache vines?",["Barossa Valley","McLaren Vale"],["Yarra Valley","Clare Valley","Margaret River","Coonawarra"]],
-[18,"Why do some producers prefer old oak for Grenache?","Its red-fruit flavours are delicate","Old oak adds more tannin","It speeds ageing","New oak is not permitted"],
+S([18,"Why do some producers prefer old oak for Grenache?","Its red-fruit flavours are delicate","Old oak adds more tannin","It speeds ageing","New oak is not permitted"]),
 [18,"Which Rhône appellation is a Southern Rhône cru?","Châteauneuf-du-Pape AOC","Côte Rôtie AOC","Hermitage AOC","Condrieu AOC"],
+[18,"Grenache needs which climate to ripen successfully?","Warm","Cool","Moderate","Cool to moderate"],
+S([18,"Typical Grenache flavours?",["Strawberry","Red plum","Red cherry","White pepper","Liquorice"],["Blackcurrant","Green bell pepper","Black pepper","Mint"]]),
+[18,"Grenache is typically blended with ___ in France and ___ in Spain.","Syrah; Tempranillo","Tempranillo; Syrah","Merlot; Malbec","Cabernet Sauvignon; Carmenère"],
+S([18,"Aged Grenache can develop…",["Earth","Meat","Dried fruit"],["Mushroom","Tobacco","Petrol","Honey"]]),
+[18,"Grenache rosé is typically…",["Dry to medium in sweetness","Drunk chilled while young and fruity"],["Aged in new oak","Fully sweet","Aged for many years"]],
+[18,"Why is the Southern Rhône's climate warm?","Its southerly latitude","Its high altitude","Ocean currents","Sea breezes"],
+[18,"Côtes du Rhône Villages AOC, compared with Côtes du Rhône AOC, offers…","More flavour intensity and complexity","A lighter, simpler style","Grapes from the Northern Rhône only","Only rosé"],
+[18,"Besides reds, Navarra DO is known for…","Dry rosé wines","Fortified wines","Sparkling wines","Sweet white wines"],
+S([18,"In bottle, Priorat's Garnacha wines develop…",["Dried fruits","Caramel"],["Mushroom","Tobacco","Petrol","Honey"]]),
 
-[19,"Typical Tempranillo?",["Medium–full body","Medium acid","Medium tannin","Red fruit","Black fruit"],["Light body","Low acid","Banana","Candy"]],
-[19,"Traditional oak for Tempranillo adds…",["Vanilla","Smoke","Cedar"],["Butter","Cream","Bread","Banana"]],
+S([19,"Typical Tempranillo?",["Medium–full body","Medium acid","Medium tannin","Red fruit","Black fruit"],["Light body","Low acid","Banana","Candy"]]),
+S([19,"Traditional oak for Tempranillo adds…",["Vanilla","Smoke","Cedar"],["Butter","Cream","Bread","Banana"]]),
 [19,"Spanish ageing terms from shortest to longest?","Joven → Crianza → Reserva → Gran Reserva","Crianza → Joven → Reserva → Gran Reserva","Joven → Reserva → Crianza → Gran Reserva","Reserva → Crianza → Joven → Gran Reserva"],
-[19,"In Rioja, Joven wines are termed…","Genérico","Crianza","Roble","Cosecha"],
+[19,"In Rioja, Joven wines are termed…","Genérico","Crianza","Reserva","Gran Reserva"],
 [19,"Crianza, Reserva and Gran Reserva are…","National Spanish terms","Rioja-only terms","EU-wide terms","Ribera del Duero terms"],
 [19,"Ribera del Duero Tempranillo is very full-bodied with fresh black fruit thanks to…","High altitude: warm days, cool nights","Sea breezes","Morning fog","Botrytis"],
-[19,"Aged Tempranillo develops…",["Mushroom","Leather","Dried fruit"],["Petrol","Honey","Banana","Butter"]],
+S([19,"Aged Tempranillo develops…",["Mushroom","Leather","Dried fruit"],["Tobacco","Forest floor","Meat","Petrol"]]),
 [19,"What is Rioja's climate?","Moderate","Cool","Hot","Continental desert"],
+S([19,"Why are other grapes sometimes added to Tempranillo for long ageing?",["To increase acidity","To increase tannins"],["To add sweetness","To lower alcohol","To add oak flavour"]]),
+S([19,"Crianza oak ageing adds…",["Vanilla","Smoke","Coconut"],["Butter","Bread","Mushroom","Leather"]]),
+[19,"Joven wines…",["Have no minimum ageing","Are released the year after the vintage","Have primary fruit flavours"],["Must age in oak","Show tertiary flavours","Are aged the longest"]],
+[19,"Reserva wines…",["Age in both oak and bottle","Have softer tannins","Show dried fruit and mushroom notes"],["Have no minimum ageing","Are released the year after the vintage","Are aged the longest"]],
+[19,"Gran Reserva wines…",["Have the highest minimum ageing","Have the most pronounced secondary and tertiary aromas"],["Are young and fruity","Are not aged in oak","Are aged the shortest"]],
+[19,"Putting an inferior wine through long ageing gives a wine that…","Tastes stale and lacking in fruit","Gains complexity","Becomes sweeter","Gains acidity"],
+[19,"In Rioja, Tempranillo blended with Garnacha is intended…","For early drinking","For long-term ageing","For rosé only","For sparkling wine"],
+[19,"Catalunya DO Tempranillo is…",["Produced in high volumes","Simple and fruity to powerful and oak-aged"],["Always Gran Reserva","Always unoaked","Only from very old vines"]],
 
 [20,"Carmenère is native to… but now mostly grown in…","Bordeaux; Chile","Spain; Argentina","Rhône; South Africa","Italy; Chile"],
-[20,"Underripe Carmenère shows…",["Green bell pepper","Tomato leaf"],["Banana","Petrol","Rose","Honey"]],
-[20,"Oak maturation adds what to Carmenère?",["Coffee","Chocolate"],["Butter","Cream","Bread","Petrol"]],
-[20,"Most Argentine Malbec is planted in…","Mendoza","Salta","Patagonia","Central Valley"],
-[20,"Typical Malbec?",["Deep colour","Full body","High tannin","Blackberry","Black plum"],["Pale colour","Light body","Low tannin","Mint"]],
+S([20,"Underripe Carmenère shows…",["Green bell pepper","Tomato leaf"],["Blackberry","Mint","Coffee","Chocolate"]]),
+S([20,"Oak maturation adds what to Carmenère?",["Coffee","Chocolate"],["Green bell pepper","Tomato leaf","Butter","Bread"]]),
+[20,"Most Argentine Malbec is planted in…","Mendoza","Maipo Valley","Colchagua Valley","Central Valley"],
+S([20,"Typical Malbec?",["Deep colour","Full body","High tannin","Blackberry","Black plum"],["Pale colour","Light body","Low tannin","Mint"]]),
 [20,"Pinotage was developed for…","South Africa","Chile","Argentina","Australia"],
 [20,"Pinotage is closely related to…","Pinot Noir","Cabernet Sauvignon","Syrah","Merlot"],
-[20,"Oak-aged Pinotage can show…",["Coffee","Chocolate","Smoke"],["Petrol","Honey","Butter","Rose"]],
+S([20,"Oak-aged Pinotage can show…",["Coffee","Chocolate","Smoke"],["Butter","Bread","Banana","Green bell pepper"]]),
+S([20,"Typical Carmenère?",["Deep colour","Medium to high acidity","High tannins","Full body","Blackberry"],["Pale colour","Low tannins","Light body","Red cherry"]]),
+[20,"Where does Carmenère ripen in Chile?","Only the warmest, sunniest sites of the Central Valley","The coolest coastal sites","Mendoza","Casablanca Valley"],
+[20,"Carmenère is more often blended with…",["Cabernet Sauvignon","Merlot"],["Pinot Noir","Grenache","Nebbiolo"]],
+S([20,"New oak gives Malbec…",["Softness","Clove","Vanilla"],["Coffee","Chocolate","Green bell pepper"]]),
+S([20,"Aged Malbec can develop…",["Dried fruit","Meat"],["Leather","Earth","Mushroom","Petrol"]]),
+[20,"Pinotage blends with Cabernet Sauvignon and Merlot are called…","Cape Blends","Cap Classique","Rhône Blends","Western Cape"],
+S([20,"Typical Pinotage?",["Medium tannins","High acidity","Strawberry","Red cherry"],["High tannins","Low acidity","Green bell pepper","Blackcurrant"]]),
+[20,"Carmenère and Malbec are native to…","South-west France","Spain","Northern Italy","South Africa"],
 
 [21,"Gavi DOCG is made from…","Cortese","Garganega","Verdicchio","Fiano"],
-[21,"Soave's most important grape is…","Garganega","Cortese","Glera","Trebbiano"],
-[21,"The best Soave Classico can develop…",["Honey","Almonds"],["Petrol","Mushroom","Leather","Butter"]],
+[21,"Soave's most important grape is…","Garganega","Cortese","Glera","Verdicchio"],
+S([21,"The best Soave Classico can develop…",["Honey","Almonds"],["Petrol","Ginger","Mushroom","Caramel"]]),
 [21,"Verdicchio is widely planted in…","Marche","Campania","Piemonte","Tuscany"],
-[21,"Which herbal note can Verdicchio show?","Fennel","Mint","Eucalyptus","Dill"],
+S([21,"Which herbal note can Verdicchio show?","Fennel","Mint","Dried herbs","Grass"]),
 [21,"Fiano di Avellino DOCG is from…","Campania","Veneto","Marche","Piemonte"],
 [21,"Recioto di Soave DOCG is…","A sweet white from dried grapes (appassimento)","A dry sparkling white","A fortified red","A light dry white"],
-[21,"Typical Fiano?",["Medium acid","Medium–full body","Peach","Melon","Mango"],["High acid","Light body","Lychee","Rose","Fennel"]],
+S([21,"Typical Fiano?",["Medium acid","Medium–full body","Peach","Melon","Mango"],["High acid","Light body","Lychee","Rose","Fennel"]]),
+S([21,"Typical Cortese (Gavi)?",["Dry","Light body","High acidity","Blossom","Apple"],["Full body","Low acidity","Fennel","Mango"]]),
+[21,"Gavi is typically…",["Fermented in inert vessels","Ready to drink on release"],["Matured in new oak","Made to age for many years","Sweet"]],
+S([21,"Typical Garganega?",["Medium body","High acidity","Apple","Lemon","Peach"],["Light body","Low acidity","Mango","Fennel"]]),
+[21,"Most Soave DOC should be…","Drunk while young and fresh","Aged for several years","Decanted","Served at room temperature"],
+S([21,"Typical Verdicchio?",["High acidity","Medium body","Apple","Lemon","Fennel"],["Low acidity","Full body","Mango","Blossom"]]),
+S([21,"Outstanding Verdicchio can develop…",["Honey","Nuts"],["Petrol","Mushroom","Leather","Caramel"]]),
+[21,"Verdicchio's most famous wine?","Verdicchio dei Castelli di Jesi DOC","Gavi DOCG","Fiano di Avellino DOCG","Soave DOC Classico"],
+S([21,"Fiano can have secondary aromas from…",["Lees contact (bread, biscuit)","Oak (smoke)"],["Malolactic conversion (butter)","Flor (bread dough)","Botrytis (honey)"]]),
+[21,"Gavi DOCG is in…","Piemonte","Veneto","Marche","Campania"],
 
-[22,"Typical Nebbiolo?",["High acid","High tannin","Red cherry","Dried herbs","Rose/violet"],["Low acid","Low tannin","Blackberry","Banana"]],
+S([22,"Typical Nebbiolo?",["High acid","High tannin","Red cherry","Dried herbs","Rose/violet"],["Low acid","Low tannin","Blackberry","Banana"]]),
 [22,"Which is the only variety permitted in Barolo DOCG?","Nebbiolo","Barbera","Sangiovese","Corvina"],
 [22,"Barbaresco DOCG is located…","North-east of Barolo","South of Barolo","In the Veneto","In Tuscany"],
-[22,"Typical Barbera?",["High acid","Low–medium tannin","Red cherry","Sometimes black pepper"],["High tannin","Low acid","Rose","Violet"]],
+S([22,"Typical Barbera?",["High acid","Low–medium tannin","Red cherry","Sometimes black pepper"],["High tannin","Low acid","Rose","Violet"]]),
 [22,"Which is considered Barbera's highest-quality wine?","Barbera d'Asti DOCG","Barolo DOCG","Barbaresco DOCG","Montepulciano d'Abruzzo DOC"],
 [22,"Valpolicella's most important grape?","Corvina","Garganega","Nebbiolo","Sangiovese"],
 [22,"What is appassimento?","Drying picked grapes indoors to concentrate them","Leaving grapes to freeze on the vine","Fortifying during fermentation","Ageing under flor"],
-[22,"Amarone della Valpolicella DOCG is…",["Dry to off-dry","Full body","About 15% abv","Cherry","Dried fruit"],["Sweet","Light body","Low alcohol","Sparkling"]],
+S([22,"Amarone della Valpolicella DOCG is…",["Dry to off-dry","Full body","About 15% abv","Cherry","Dried fruit"],["Sweet","Light body","Low alcohol","Sparkling"]]),
 [22,"Recioto della Valpolicella DOCG is…","A sweet red from partially dried grapes","A dry red from fresh grapes","A rosé","A fortified wine"],
-[22,"Aged Nebbiolo develops…",["Mushroom","Tobacco","Leather"],["Petrol","Honey","Banana","Butter"]],
+S([22,"Aged Nebbiolo develops…",["Mushroom","Tobacco","Leather"],["Meat","Forest floor","Earth","Petrol"]]),
+[22,"Barolo DOCG's vineyards are…","Steep south-facing slopes in a horseshoe-shaped valley","Flat river plains","High plateaus","Coastal"],
+S([22,"Why is Nebbiolo often matured in oak for long periods?","To soften its high tannins","To raise its acidity","To add sweetness","To deepen its colour"]),
+S([22,"Compared with Nebbiolo, Barbera…",["Can be enjoyed younger","Has lower tannins","Generally has shorter ageing potential"],["Has higher tannins","Has lower acidity","Is always oaked"]]),
+S([22,"Typical Corvina?",["Low to medium tannins","High acidity","Red cherry","Red plum"],["High tannins","Low acidity","Blackcurrant","Black pepper"]]),
+S([22,"Basic Valpolicella DOC is…",["Light-bodied","Fruity","Simple","For drinking young"],["Full-bodied","Aged in new oak","Made from dried grapes","High in alcohol"]]),
+S([22,"Valpolicella DOC Classico…",["Comes from the hillier heartland","Has more body and complexity"],["Is sweet","Is made from dried grapes","Is lighter than Valpolicella DOC"]]),
+[22,"Why is Recioto della Valpolicella sweet?","The sugars are so concentrated that yeast can't ferment them to dryness","Grape spirit stops the fermentation","Sugar is added after fermentation","The grapes are botrytised"],
+[22,"Northern Italy's finest vineyards benefit from…",["Protection of the mountains to the north","A variety of slopes and soils"],["Sea breezes","Ocean currents","Morning fog"]],
 
-[23,"Typical Sangiovese?",["High tannin","High acid","Red cherry","Red plum","Dried herbs"],["Low tannin","Low acid","Blackberry","Blackcurrant"]],
+S([23,"Typical Sangiovese?",["High tannin","High acid","Red cherry","Red plum","Dried herbs"],["Low tannin","Low acid","Blackberry","Blackcurrant"]]),
 [23,"Chianti Classico DOCG differs from Chianti DOCG by…",["Higher altitude","A long ripening season"],["Being made from Montepulciano","Being sweet","Coming from the coast"]],
 [23,"Brunello is the local name for…","Sangiovese in Montalcino","Nebbiolo in Barolo","Montepulciano in Abruzzo","Corvina in Valpolicella"],
 [23,"'Classico' on an Italian label means…","Grapes from the historic centre of the region","Aged a minimum time before release","Made by appassimento","From a single vineyard"],
 [23,"'Riserva' on an Italian label means…","Aged at least a set number of months before release","From the historic centre","Made from old vines","Sweet"],
-[23,"Typical Montepulciano?",["Deep colour","Medium acid","High tannin","Black plum","Black cherry"],["Pale colour","High acid","Low tannin","Strawberry"]],
+S([23,"Typical Montepulciano?",["Deep colour","Medium acid","High tannin","Black plum","Black cherry"],["Pale colour","High acid","Low tannin","Strawberry"]]),
 [23,"Montepulciano d'Abruzzo DOC comes from…","East-central Italy","Southern Tuscany","North-west Italy","Sicily"],
-[23,"Which mountains divide Tuscany from Abruzzo?","The Apennines","The Alps","The Dolomites","The Vosges"],
-[23,"Aged Chianti Classico can develop…",["Meat","Leather"],["Petrol","Honey","Banana","Butter"]],
+[23,"Which mountains divide Tuscany from Abruzzo?","The Apennines","The Alps","The Andes","The Vosges"],
+S([23,"Aged Chianti Classico can develop…",["Meat","Leather"],["Mushroom","Tobacco","Forest floor","Petrol"]]),
+S([23,"Oak maturation adds what to Chianti Classico?",["Cloves","Cedar"],["Coffee","Chocolate","Butter","Bread"]]),
+S([23,"Typical Chianti Classico DOCG?",["Medium body","Pronounced red fruit","Dried herbs"],["Full body","Black fruit","Low acidity","Low tannins"]]),
+S([23,"Brunello di Montalcino DOCG is…",["Powerful and full-bodied","Very high in tannin and acidity","Matured in oak for an extended period","Very long-lived"],["Light-bodied","For early drinking","Made from Montepulciano","Low in acidity"]]),
+[23,"Many Chianti DOCG wines are…",["Simple","Inexpensive","Not intended for ageing"],["Always Riserva","From the historic centre","Very high in alcohol"]],
+[23,"Chianti Classico DOCG Riserva…","Has stricter ageing rules and may show tertiary notes on release","Comes from a single vineyard","Is sweet","Is made by appassimento"],
+[23,"Abruzzo's Montepulciano wines are mostly…",["High volume","Inexpensive","Simple and fruity","For early drinking"],["Aged for decades","Very high in acidity","Made from dried grapes","Pale in colour"]],
+[23,"Classico sites are often…",["In the hilliest part of the region","More concentrated in flavour"],["On flat valley floors","Higher yielding","Lighter in flavour"]],
+[23,"Which wine is named after its grape and its region?","Barbera d'Asti DOCG","Barolo DOCG","Barbaresco DOCG","Valpolicella DOC"],
 
-[24,"A sparkling base wine is typically…",["Dry","High acid","Low alcohol"],["Sweet","Low acid","High alcohol"]],
+S([24,"A sparkling base wine is typically…",["Dry","High acid","Low alcohol"],["Sweet","Low acid","High alcohol"]]),
 [24,"The second fermentation raises alcohol by about…","1.5% abv","0.5% abv","3% abv","5% abv"],
-[24,"Autolysis gives sparkling wine flavours of…",["Biscuit","Bread"],["Butter","Cream","Vanilla","Petrol"]],
+S([24,"Autolysis gives sparkling wine flavours of…",["Biscuit","Bread"],["Butter","Cream","Vanilla","Petrol"]]),
 [24,"What is the purpose of riddling?","To move the lees into the neck of the bottle","To add sugar","To start the second fermentation","To remove the cork"],
 [24,"In disgorgement, the lees are removed by…","Freezing the neck so a plug of ice is expelled","Filtering the wine","Pouring off into a decanter","Centrifuging the bottle"],
 [24,"What does the dosage determine?","The final sweetness","The alcohol level","The amount of bubbles","The vintage"],
@@ -382,13 +461,13 @@ const Q=[
 [24,"Minimum lees ageing for the least expensive Champagnes?","12 months","6 months","24 months","36 months"],
 [24,"Non-vintage Champagne is…","A blend of base wines from several vintages","From one exceptional year","Made by the tank method","Sweet"],
 [24,"Most Cava comes from…","Catalunya","Rioja","Priorat","Rías Baixas"],
-[24,"South Africa's term for traditional-method sparkling wine?","Cap Classique","Méthode Cap","Cape Blend","Western Cape Brut"],
+[24,"South Africa's term for traditional-method sparkling wine?","Cap Classique","Cape Blend","Méthode traditionnelle","Western Cape"],
 [24,"Why use the tank method?","To avoid autolytic flavours, e.g. with aromatic grapes","To add biscuit and bread flavours","To make the wine age longer","It is required for Champagne"],
 [24,"In the Asti method…","Juice ferments, the tank is sealed partway, then yeast is filtered out","A dry base wine is refermented in bottle","Grapes are dried before fermentation","Alcohol is added to stop fermentation"],
 [24,"Prosecco is made from…","Glera","Moscato","Garganega","Cortese"],
 [24,"Asti DOCG is made from…","Moscato","Glera","Barbera","Chardonnay"],
 [24,"Prosecco rosé gets its colour from…","A small proportion of Pinot Noir","Skin contact with Glera","Adding red wine from Corvina","Oak ageing"],
-[24,"Vintage Champagne gains which notes from bottle age?",["Nuts","Honey"],["Banana","Candy","Petrol","Leather"]],
+S([24,"Vintage Champagne gains which notes from bottle age?",["Nuts","Honey"],["Banana","Candy","Petrol","Leather"]]),
 [24,"Which wines don't have to mention PDO status on the label?",["Champagne","Cava"],["Prosecco","Asti"]],
 [24,"Where does the CO₂ in most premium sparkling wines come from?","A by-product of fermentation","Pumping carbon dioxide through the wine","Oak ageing","Fortification"],
 [24,"The two most common methods of making sparkling wine?",["Bottle fermentation","Tank fermentation"],["Fortification","Solera ageing","Carbonic maceration"]],
@@ -397,13 +476,13 @@ const Q=[
 [24,"Why must the second fermentation take place in a sealed vessel?","To stop the CO₂ escaping","To keep the alcohol low","To add autolytic flavours","To stop the wine oxidising"],
 [24,"In the traditional method, the bottle is first sealed with…","A crown cap","A thick cork and wire cage","A screw cap","A glass stopper"],
 [24,"Which label terms mean a wine was made by the traditional method?",["Traditional Method","Méthode traditionnelle"],["Tank method","Asti method","Brut"]],
-[24,"What determines the intensity of autolytic flavours?","The time the wine spends in contact with the lees","The dosage","The pressure in the bottle","The size of the bubbles"],
+S([24,"What determines the intensity of autolytic flavours?","The time the wine spends in contact with the lees","The dosage","The pressure in the bottle","The size of the bubbles"]),
 [24,"Riddling can be done…",["By hand","With a gyropalette"],["By filtration","By freezing the neck"]],
 [24,"What is the liqueur d'expédition?","Wine and, usually, sugar, added before resealing","The yeast and sugar added for the second fermentation","The frozen plug of lees","Grape spirit added to stop fermentation"],
 [24,"'Demi-Sec' on a sparkling wine label indicates…","Medium sweetness","Dry","Low alcohol","A single vintage"],
 [24,"After dosage, a traditional-method wine is resealed with…",["A thick cork","A wire cage"],["A crown cap","A screw cap"]],
-[24,"Why is Champagne's climate ideal for sparkling base wine?","It is cool, giving low alcohol and high acidity","It is warm, giving ripe fruit flavours","It is hot, giving high alcohol","It is dry, giving concentrated grapes"],
-[24,"A very good-quality Champagne has flavours of…",["Apple","Lemon","Toasted bread","Biscuit"],["Melon","Black cherry","Petrol"]],
+S([24,"Why is Champagne's climate ideal for sparkling base wine?","It is cool, giving low alcohol and high acidity","It is warm, giving ripe fruit flavours","It is hot, giving high alcohol","It is dry, giving concentrated grapes"]),
+S([24,"A very good-quality Champagne has flavours of…",["Apple","Lemon","Toasted bread","Biscuit"],["Melon","Black cherry","Petrol"]]),
 [24,"Vintage Champagne is…",["Made only in exceptional years","Aged on its lees for a long period","Given extended bottle ageing after disgorgement","Produced in small quantities"],["A blend of several vintages","Made by the tank method","Inexpensive"]],
 [24,"Which grapes may be used for Cava?",["Local Spanish varieties","Chardonnay","Pinot Noir"],["Glera","Moscato","Palomino"]],
 [24,"Why may grapes for Cava be harvested early?","To retain high acidity in Catalunya's warm climate","To avoid autumn rain","To add autolytic flavours","To make the wine sweeter"],
@@ -412,10 +491,10 @@ const Q=[
 [24,"Cap Classique may be made from…",["Chardonnay","Pinot Noir","Chenin Blanc"],["Glera","Moscato","Palomino"]],
 [24,"In the tank method, the lees are removed by…","Filtration","Riddling and disgorgement","Freezing the neck","Racking into barrels"],
 [24,"Compared with bottle fermentation, the tank method is…",["Less expensive","Less labour intensive","Without autolytic character"],["Better for long lees ageing","More complex"]],
-[24,"Glera gives wines with aromas of…",["Pear","Melon","Blossom"],["Biscuit","Bread","Black cherry"]],
+S([24,"Glera gives wines with aromas of…",["Pear","Melon","Blossom"],["Biscuit","Bread","Black cherry"]]),
 [24,"Prosecco DOC is typically…",["Dry","Off-dry"],["Sweet","Made by the traditional method"]],
-[24,"Asti DOCG is…",["Sweet","Fruity","Light-bodied","Fully sparkling","Low in alcohol"],["Dry","Full-bodied","High in alcohol"]],
-[24,"Moscato gives Asti DOCG flavours of…",["Grapes","Peaches","Pears"],["Lemon","Biscuit","Black cherry"]],
+S([24,"Asti DOCG is…",["Sweet","Fruity","Light-bodied","Fully sparkling","Low in alcohol"],["Dry","Full-bodied","High in alcohol"]]),
+S([24,"Moscato gives Asti DOCG flavours of…",["Grapes","Peaches","Pears"],["Lemon","Biscuit","Black cherry"]]),
 [24,"Asti DOCG comes from…","Piemonte","Tuscany","Catalunya","Champagne"],
 
 [25,"Sherry's base grape is…","Palomino","Pedro Ximénez","Moscato","Tempranillo"],
@@ -424,41 +503,43 @@ const Q=[
 [25,"Fino is fortified to about…","15% abv","17% abv","19% abv","20% abv"],
 [25,"Oloroso…",["Is fortified to about 17% abv","Ages oxidatively","Ages without flor"],["Is fortified to about 15% abv","Ages under flor"]],
 [25,"Amontillado is…","Aged under flor, then refortified and aged oxidatively","Aged only under flor","Aged only oxidatively","Made from sun-dried grapes"],
-[25,"Typical Fino?",["Pale lemon colour","Apple","Almonds","Bread dough","Best served chilled"],["Brown colour","Raisin","Walnut","Fig","Honey"]],
+S([25,"Typical Fino?",["Pale lemon colour","Apple","Almonds","Bread dough","Best served chilled"],["Brown colour","Raisin","Walnut","Fig","Honey"]]),
 [25,"'Pale Cream' Sherry is…","A sweetened Fino","A sweetened Oloroso","A PX blend","A dry Amontillado"],
 [25,"PX Sherry is made from…","Sun-dried Pedro Ximénez grapes","Palomino under flor","Botrytised Palomino","Black grapes"],
-[25,"Port grapes come from…","The Upper Douro, Portugal","Jerez, Spain","Madeira","The Minho, Portugal"],
+[25,"Port grapes come from…","The Upper Douro, Portugal","Jerez, Spain","Ribera del Duero, Spain","Catalunya, Spain"],
 [25,"How is Port fermentation interrupted?","Adding grape spirit","Filtering the yeast","Chilling the tank","Adding sugar"],
 [25,"Traditional method of extracting colour and tannin for Port?","Foot treading","Pumping over","Punching down","Carbonic maceration"],
 [25,"Late Bottled Vintage Port is…","Like a Reserve Ruby but from a single vintage","An aged Tawny","A Vintage Port bottled early","A white Port"],
 [25,"Vintage Port can mature in bottle for…","At least 20 years","About 5 years","About 2 years","It shouldn't be aged"],
 [25,"Age indications on the best Tawny Ports?","10, 20, 30 or 40 years","5, 10, 15 years","3, 6, 9 years","25, 50, 75 years"],
-[25,"Tawny Port develops which notes?",["Walnut","Coffee","Caramel","Dried fruit"],["Black cherry","Blackberry","Bread dough","Petrol"]],
+S([25,"Tawny Port develops which notes?",["Walnut","Coffee","Caramel","Dried fruit"],["Black cherry","Blackberry","Bread dough","Petrol"]]),
 [25,"Ruby-style Ports are aged in…","Large vessels (old-oak casks or steel)","Small new barrels","Under flor","In bottle only"],
 [25,"Traditionally, why was wine fortified?","To protect it from spoilage","To make it sweeter","To deepen its colour","To add oak flavours"],
 [25,"Which is true of Port and Sherry?","All Port is sweet; most Sherry is dry","All Sherry is sweet; most Port is dry","Both are always dry","Both are always sweet"],
 [25,"Ageing under a layer of flor is known as…","Biological ageing","Oxidative ageing","Bottle ageing","Lees ageing"],
-[25,"What does flor do for the wine?",["Protects it from oxygen","Gives it bread dough flavours"],["Adds sweetness","Raises the alcohol","Deepens the colour"]],
+S([25,"What does flor do for the wine?",["Protects it from oxygen","Gives it bread dough flavours"],["Adds sweetness","Raises the alcohol","Deepens the colour"]]),
 [25,"After bottling, Fino should be drunk…","As early as possible","After 5–10 years","Only after decanting","After a year in bottle"],
-[25,"Typical Oloroso?",["Brown colour","Raisins","Prunes","Walnuts","Caramel"],["Pale lemon colour","Apple","Almonds","Bread dough"]],
-[25,"Amontillado Sherry…",["Is deeper in colour than Fino","Has bread dough flavours from flor","Has walnut/caramel flavours from oxidative ageing"],["Is paler than Fino","Is sweet","Has fig and molasses flavours"]],
+S([25,"Typical Oloroso?",["Brown colour","Raisins","Prunes","Walnuts","Caramel"],["Pale lemon colour","Apple","Almonds","Bread dough"]]),
+S([25,"Amontillado Sherry…",["Is deeper in colour than Fino","Has bread dough flavours from flor","Has walnut/caramel flavours from oxidative ageing"],["Is paler than Fino","Is sweet","Has fig and molasses flavours"]]),
 [25,"Sweetened Sherries must…","Carry a different or supplementary label term","Be made from Pedro Ximénez only","Be aged under flor","Be sold within a year"],
 [25,"'Medium' and 'Cream' Sherries are usually…","Sweetened Amontillado or Oloroso","Sweetened Fino","Dry Oloroso","Unfortified Palomino"],
-[25,"Typical PX Sherry?",["Deep brown colour","Sweet","Fig","Prune","Raisin","Liquorice","Molasses"],["Pale lemon colour","Dry","Apple","Almonds"]],
+S([25,"Typical PX Sherry?",["Deep brown colour","Sweet","Fig","Prune","Raisin","Liquorice","Molasses"],["Pale lemon colour","Dry","Apple","Almonds"]]),
 [25,"PX Sherry is often used to…","Sweeten Cream Sherries","Fortify Fino","Feed the flor","Colour Oloroso"],
 [25,"Port is made from…","A blend of local black grape varieties","Palomino","Pedro Ximénez","A single white variety"],
 [25,"Most Ports are…","Blends of wines from several vintages","From a single vintage","From a single vineyard","Aged under flor"],
-[25,"Ruby-style Port has flavours of…",["Cooked black cherry","Cooked blackberry"],["Walnut","Coffee","Caramel","Bread dough"]],
+S([25,"Ruby-style Port has flavours of…",["Cooked black cherry","Cooked blackberry"],["Walnut","Coffee","Caramel","Bread dough"]]),
 [25,"Reserve Ruby Port differs from Ruby Port by…","Better-quality wines with greater flavour intensity","Coming from a single vintage","Ageing in small barrels","Ageing under flor"],
 [25,"Vintage Port is made…","From a single exceptional vintage, only in 'declared' years","Every year","From several vintages","After long ageing in small barrels"],
-[25,"As Vintage Port matures in bottle, it…",["Turns garnet","Develops dried fruit","Develops leather","Develops forest floor"],["Turns brown","Develops walnut","Develops coffee","Develops bread dough"]],
+S([25,"As Vintage Port matures in bottle, it…",["Turns garnet","Develops dried fruit","Develops leather","Develops forest floor"],["Turns brown","Develops walnut","Develops coffee","Develops bread dough"]]),
 [25,"Why must Vintage Port be decanted?","A thick deposit forms","It is too high in alcohol","To remove the flor","To soften the sweetness"],
-[25,"The best Tawny Ports get their colour from…","Extended oxidative ageing in small barrels","Ageing in large old-oak casks","Ageing under flor","Long ageing in bottle"],
-[25,"Inexpensive Tawny Port is…",["Simple","Fruity","Low in tannin","Pale colour"],["Deep brown colour","Complex","High in tannin","Aged at least 20 years"]]
+S([25,"The best Tawny Ports get their colour from…","Extended oxidative ageing in small barrels","Ageing in large old-oak casks","Ageing under flor","Long ageing in bottle"]),
+S([25,"Inexpensive Tawny Port is…",["Simple","Fruity","Low in tannin","Pale colour"],["Deep brown colour","Complex","High in tannin","Aged at least 20 years"]])
 ];
 
 const $=id=>document.getElementById(id);
-let chap="sel", sel=new Set(Object.keys(CH)), deck=[], i=0, right=0, answered=0, missed=[];
+// All and Ch 1–25 are a one-row slider (slider.js, shared with the Regions page); ★ Remember and Structure sit after it
+const chipEdges=slider($("chips"));
+let chap="sel", sel=new Set(Object.keys(CH)), struct=true, deck=[], i=0, right=0, answered=0, missed=[];
 // Starred ("Remember") questions: one doc per question in "starred"; deleted when unstarred
 function key(q){let h=0;for(const c of q[1])h=(h*31+c.charCodeAt(0))|0;return "q"+(h>>>0).toString(36)}
 const byKey={}; Q.forEach(q=>byKey[key(q)]=q);
@@ -489,9 +570,14 @@ function toggleStar(q){
 function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 
 function chips(){
-  const c=$("chips"); c.innerHTML="";
+  const c0=$("chips"), c2=$("chips2"), sl=c0.scrollLeft; c0.innerHTML=""; c2.innerHTML="";
   const n=starDeck().length, NCH=Object.keys(CH).length;
-  [["all",(chap==="sel"&&sel.size===NCH)?"None":"All"],...Object.keys(CH).map(k=>[k,"Ch "+k]),["starred","★ Remember ("+n+")"]].forEach(([v,l])=>{
+  [["all",(chap==="sel"&&sel.size===NCH)?"None":"All"],...Object.keys(CH).map(k=>[k,"Ch "+k]),["starred","★ Remember ("+n+")"],["struct","Structure"]].forEach(([v,l])=>{
+    if(v==="struct"){ // switch: on = structure questions (colour, tannin, acidity, body, flavours, aromas) included, off = left out
+      const b=document.createElement("button"); b.className="chip sw"; b.id="chip-struct"; b.setAttribute("role","switch"); b.setAttribute("aria-checked",String(struct));
+      b.title=struct?"Structure questions included (colour, tannin, acidity, body, flavours, aromas); tap to leave them out":"Structure questions left out; tap to include them"; b.innerHTML='<span class="trk"></span>Structure';
+      b.onclick=()=>{struct=!struct; start()}; c2.appendChild(b); return;
+    }
     const b=document.createElement("button"); b.className="chip"+(v==="starred"?" miss":""); b.id="chip-"+v; b.textContent=l;
     if(v==="starred"&&!n&&chap!=="starred") b.disabled=true;
     const on=v==="starred"?chap==="starred":v==="all"?false:(chap==="sel"&&sel.has(v));
@@ -500,12 +586,13 @@ function chips(){
       if(v==="starred"){chap="starred";sel.clear()}
       else if(v==="all"){const full=chap==="sel"&&sel.size===NCH; chap="sel"; sel=full?new Set():new Set(Object.keys(CH))}
       else{if(chap!=="sel"){chap="sel";sel.clear()} sel.has(v)?sel.delete(v):sel.add(v)}
-      start()}; c.appendChild(b);
+      start()}; (v==="starred"?c2:c0).appendChild(b);
   });
+  c0.scrollLeft=sl; chipEdges();
 }
 function start(list){
   if(!list) savePrefs();
-  deck = shuffle(parts(list || (chap==="starred"?starDeck():Q.filter(q=>sel.has(String(q[0]))))));
+  deck = shuffle(parts(list || (chap==="starred"?starDeck():Q.filter(q=>sel.has(String(q[0])))).filter(q=>struct||!q.s)));
   i=0; right=0; answered=0; missed=[]; chips(); show();
 }
 function stats(){
@@ -516,7 +603,7 @@ function stats(){
 function show(){
   stats();
   const card=$("card");
-  if(!deck.length){card.className="card end";card.innerHTML=chap==="starred"?`<div class="tag">Nothing starred</div><p class="sub">Tap ☆ on any question to remember it.</p>`:`<div class="tag">No chapters selected</div><p class="sub">Tap one or more chapters, or All.</p>`;return}
+  if(!deck.length){card.className="card end";card.innerHTML=chap==="starred"?(!struct&&starDeck().length?`<div class="tag">Only structure questions starred</div><p class="sub">Turn Structure on to see them.</p>`:`<div class="tag">Nothing starred</div><p class="sub">Tap ☆ on any question to remember it.</p>`):(!struct&&sel.size?`<div class="tag">Only structure questions here</div><p class="sub">Turn Structure on, or add chapters.</p>`:`<div class="tag">No chapters selected</div><p class="sub">Tap one or more chapters, or All.</p>`);return}
   if(i>=deck.length){return end()}
   const q=deck[i]; const opts=build(q);
   card.className="card";
@@ -580,9 +667,9 @@ function end(){
 }
 // Remember the last chip settings in this browser
 const PREF="wset2-prefs";
-function savePrefs(){try{localStorage.setItem(PREF,JSON.stringify({chap,sel:[...sel]}))}catch(e){}}
-function starsIn(){if(chap==="starred"&&!deck.length&&starDeck().length)start()}
-try{const p=JSON.parse(localStorage.getItem(PREF)||"null"); if(p){const ok=new Set(Object.keys(CH)); chap=p.chap==="starred"?"starred":"sel"; sel=new Set((p.sel||[]).filter(x=>ok.has(x)))}}catch(e){}
+function savePrefs(){try{localStorage.setItem(PREF,JSON.stringify({chap,sel:[...sel],struct}))}catch(e){}}
+function starsIn(){if(chap==="starred"&&!deck.length&&starDeck().some(q=>struct||!q.s))start()}
+try{const p=JSON.parse(localStorage.getItem(PREF)||"null"); if(p){const ok=new Set(Object.keys(CH)); chap=p.chap==="starred"?"starred":"sel"; sel=new Set((p.sel||[]).filter(x=>ok.has(x))); struct=p.struct!==false}}catch(e){}
 start();
 initStore();
 </script>

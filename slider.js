@@ -1,4 +1,4 @@
-// Shared by the Regions page (variety.html) and the select tests (wset2-select-test.html).
+// Shared by the Regions page (variety.html), the select tests (wset2-select-test.html) and Chapter Review (wset2-book-text-question-bank.html, slider only).
 
 // One-line sideways slider: edge fades, vertical wheel scrolls sideways, mouse drag. Returns edges() to call after redrawing.
 function slider(el){
