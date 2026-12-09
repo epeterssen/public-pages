@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WSET2 Book Text Question Bank</title>
+<title>Chapter Review</title>
 <link rel="stylesheet" href="slider.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
@@ -96,8 +96,8 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 <div class="wrap">
   <a class="back" href="index.html">← WSET2 Study</a>
   <header>
-    <h1>WSET2 Book Text Question Bank</h1>
-    <p class="sub">All 25 chapters, from the book. Tap chapters to combine them. Select every right answer, then Submit.</p>
+    <h1>Chapter Review</h1>
+    <p class="sub">Book Chapters.</p>
     <p class="status" id="status">Loading starred questions…</p>
   </header>
   <div class="chiprow"><div class="cchips" id="chips" role="group" aria-label="Chapter"></div><div class="chips2" id="chips2"></div></div>
@@ -447,7 +447,7 @@ S([23,"Brunello di Montalcino DOCG is…",["Powerful and full-bodied","Very high
 [23,"Many Chianti DOCG wines are…",["Simple","Inexpensive","Not intended for ageing"],["Always Riserva","From the historic centre","Very high in alcohol"]],
 [23,"Chianti Classico DOCG Riserva…","Has stricter ageing rules and may show tertiary notes on release","Comes from a single vineyard","Is sweet","Is made by appassimento"],
 [23,"Abruzzo's Montepulciano wines are mostly…",["High volume","Inexpensive","Simple and fruity","For early drinking"],["Aged for decades","Very high in acidity","Made from dried grapes","Pale in colour"]],
-[23,"Classico sites are often…",["In the hilliest part of the region","More concentrated in flavour"],["On flat valley floors","Higher yielding","Lighter in flavour"]],
+[23,"Classico wines…",["Often come from the hilliest part of the region","Are typically more concentrated in flavour than the broader region's"],["Often come from flat valley floors","Are typically lighter in flavour than the broader region's","Must be aged a set number of months before release"]],
 [23,"Which wine is named after its grape and its region?","Barbera d'Asti DOCG","Barolo DOCG","Barbaresco DOCG","Valpolicella DOC"],
 
 S([24,"A sparkling base wine is typically…",["Dry","High acid","Low alcohol"],["Sweet","Low acid","High alcohol"]]),
@@ -572,7 +572,7 @@ function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor
 function chips(){
   const c0=$("chips"), c2=$("chips2"), sl=c0.scrollLeft; c0.innerHTML=""; c2.innerHTML="";
   const n=starDeck().length, NCH=Object.keys(CH).length;
-  [["all",(chap==="sel"&&sel.size===NCH)?"None":"All"],...Object.keys(CH).map(k=>[k,"Ch "+k]),["starred","★ Remember ("+n+")"],["struct","Structure"]].forEach(([v,l])=>{
+  [["all",(chap==="sel"&&sel.size===NCH)?"None":"All"],...Object.keys(CH).map(k=>[k,"Ch "+k]),["starred","★ ("+n+")"],["struct","Structure"]].forEach(([v,l])=>{
     if(v==="struct"){ // switch: on = structure questions (colour, tannin, acidity, body, flavours, aromas) included, off = left out
       const b=document.createElement("button"); b.className="chip sw"; b.id="chip-struct"; b.setAttribute("role","switch"); b.setAttribute("aria-checked",String(struct));
       b.title=struct?"Structure questions included (colour, tannin, acidity, body, flavours, aromas); tap to leave them out":"Structure questions left out; tap to include them"; b.innerHTML='<span class="trk"></span>Structure';
