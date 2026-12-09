@@ -80,10 +80,12 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .big{font-family:var(--display);font-size:3rem;margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.chip.sw{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;line-height:1;padding-top:0;padding-bottom:0;border-color:transparent;background:none;color:var(--muted)}
+.chip.sw{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;line-height:1;padding-top:0;padding-bottom:0;padding-left:2px;border-color:transparent;background:none;color:var(--muted)}
 .chip.sw .trk{width:32px;height:18px;border-radius:9px;background:var(--line);position:relative;flex:none;transition:background .15s}
 .chip.sw .trk::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:left .15s}
 .chip.sw[aria-checked="true"]{color:var(--accent)}
+.chip.sw{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tip{position:absolute;z-index:10;padding:4px 8px;border-radius:6px;background:var(--fg);color:var(--bg);font-size:.75rem;white-space:nowrap;pointer-events:none}
 .chip.sw[aria-checked="true"] .trk{background:var(--accent)}
 .chip.sw[aria-checked="true"] .trk::after{left:16px}
 @media (prefers-reduced-motion: reduce){.fill{transition:none}.chip.sw .trk,.chip.sw .trk::after{transition:none}}
@@ -575,8 +577,9 @@ function chips(){
   [["all",(chap==="sel"&&sel.size===NCH)?"None":"All"],...Object.keys(CH).map(k=>[k,"Ch "+k]),["starred","★ ("+n+")"],["struct","Structure"]].forEach(([v,l])=>{
     if(v==="struct"){ // switch: on = structure questions (colour, tannin, acidity, body, flavours, aromas) included, off = left out
       const b=document.createElement("button"); b.className="chip sw"; b.id="chip-struct"; b.setAttribute("role","switch"); b.setAttribute("aria-checked",String(struct));
-      b.title=struct?"Structure questions included (colour, tannin, acidity, body, flavours, aromas); tap to leave them out":"Structure questions left out; tap to include them"; b.innerHTML='<span class="trk"></span>Structure';
-      b.onclick=()=>{struct=!struct; start()}; c2.appendChild(b); return;
+      b.title="Toggle structure questions."; b.setAttribute("aria-label","Toggle structure questions."); b.innerHTML='<span class="trk"></span>';
+      longPress(b,"Toggle structure questions.");
+      b.onclick=()=>{if(b.dataset.lp){delete b.dataset.lp;return} struct=!struct; start()}; c2.appendChild(b); return;
     }
     const b=document.createElement("button"); b.className="chip"+(v==="starred"?" miss":""); b.id="chip-"+v; b.textContent=l;
     if(v==="starred"&&!n&&chap!=="starred") b.disabled=true;
@@ -603,7 +606,7 @@ function stats(){
 function show(){
   stats();
   const card=$("card");
-  if(!deck.length){card.className="card end";card.innerHTML=chap==="starred"?(!struct&&starDeck().length?`<div class="tag">Only structure questions starred</div><p class="sub">Turn Structure on to see them.</p>`:`<div class="tag">Nothing starred</div><p class="sub">Tap ☆ on any question to remember it.</p>`):(!struct&&sel.size?`<div class="tag">Only structure questions here</div><p class="sub">Turn Structure on, or add chapters.</p>`:`<div class="tag">No chapters selected</div><p class="sub">Tap one or more chapters, or All.</p>`);return}
+  if(!deck.length){card.className="card end";card.innerHTML=chap==="starred"?(!struct&&starDeck().length?`<div class="tag">Only structure questions starred</div><p class="sub">Turn the structure switch on to see them.</p>`:`<div class="tag">Nothing starred</div><p class="sub">Tap ☆ on any question to remember it.</p>`):(!struct&&sel.size?`<div class="tag">Only structure questions here</div><p class="sub">Turn the structure switch on, or add chapters.</p>`:`<div class="tag">No chapters selected</div><p class="sub">Tap one or more chapters, or All.</p>`);return}
   if(i>=deck.length){return end()}
   const q=deck[i]; const opts=build(q);
   card.className="card";
@@ -664,6 +667,16 @@ function end(){
   const row=card.querySelector(".row");
   if(missed.length){const m=document.createElement("button");m.className="btn";m.id="redo-missed";m.textContent=`Retry ${missed.length} missed`;const list=missed.slice();m.onclick=()=>start(list);row.appendChild(m)}
   const r=document.createElement("button");r.className="btn ghost";r.id="restart";r.textContent="Start over";r.onclick=()=>start();row.appendChild(r);
+}
+// Long press (touch): show a small label above the element instead of tapping it
+function longPress(el,text){let t=null;
+  const clear=()=>{clearTimeout(t);t=null};
+  el.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return; delete el.dataset.lp; clear(); t=setTimeout(()=>{t=null; el.dataset.lp="1";
+    const r=el.getBoundingClientRect(), d=document.createElement("div"); d.className="tip"; d.textContent=text; document.body.appendChild(d);
+    const x=Math.max(8,Math.min(r.left+scrollX+r.width/2-d.offsetWidth/2,document.documentElement.clientWidth-d.offsetWidth-8));
+    d.style.left=x+"px"; d.style.top=(r.top+scrollY-d.offsetHeight-6)+"px"; setTimeout(()=>d.remove(),1800)},500)});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,clear));
+  el.addEventListener("contextmenu",e=>e.preventDefault());
 }
 // Remember the last chip settings in this browser
 const PREF="wset2-prefs";
