@@ -67,6 +67,7 @@ h3.with-btn .reveal-all{font-weight:400}
 .quiz-all tbody tr:not(.shown) td{color:transparent;user-select:none}
 .sortable.quiz-all thead th{white-space:normal;vertical-align:bottom}
 .grid th,.grid td{vertical-align:top}
+.merge1 th.rep{color:transparent}.merge1 th.rep mark{background:none}.merge1 th.nb{border-bottom-color:transparent}
 .sat tbody th{width:38%}
 .sat th,.sat td{vertical-align:top}
 @media (max-width:480px){table{font-size:.85rem}th,td{padding:7px 6px}}
@@ -307,6 +308,25 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 </table>
 </div>
 </div>
+<div class="tpanel" data-tab="Flavours" hidden>
+
+<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter flavours"><span class="count"></span></div>
+<div class="scroll">
+<table class="grid merge1">
+<thead><tr><th>Wine</th><th>Style</th><th>Flavours</th><th>Drink/Serve/Process</th></tr></thead>
+<tbody>
+<tr><th>Sherry</th><td>Fino</td><td>Apple, almonds<br>Flor (bread dough)</td><td>As early as possible<br>Chilled</td></tr>
+<tr><th>Sherry</th><td>Oloroso</td><td>Dried fruits (raisins, prunes)<br>Oxidation (walnuts, caramel)</td><td>—</td></tr>
+<tr><th>Sherry</th><td>Amontillado</td><td>Flor (bread dough)<br>Oxidation (walnuts, caramel)</td><td>—</td></tr>
+<tr><th>Sherry</th><td>PX (Pedro Ximénez)</td><td>Dried fruit (fig, raisin, prune)<br>Liquorice, molasses</td><td>Concentrated by sun-drying</td></tr>
+<tr><th>Port</th><td>Ruby-style</td><td>Cooked black fruits (black cherry, blackberry)</td><td>Bottled ready to drink</td></tr>
+<tr><th>Port</th><td>Inexpensive Ruby</td><td>Red and black fruit</td><td>—</td></tr>
+<tr><th>Port</th><td>Vintage</td><td>Tertiary (dried fruit, leather, forest floor)</td><td>20+ years<br>Decanted</td></tr>
+<tr><th>Port</th><td>Tawny (aged)</td><td>Dried fruit<br>Oxidation (walnut, caramel, coffee)</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+</div>
 </details>
 
 <details>
@@ -457,6 +477,15 @@ document.querySelectorAll("table.groups").forEach(t=>{
 });
 </script>
 <script>
+// Flavours: each style is its own row (filtered row by row); the wine name is in every row but shown only on the first visible row of its wine,
+// and the border under it is hidden while the next visible row is the same wine, so it looks like one merged cell.
+document.querySelectorAll("table.merge1").forEach(t=>{
+  const rows=[...t.tBodies[0].rows], f=t.closest(".scroll").previousElementSibling.querySelector("input.filter");
+  const draw=()=>{const vis=rows.filter(r=>!r.hidden); vis.forEach((r,k)=>{const w=r.cells[0].textContent, p=vis[k-1], n=vis[k+1]; r.cells[0].classList.toggle("rep",!!p&&p.cells[0].textContent===w); r.cells[0].classList.toggle("nb",!!n&&n.cells[0].textContent===w);});};
+  f.addEventListener("input",draw); draw();
+});
+</script>
+<script>
 // Notes and Tannins: one section, one table per tab. One filter box drives every tab's own (hidden) filter;
 // each tab's toggle, count and Widen button sit in the shared bar and show only on their tab. Chosen tab remembered per browser.
 document.querySelectorAll("details").forEach(d=>{
@@ -481,6 +510,10 @@ document.querySelectorAll("details").forEach(d=>{
   const show=i=>{panels.forEach((p,j)=>p.hidden=j!==i); bs.forEach((b,j)=>b.setAttribute("aria-selected",j===i)); bar.querySelectorAll("[data-p]").forEach(e=>e.hidden=+e.dataset.p!==i); try{localStorage.setItem(key,i)}catch(e){}};
   bs.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
   let i0=0; try{i0=+localStorage.getItem(key)||0}catch(e){} show(i0<panels.length?i0:0);
+  // Section open/closed remembered per browser, restored on load
+  const okey="grapesOpen-"+(d.id||"");
+  try{if(localStorage.getItem(okey)==="1")d.open=true;}catch(e){}
+  d.addEventListener("toggle",()=>{try{localStorage.setItem(okey,d.open?"1":"0")}catch(e){}});
   // Filter text remembered per browser, restored on load
   const fkey="grapesFilter-"+(d.id||"");
   f.addEventListener("input",()=>{own.forEach(o=>{o.value=f.value; o.dispatchEvent(new Event("input"));}); try{localStorage.setItem(fkey,f.value)}catch(e){}});
