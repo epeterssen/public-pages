@@ -81,6 +81,7 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 .sortable thead th[aria-sort="descending"]::after{content:"▼"}
 .pairs tbody th{vertical-align:top}
 .pairs tr.tx{display:none}
+.vs thead th[title]{cursor:help}.vs tr.tx{display:none}.vs.only-f tr>:nth-child(n+6),.vs.only-s tr>:nth-child(4),.vs.only-s tr>:nth-child(5){display:none}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .seg button{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:0;border-left:1px solid var(--line);padding:3px 10px;cursor:pointer}
 .seg button:first-child{border-left:0}
@@ -102,87 +103,75 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 
 <details id="notes">
 <summary><h2>Notes and Tannins</h2></summary>
-<div class="tpanel" data-tab="Flavours">
+<div class="tpanel" data-tab="Varieties and Styles">
 
-<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter flavours"><span class="count"></span></div>
+<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter varieties and styles"><span class="seg vsseg" role="group" aria-label="Show columns"><button type="button" data-v="f" aria-pressed="false">Flavours</button><button type="button" data-v="s" aria-pressed="false">Structure</button><button type="button" data-v="" aria-pressed="true">All</button></span><span class="count"></span></div>
 <div class="scroll">
-<table class="grid merge1">
-<thead><tr><th class="ch">Ch</th><th>Wine/Grape</th><th>Style</th><th>Flavours</th><th>Drink/Serve/Process</th></tr></thead>
+<table class="grid merge1 vs">
+<thead><tr><th class="ch">Ch</th><th>Wine/Grape</th><th>Style</th><th>Flavours</th><th>Drink/Serve/Process</th><th title="L = Light, M = Medium, F = Full">Body</th><th title="L = Low, M = Medium, H = High, VH = Very high">Tannins</th><th title="L = Low, M = Medium, H = High, VH = Very high">Acidity</th><th title="L = Low, H = High">Alcohol</th></tr></thead>
 <tbody>
-<tr><td class="ch">21</td><th>Cortese</th><td>—</td><td>Floral (blossom)<br>Green fruit (apple, pear)<br>Citrus fruit (lemon)</td><td>Dry</td></tr>
-<tr><td class="ch">21</td><th>Cortese</th><td>Gavi DOCG</td><td>—</td><td>Inert vessels, no oak<br>Ready to drink<br>Not intended to age</td></tr>
-<tr><td class="ch">21</td><th>Garganega</th><td>—</td><td>Green fruit (apple, pear)<br>Citrus fruit (lemon)<br>Stone fruit (peach)</td><td>Dry</td></tr>
-<tr><td class="ch">21</td><th>Garganega</th><td>Soave DOC</td><td>—</td><td>Inert vessels, no oak<br>Young and fresh</td></tr>
-<tr><td class="ch">21</td><th>Garganega</th><td>Soave DOC Classico</td><td>Bottle age (honey, almonds)</td><td>—</td></tr>
-<tr><td class="ch">21</td><th>Garganega</th><td>Recioto di Soave DOCG</td><td>—</td><td>Appassimento<br>Sweet</td></tr>
-<tr><td class="ch">21</td><th>Verdicchio</th><td>—</td><td>Simple, fruity<br>Green fruit (apple, pear)<br>Citrus fruit (lemon)<br>Herbal (fennel)</td><td>Not intended to age<br>Dry</td></tr>
-<tr><td class="ch">21</td><th>Verdicchio</th><td>Outstanding</td><td>Bottle age (honey, nuts)</td><td>—</td></tr>
-<tr><td class="ch">21</td><th>Fiano</th><td>—</td><td>Stone fruit (peach)<br>Tropical fruit (melon, mango)<br>Lees (bread, biscuit)<br>Oak (smoke)</td><td>Often drunk young</td></tr>
-<tr><td class="ch">21</td><th>Fiano</th><td>Good quality</td><td>Bottle age (honey)</td><td>—</td></tr>
-<tr><td class="ch">22</td><th>Nebbiolo</th><td>—</td><td>Red fruit (red cherry, red plum)<br>Dried herbs<br>Floral (rose, violet)<br>Tertiary (mushroom, tobacco, leather)</td><td>Long oak ageing<br>Improves with bottle age</td></tr>
-<tr><td class="ch">22</td><th>Nebbiolo</th><td>Barolo DOCG</td><td>Pronounced</td><td>Long ageing potential</td></tr>
-<tr><td class="ch">22</td><th>Nebbiolo</th><td>Barbaresco DOCG</td><td>—</td><td>Long ageing potential</td></tr>
-<tr><td class="ch">22</td><th>Barbera</th><td>—</td><td>Fruity<br>Red fruit (red cherry, red plum)<br>Black pepper</td><td>Often unoaked<br>Drink younger than Neb<br>&lt; ageing potential than Neb</td></tr>
-<tr><td class="ch">22</td><th>Corvina</th><td>—</td><td>Red fruit (red cherry, red plum)</td><td>—</td></tr>
-<tr><td class="ch">22</td><th>Corvina</th><td>Valpolicella DOC</td><td>Simple, fruity</td><td>Rarely new oak<br>Drink young</td></tr>
-<tr><td class="ch">22</td><th>Corvina</th><td>Valpolicella DOC Classico</td><td>More complexity</td><td>—</td></tr>
-<tr><td class="ch">22</td><th>Corvina</th><td>Amarone della Valpolicella DOCG</td><td>Fresh fruit (red cherry)<br>Dried fruit (raisin, prune, fig)</td><td>Appassimento<br>Can age in bottle<br>Dry to off-dry</td></tr>
-<tr><td class="ch">22</td><th>Corvina</th><td>Recioto della Valpolicella DOCG</td><td>—</td><td>Appassimento<br>Sweet</td></tr>
-<tr><td class="ch">23</td><th>Sangiovese</th><td>—</td><td>Red fruits (red cherries, red plums)<br>Dried herbs</td><td>Dry</td></tr>
-<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti DOCG</td><td>Simple</td><td>Not intended to age</td></tr>
-<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti Classico DOCG</td><td>Red fruit<br>Dried herbs<br>Oak (cloves, cedar)<br>Bottle age (meat, leather)</td><td>—</td></tr>
-<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti Classico DOCG Riserva</td><td>More tertiary notes</td><td>—</td></tr>
-<tr><td class="ch">23</td><th>Sangiovese</th><td>Brunello di Montalcino DOCG</td><td>—</td><td>Oak before release<br>Long ageing potential</td></tr>
-<tr><td class="ch">23</td><th>Montepulciano</th><td>—</td><td>Black fruit (black plum, black cherry)</td><td>—</td></tr>
-<tr><td class="ch">23</td><th>Montepulciano</th><td>Montepulciano d'Abruzzo DOC</td><td>Simple, fruity</td><td>High volume and inexpensive<br>Early drinking</td></tr>
-<tr><td class="ch">24</td><th>Champagne</th><td>Inexpensive NV</td><td>Apple<br>Light autolytic</td><td>Dry</td></tr>
-<tr><td class="ch">24</td><th>Champagne</th><td>Good quality</td><td>Green fruit (apple)<br>Citrus fruit (lemon)<br>Autolytic (toasted bread, biscuit)</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>Champagne</th><td>Vintage</td><td>Apple, citrus fruit<br>Autolytic<br>Bottle age (nuts, honey)</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>Cava</th><td>—</td><td>Simple (high-volume brands)<br>Apple, lemon<br>Subtle autolytic</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>SA, USA, AUS, NZ</th><td>Bottle-fermented</td><td>Riper fruit than Champagne</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>Prosecco</th><td>—</td><td>Pear, melon<br>Floral (blossom)</td><td>Dry or off-dry</td></tr>
-<tr><td class="ch">24</td><th>Asti</th><td>—</td><td>Fruity<br>Floral (blossom)<br>Grapes, peaches, pears</td><td>Sweet</td></tr>
-<tr><td class="ch">25</td><th>Sherry</th><td>Fino</td><td>Apple, almonds<br>Flor (bread dough)</td><td>As early as possible<br>Chilled<br>Dry</td></tr>
-<tr><td class="ch">25</td><th>Sherry</th><td>Oloroso</td><td>Dried fruits (raisins, prunes)<br>Oxidation (walnuts, caramel)</td><td>Dry</td></tr>
-<tr><td class="ch">25</td><th>Sherry</th><td>Amontillado</td><td>Flor (bread dough)<br>Oxidation (walnuts, caramel)</td><td>Dry</td></tr>
-<tr><td class="ch">25</td><th>Sherry</th><td>PX (Pedro Ximénez)</td><td>Dried fruit (fig, raisin, prune)<br>Liquorice, molasses</td><td>Concentrated by sun-drying<br>Sweet</td></tr>
-<tr><td class="ch">25</td><th>Port</th><td>Ruby-style</td><td>Fruity<br>Cooked black fruits (black cherry, blackberry)</td><td>Bottled ready to drink<br>Sweet</td></tr>
-<tr><td class="ch">25</td><th>Port</th><td>Inexpensive Ruby</td><td>Simple, fruity<br>Red and black fruit</td><td>Sweet</td></tr>
-<tr><td class="ch">25</td><th>Port</th><td>Vintage</td><td>Tertiary (dried fruit, leather, forest floor)</td><td>20+ years<br>Decanted<br>Sweet</td></tr>
-<tr><td class="ch">25</td><th>Port</th><td>Tawny (aged)</td><td>Dried fruit<br>Oxidation (walnut, caramel, coffee)</td><td>10, 20, 30 or 40 years<br>Sweet</td></tr>
-<tr><td class="ch">25</td><th>Port</th><td>Inexpensive Tawny</td><td>Simple, fruity</td><td>Sweet</td></tr>
+<tr><td class="ch">21</td><th>Cortese</th><td>—</td><td>Floral (blossom)<br>Green fruit (apple, pear)<br>Citrus fruit (lemon)</td><td>Dry</td><td>L</td><td>—</td><td>H</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Cortese</th><td>Gavi DOCG</td><td>—</td><td>Inert vessels, no oak<br>Ready to drink<br>Not intended to age</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Garganega</th><td>—</td><td>Green fruit (apple, pear)<br>Citrus fruit (lemon)<br>Stone fruit (peach)</td><td>Dry</td><td>M</td><td>—</td><td>H</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Garganega</th><td>Soave DOC</td><td>—</td><td>Inert vessels, no oak<br>Young and fresh</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Garganega</th><td>Soave DOC Classico</td><td>Bottle age (honey, almonds)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Garganega</th><td>Recioto di Soave DOCG</td><td>—</td><td>Appassimento<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Verdicchio</th><td>—</td><td>Simple, fruity<br>Green fruit (apple, pear)<br>Citrus fruit (lemon)<br>Herbal (fennel)</td><td>Not intended to age<br>Dry</td><td>M</td><td>—</td><td>H</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Verdicchio</th><td>Outstanding</td><td>Bottle age (honey, nuts)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Verdicchio</th><td>Verdicchio dei Castelli di Jesi DOC</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Fiano</th><td>—</td><td>Stone fruit (peach)<br>Tropical fruit (melon, mango)<br>Lees (bread, biscuit)<br>Oak (smoke)</td><td>Often drunk young</td><td>M–F</td><td>—</td><td>M</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Fiano</th><td>Good quality</td><td>Bottle age (honey)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Fiano</th><td>Fiano di Avellino DOCG</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Nebbiolo</th><td>—</td><td>Red fruit (red cherry, red plum)<br>Dried herbs<br>Floral (rose, violet)<br>Tertiary (mushroom, tobacco, leather)</td><td>Long oak ageing<br>Improves with bottle age</td><td>—</td><td>H</td><td>H</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Nebbiolo</th><td>Barolo DOCG</td><td>Pronounced</td><td>Long ageing potential</td><td>F</td><td>H</td><td>H</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Nebbiolo</th><td>Barbaresco DOCG</td><td>—</td><td>Long ageing potential</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Barbera</th><td>—</td><td>Fruity<br>Red fruit (red cherry, red plum)<br>Black pepper</td><td>Often unoaked<br>Drink younger than Neb<br>Ageing potential &lt; Neb</td><td>—</td><td>L–M</td><td>H</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Barbera</th><td>Barbera d'Asti DOCG</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>—</td><td>Red fruit (red cherry, red plum)</td><td>—</td><td>—</td><td>L–M</td><td>H</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>Valpolicella DOC</td><td>Simple, fruity</td><td>Rarely new oak<br>Drink young</td><td>L</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>Valpolicella DOC Classico</td><td>More complexity</td><td>—</td><td>More</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>Amarone della Valpolicella DOCG</td><td>Fresh fruit (red cherry)<br>Dried fruit (raisin, prune, fig)</td><td>Appassimento<br>Can age in bottle<br>Dry to off-dry</td><td>F</td><td>H</td><td>—</td><td>H (15%)</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>Recioto della Valpolicella DOCG</td><td>—</td><td>Appassimento<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>—</td><td>Red fruits (red cherries, red plums)<br>Dried herbs</td><td>Dry</td><td>—</td><td>H</td><td>H</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti DOCG</td><td>Simple</td><td>Not intended to age</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti Classico DOCG</td><td>Red fruit<br>Dried herbs<br>Oak (cloves, cedar)<br>Bottle age (meat, leather)</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti Classico DOCG Riserva</td><td>More tertiary notes</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>Brunello di Montalcino DOCG</td><td>—</td><td>Oak before release<br>Long ageing potential</td><td>F</td><td>VH</td><td>VH</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Montepulciano</th><td>—</td><td>Black fruit (black plum, black cherry)</td><td>—</td><td>—</td><td>H</td><td>M</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Montepulciano</th><td>Montepulciano d'Abruzzo DOC</td><td>Simple, fruity</td><td>High volume and inexpensive<br>Early drinking</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne</th><td>Inexpensive NV</td><td>Apple<br>Light autolytic</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne</th><td>Good quality</td><td>Green fruit (apple)<br>Citrus fruit (lemon)<br>Autolytic (toasted bread, biscuit)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne</th><td>Vintage</td><td>Apple, citrus fruit<br>Autolytic<br>Bottle age (nuts, honey)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Cava</th><td>—</td><td>Simple (high-volume brands)<br>Apple, lemon<br>Subtle autolytic</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>SA, USA, AUS, NZ</th><td>Bottle-fermented</td><td>Riper fruit than Champagne</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Prosecco</th><td>—</td><td>Pear, melon<br>Floral (blossom)</td><td>Dry or off-dry</td><td>L–M</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Asti</th><td>—</td><td>Fruity<br>Floral (blossom)<br>Grapes, peaches, pears</td><td>Sweet</td><td>L</td><td>—</td><td>—</td><td>L</td></tr>
+<tr><td class="ch">25</td><th>Sherry</th><td>Fino</td><td>Apple, almonds<br>Flor (bread dough)</td><td>As early as possible<br>Chilled<br>Dry</td><td>—</td><td>—</td><td>—</td><td>15%</td></tr>
+<tr><td class="ch">25</td><th>Sherry</th><td>Oloroso</td><td>Dried fruits (raisins, prunes)<br>Oxidation (walnuts, caramel)</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>17%</td></tr>
+<tr><td class="ch">25</td><th>Sherry</th><td>Amontillado</td><td>Flor (bread dough)<br>Oxidation (walnuts, caramel)</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>17%</td></tr>
+<tr><td class="ch">25</td><th>Sherry</th><td>PX (Pedro Ximénez)</td><td>Dried fruit (fig, raisin, prune)<br>Liquorice, molasses</td><td>Concentrated by sun-drying<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Ruby-style</td><td>Fruity<br>Cooked black fruits (black cherry, blackberry)</td><td>Bottled ready to drink<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>H</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Inexpensive Ruby</td><td>Simple, fruity<br>Red and black fruit</td><td>Sweet</td><td>—</td><td>Lower</td><td>—</td><td>H</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Vintage</td><td>Tertiary (dried fruit, leather, forest floor)</td><td>20+ years<br>Decanted<br>Sweet</td><td>—</td><td>H</td><td>—</td><td>H</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Tawny (aged)</td><td>Dried fruit<br>Oxidation (walnut, caramel, coffee)</td><td>10, 20, 30 or 40 years<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>H</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Inexpensive Tawny</td><td>Simple, fruity</td><td>Sweet</td><td>—</td><td>L</td><td>—</td><td>H</td></tr>
 </tbody>
 </table>
 </div>
 </div>
-<div class="tpanel" data-tab="Structure" hidden>
 
-<div class="tools"><button type="button" class="widen" data-key="tanAcidWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter structure"><span class="count"></span></div>
+<div class="tpanel" data-tab="Definitions" hidden>
+
+<div class="tools"><button type="button" class="widen" data-key="definitionsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter definitions"><span class="count"></span></div>
 <div class="scroll">
 <table class="grid merge1">
-<thead><tr><th class="ch">Ch</th><th>Wine/Grape</th><th>Style</th><th>Body</th><th>Tannins</th><th>Acidity</th></tr></thead>
+<thead><tr><th class="ch">Ch</th><th>Term</th><th>Definition</th></tr></thead>
 <tbody>
-<tr><td class="ch">21</td><th>Cortese</th><td>—</td><td>Light</td><td>—</td><td>High</td></tr>
-<tr><td class="ch">21</td><th>Garganega</th><td>—</td><td>Med</td><td>—</td><td>High</td></tr>
-<tr><td class="ch">21</td><th>Verdicchio</th><td>—</td><td>Med</td><td>—</td><td>High</td></tr>
-<tr><td class="ch">21</td><th>Fiano</th><td>—</td><td>Med–full</td><td>—</td><td>Med</td></tr>
-<tr><td class="ch">22</td><th>Nebbiolo</th><td>—</td><td>—</td><td>High</td><td>High</td></tr>
-<tr><td class="ch">22</td><th>Nebbiolo</th><td>Barolo DOCG</td><td>Full</td><td>High</td><td>High</td></tr>
-<tr><td class="ch">22</td><th>Barbera</th><td>—</td><td>—</td><td>Low–med</td><td>High</td></tr>
-<tr><td class="ch">22</td><th>Corvina</th><td>—</td><td>—</td><td>Low–med</td><td>High</td></tr>
-<tr><td class="ch">22</td><th>Corvina</th><td>Valpolicella DOC</td><td>Light</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">22</td><th>Corvina</th><td>Valpolicella DOC Classico</td><td>More</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">22</td><th>Corvina</th><td>Amarone della Valpolicella DOCG</td><td>Full</td><td>High</td><td>—</td></tr>
-<tr><td class="ch">23</td><th>Sangiovese</th><td>—</td><td>—</td><td>High</td><td>High</td></tr>
-<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti Classico DOCG</td><td>Med</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">23</td><th>Sangiovese</th><td>Brunello di Montalcino DOCG</td><td>Full</td><td>Very high</td><td>Very high</td></tr>
-<tr><td class="ch">23</td><th>Montepulciano</th><td>—</td><td>—</td><td>High</td><td>Med</td></tr>
-<tr><td class="ch">24</td><th>Champagne</th><td>—</td><td>—</td><td>—</td><td>High</td></tr>
-<tr><td class="ch">24</td><th>Prosecco</th><td>—</td><td>Light–med</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>Asti</th><td>—</td><td>Light</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">25</td><th>Port</th><td>Inexpensive Ruby</td><td>—</td><td>Lower</td><td>—</td></tr>
-<tr><td class="ch">25</td><th>Port</th><td>Vintage</td><td>—</td><td>High</td><td>—</td></tr>
-<tr><td class="ch">25</td><th>Port</th><td>Inexpensive Tawny</td><td>—</td><td>Low</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Appassimento</th><td>Picking grapes and drying them indoors to concentrate sugars, acids, tannins and flavours.<br>Widely used in Veneto.</td></tr>
+<tr><td class="ch">23</td><th>Classico</th><td>Grapes from historic centre of region.<br>Often hilliest part.<br>More concentrated in flavour than broader region.</td></tr>
+<tr><td class="ch">23</td><th>Riserva</th><td>DOC or DOCG wine aged a set minimum number of months before release.</td></tr>
+<tr><td class="ch">24</td><th>Asti method</th><td>Variation on tank method (no dry base wine).<br>Juice and yeast ferment in pressurised tank.<br>CO<sub>2</sub> escapes at first; tank sealed part way through.<br>Stopped by filtering out yeast.<br>Sweet, low alcohol, sparkling.</td></tr>
 </tbody>
 </table>
 </div>
@@ -544,6 +533,30 @@ document.querySelectorAll("table.groups").forEach(t=>{
     if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
     count.textContent=terms.length?shown+" of "+groups.length:"";
   });
+});
+</script>
+<script>
+// Varieties and Styles: Flavours / Structure / All toggle hides the other columns, and rows whose shown columns are all "—" (unless the row is "—" everywhere).
+// Runs after the shared filter (re-decides each row on the shown columns only) and before the merge1 script (which draws from r.hidden).
+document.querySelectorAll("table.vs").forEach(t=>{
+  const tb=t.tBodies[0], tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count"), seg=[...tools.querySelectorAll(".vsseg button")];
+  const rows=[...tb.rows], key="grapesVS"; let v=""; try{v=localStorage.getItem(key)||""}catch(e){}
+  const cols=()=>v==="f"?[3,4]:v==="s"?[5,6,7,8]:[3,4,5,6,7,8];
+  const norm=x=>fold(x).replace(/\s+/g," ");
+  const apply=()=>{
+    t.classList.toggle("only-f",v==="f"); t.classList.toggle("only-s",v==="s");
+    seg.forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+    const terms=fold(f.value).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean), cs=cols(), shownCols=[0,1,2,...cs]; let n=0, tot=0;
+    rows.forEach(r=>{
+      const dash=j=>r.cells[j].textContent.trim()==="—", empty=cs.every(dash)&&![3,4,5,6,7,8].every(dash); r.classList.toggle("tx",empty); // rows empty everywhere (PDO listings) show in every mode
+      if(empty){r.hidden=true;return;} tot++;
+      const ok=terms.every(w=>shownCols.some(j=>norm(r.cells[j].textContent).includes(w))); r.hidden=!ok; if(ok)n++;
+    });
+    count.textContent=terms.length||v?n+" of "+tot:"";
+  };
+  f.addEventListener("input",apply);
+  seg.forEach(b=>b.addEventListener("click",()=>{v=b.dataset.v; try{localStorage.setItem(key,v)}catch(e){} f.dispatchEvent(new Event("input"));}));
+  apply();
 });
 </script>
 <script>
