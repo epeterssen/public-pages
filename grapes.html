@@ -81,6 +81,7 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 .sortable thead th[aria-sort="descending"]::after{content:"▼"}
 .pairs tbody th{vertical-align:top}
 .pairs tr.tx{display:none}
+.tip{position:absolute;z-index:10;max-width:calc(100vw - 16px);padding:4px 8px;border-radius:6px;background:var(--fg);color:var(--bg);font:.75rem/1.3 var(--body);pointer-events:none}
 .vs thead th[title]{cursor:help}.vs tr.tx{display:none}.vs.hide-f tr>:nth-child(4),.vs.hide-f tr>:nth-child(5),.vs.hide-s tr>:nth-child(n+6):nth-child(-n+9),.vs.hide-o tr>:nth-child(n+10){display:none}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .seg button{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:0;border-left:1px solid var(--line);padding:3px 10px;cursor:pointer}
@@ -105,7 +106,7 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 <summary><h2>Notes and Tannins</h2></summary>
 <div class="tpanel" data-tab="Varieties and Styles">
 
-<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter varieties and styles"><span class="seg vsseg" role="group" aria-label="Show columns"><button type="button" data-v="f" aria-pressed="true">Flavours</button><button type="button" data-v="s" aria-pressed="true">Structure</button><button type="button" data-v="o" aria-pressed="true">Other</button></span><span class="count"></span></div>
+<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter varieties and styles" title="Add ! to show only each grape’s general row (Style —)"><span class="seg vsseg" role="group" aria-label="Show columns"><button type="button" data-v="f" aria-pressed="true">Flavours</button><button type="button" data-v="s" aria-pressed="true">Structure</button><button type="button" data-v="o" aria-pressed="true">Other</button></span><span class="count"></span></div>
 <div class="scroll">
 <table class="grid merge1 vs">
 <thead><tr><th class="ch">Ch</th><th>Wine/Grape</th><th>Style</th><th>Flavours</th><th>Drink/Serve/Process</th><th title="L = Light, M = Medium, F = Full">Body</th><th title="L = Low, M = Medium, H = High, VH = Very high">Tannins</th><th title="L = Low, M = Medium, H = High, VH = Very high">Acidity</th><th title="L = Low, H = High">Alcohol</th><th>Blending</th><th title="Y = Yes, N = No">Single varietal</th></tr></thead>
@@ -555,13 +556,20 @@ document.querySelectorAll("table.vs").forEach(t=>{
   const apply=()=>{
     ["f","s","o"].forEach(k=>t.classList.toggle("hide-"+k,!v.includes(k)));
     seg.forEach(b=>b.setAttribute("aria-pressed",v.includes(b.dataset.v)));
-    const terms=fold(f.value).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean), cs=cols(), shownCols=[0,1,2,...cs]; let n=0, tot=0;
+    // "!" in the filter: only each grape's general row (Style "—"); the rest of the text filters as usual
+    const gen=f.value.includes("!"), terms=fold(f.value.replace(/!/g,"")).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean), cs=cols(), shownCols=[0,1,2,...cs]; let n=0, tot=0;
     rows.forEach(r=>{
       const dash=j=>r.cells[j].textContent.trim()==="—", empty=cs.every(dash)&&![3,4,5,6,7,8,9,10].every(dash); r.classList.toggle("tx",empty); // rows empty everywhere (PDO listings) show in every mode
       if(empty){r.hidden=true;return;} tot++;
+      if(gen&&!dash(2)){r.hidden=true;return;}
       const ok=terms.every(w=>shownCols.some(j=>norm(r.cells[j].textContent).includes(w))); r.hidden=!ok; if(ok)n++;
     });
-    count.textContent=terms.length||v!=="fso"?n+" of "+tot:"";
+    if(gen){ // the shared filter saw "!" as text: redo its line trimming and highlighting without it
+      clearMarks(tb);
+      rows.forEach(r=>[...r.cells].forEach(c=>{const ls=[...c.querySelectorAll(":scope>.ln")]; if(!ls.length)return; const hit=ls.map(l=>terms.some(w=>norm(l.textContent).includes(w))), any=hit.some(Boolean); ls.forEach((l,i)=>l.hidden=any&&!hit[i]);}));
+      if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
+    }
+    count.textContent=terms.length||gen||v!=="fso"?n+" of "+tot:"";
   };
   f.addEventListener("input",apply);
   seg.forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.v, nv=v.includes(k)?v.replace(k,""):v+k; if(!nv)return; v=[..."fso"].filter(x=>nv.includes(x)).join(""); try{localStorage.setItem(key,v)}catch(e){} f.dispatchEvent(new Event("input"));}));
@@ -600,7 +608,7 @@ document.querySelectorAll("details").forEach(d=>{
   const sync=()=>ws.slice(1).forEach(b=>{if(b.getAttribute("aria-pressed")!==w0.getAttribute("aria-pressed"))b.click();});
   w0.addEventListener("click",sync); sync();
   const key="grapesTab-"+(d.id||""), bs=[...tabs.children];
-  const show=i=>{panels.forEach((p,j)=>p.hidden=j!==i); bs.forEach((b,j)=>b.setAttribute("aria-selected",j===i)); bar.querySelectorAll("[data-p]").forEach(e=>e.hidden=+e.dataset.p!==i); try{localStorage.setItem(key,panels[i].dataset.tab)}catch(e){}};
+  const show=i=>{panels.forEach((p,j)=>p.hidden=j!==i); bs.forEach((b,j)=>b.setAttribute("aria-selected",j===i)); bar.querySelectorAll("[data-p]").forEach(e=>e.hidden=+e.dataset.p!==i); f.title=own[i].title; try{localStorage.setItem(key,panels[i].dataset.tab)}catch(e){}};
   bs.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
   let i0=0; try{i0=Math.max(0,panels.findIndex(p=>p.dataset.tab===localStorage.getItem(key)))}catch(e){} show(i0); // saved by tab name (old index values are ignored)
   // Section open/closed remembered per browser, restored on load
@@ -625,6 +633,22 @@ document.querySelectorAll("details").forEach(d=>{
       const k=c==="White"?"gw":c==="Black"?"gb":""; if(!k) return; C[g]=k; g.split("/").forEach(p=>C[p.trim()]=k);});
   });
   document.querySelectorAll("tbody th, tbody tr > td:first-child, tbody tr > td.ch + td").forEach(c=>{const k=C[c.textContent.trim()]; if(k) c.classList.add(k);});
+})();
+</script>
+<script>
+// Tooltips on touch screens (no hover there): tapping an element with a title shows its text for 2.5 s;
+// the filter box shows its title when touched. Reads the title at tap time, so the shared filter's tab-dependent title works.
+(function(){
+  let tip=null, tm=null;
+  const hide=()=>{clearTimeout(tm); if(tip){tip.remove(); tip=null;}};
+  const show=(el,text)=>{hide(); if(!text)return;
+    const r=el.getBoundingClientRect(); tip=document.createElement("div"); tip.className="tip"; tip.textContent=text; document.body.appendChild(tip);
+    const x=Math.max(8,Math.min(r.left+scrollX+r.width/2-tip.offsetWidth/2,document.documentElement.clientWidth-tip.offsetWidth-8));
+    let y=r.top+scrollY-tip.offsetHeight-6; if(y<scrollY+4)y=r.bottom+scrollY+6;
+    tip.style.left=x+"px"; tip.style.top=y+"px"; tm=setTimeout(hide,2500);};
+  document.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")return;
+    const el=e.target.closest("[title]"); if(!el){hide(); return;} show(el,el.getAttribute("title"));});
+  addEventListener("scroll",hide,{passive:true});
 })();
 </script>
 </body>
