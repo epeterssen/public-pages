@@ -9,14 +9,14 @@
 <link rel="stylesheet" href="slider.css">
 <style>
 :root{
-  --bg:#f3f2f5; --surface:#ffffff; --fg:#1d1a22; --muted:#6b6573; --line:#dcd8e1; --accent:#7a1f3d;
+  --bg:#f3f2f5; --surface:#ffffff; --fg:#1d1a22; --muted:#6b6573; --line:#dcd8e1; --accent:#7a1f3d; --gw:#8a6a00; --gb:#4b3a9a;
   --display:"Gloock", Georgia, "Times New Roman", serif;
   --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; color-scheme:dark}}
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; --gw:#e3c35a; --gb:#b3a6f0; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; color-scheme:dark}
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; --gw:#e3c35a; --gb:#b3a6f0; color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
 .wrap{max-width:720px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .back{color:var(--accent);text-decoration:none;font-size:.9rem}
@@ -106,6 +106,7 @@ tr.cx{display:none}
 .gtools .wicon[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 @media (max-width:480px){.gtools .fwrap{flex-basis:96px}}
 .scount{font-family:var(--body);font-size:.85rem;color:var(--muted);font-weight:400}
+td.gw{color:var(--gw);font-weight:bold}td.gb{color:var(--gb);font-weight:bold}
 </style>
 <script src="slider.js"></script>
 </head>
@@ -794,6 +795,15 @@ document.querySelectorAll('.reveal-all').forEach(old=>{
   b.addEventListener('click',()=>{const show=b.dataset.open!=='1'; rows().forEach(r=>r.classList.toggle('shown',show)); upd()});
   new MutationObserver(upd).observe(tb,{attributes:true,attributeFilter:['class'],subtree:true}); upd();
 });
+</script>
+<script>
+// Grape colour in Region by Variety's Grape column: white grapes gold, black grapes purple (same colours as Grape Profiles).
+// Lists copied from wset/wset2/grape-data.js (WHITE/BLACK plus synonyms); a grape missing here stays plain.
+(function(){
+  const W=["Chardonnay","Sauvignon Blanc","Sémillon","Semillon","Viognier","Gewurztraminer","Pinot Gris","Pinot Grigio","Riesling","Chenin Blanc","Furmint","Moscato","Fiano","Cortese","Glera","Garganega","Verdicchio","Albariño","Palomino","Pedro Ximénez","Local Spanish varieties"], B=["Pinot Noir","Gamay","Merlot","Cabernet Sauvignon","Meunier","Grenache","Garnacha","Syrah","Shiraz","Corvina","Nebbiolo","Barbera","Sangiovese","Montepulciano","Zinfandel","Primitivo","Tempranillo","Carmenère","Pinotage","Malbec","Local black varieties"];
+  const t=document.querySelector("#by-variety table"); if(!t)return;
+  for(const r of t.tBodies[0].rows){const c=r.cells[0], g=c.textContent.trim().replace(/\s*\(.*\)$/,""); if(W.includes(g))c.classList.add("gw"); else if(B.includes(g))c.classList.add("gb");}
+})();
 </script>
 </body>
 </html>
