@@ -106,7 +106,7 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 <summary><h2>Notes and Tannins</h2></summary>
 <div class="tpanel" data-tab="Varieties and Styles">
 
-<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter varieties and styles" title="Add ! to show only each grape’s general row (Style —)"><span class="seg vsseg" role="group" aria-label="Show columns"><button type="button" data-v="f" aria-pressed="true">Flavours</button><button type="button" data-v="s" aria-pressed="true">Structure</button><button type="button" data-v="o" aria-pressed="true">Other</button></span><span class="count"></span></div>
+<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter varieties and styles" title="Add ! to show only each grape’s general row (Style —)&#10;Add c20 or c20,21 to show only those chapters"><span class="seg vsseg" role="group" aria-label="Show columns"><button type="button" data-v="f" aria-pressed="true">Flavours</button><button type="button" data-v="s" aria-pressed="true">Structure</button><button type="button" data-v="o" aria-pressed="true">Other</button></span><span class="count"></span></div>
 <div class="scroll">
 <table class="grid merge1 vs">
 <thead><tr><th class="ch">Ch</th><th>Wine/Grape</th><th>Style</th><th>Flavours</th><th>Drink/Serve/Process</th><th title="L = Light, M = Medium, F = Full">Body</th><th title="L = Low, M = Medium, H = High, VH = Very high">Tannins</th><th title="L = Low, M = Medium, H = High, VH = Very high">Acidity</th><th title="L = Low, H = High">Alcohol</th><th>Blending</th><th title="Y = Yes, N = No">Single varietal</th></tr></thead>
@@ -172,7 +172,7 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 
 <div class="tpanel" data-tab="Definitions" hidden>
 
-<div class="tools"><button type="button" class="widen" data-key="definitionsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter definitions"><span class="count"></span></div>
+<div class="tools"><button type="button" class="widen" data-key="definitionsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter definitions" title="Add c20 or c20,21 to show only those chapters"><span class="count"></span></div>
 <div class="scroll">
 <table class="grid merge1">
 <thead><tr><th class="ch">Ch</th><th>Term</th><th>Definition</th></tr></thead>
@@ -545,6 +545,13 @@ document.querySelectorAll("table.groups").forEach(t=>{
 });
 </script>
 <script>
+// Chapter filter for tables with a Ch column: "c20" or "c20,21" in the filter box keeps only those chapters; returns the chapters (or null) and the rest of the text.
+const chq=s=>{let chs=null; const text=s.replace(/(^|[\s,])c(\d+(?:\s*,\s*\d+)*)(?=$|[\s,!])/i,(m,p,d)=>{chs=new Set(d.split(",").map(x=>x.trim())); return p;}); return {chs,text};};
+const trimMark=(rows,terms)=>{const norm=x=>fold(x).replace(/\s+/g," "); clearMarks(rows[0]?rows[0].parentNode:document);
+  rows.forEach(r=>[...r.cells].forEach(c=>{const ls=[...c.querySelectorAll(":scope>.ln")]; if(!ls.length)return; const hit=ls.map(l=>terms.some(w=>norm(l.textContent).includes(w))), any=terms.length&&hit.some(Boolean); ls.forEach((l,i)=>l.hidden=!!any&&!hit[i]);}));
+  if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);};
+</script>
+<script>
 // Varieties and Styles: Flavours / Structure / All toggle hides the other columns, and rows whose shown columns are all "—" (unless the row is "—" everywhere).
 // Runs after the shared filter (re-decides each row on the shown columns only) and before the merge1 script (which draws from r.hidden).
 document.querySelectorAll("table.vs").forEach(t=>{
@@ -557,23 +564,32 @@ document.querySelectorAll("table.vs").forEach(t=>{
     ["f","s","o"].forEach(k=>t.classList.toggle("hide-"+k,!v.includes(k)));
     seg.forEach(b=>b.setAttribute("aria-pressed",v.includes(b.dataset.v)));
     // "!" in the filter: only each grape's general row (Style "—"); the rest of the text filters as usual
-    const gen=f.value.includes("!"), terms=fold(f.value.replace(/!/g,"")).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean), cs=cols(), shownCols=[0,1,2,...cs]; let n=0, tot=0;
+    const q=chq(f.value), gen=q.text.includes("!"), terms=fold(q.text.replace(/!/g,"")).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean), cs=cols(), shownCols=[0,1,2,...cs]; let n=0, tot=0;
     rows.forEach(r=>{
       const dash=j=>r.cells[j].textContent.trim()==="—", empty=cs.every(dash)&&![3,4,5,6,7,8,9,10].every(dash); r.classList.toggle("tx",empty); // rows empty everywhere (PDO listings) show in every mode
       if(empty){r.hidden=true;return;} tot++;
       if(gen&&!dash(2)){r.hidden=true;return;}
+      if(q.chs&&!q.chs.has(r.cells[0].textContent.trim())){r.hidden=true;return;}
       const ok=terms.every(w=>shownCols.some(j=>norm(r.cells[j].textContent).includes(w))); r.hidden=!ok; if(ok)n++;
     });
-    if(gen){ // the shared filter saw "!" as text: redo its line trimming and highlighting without it
-      clearMarks(tb);
-      rows.forEach(r=>[...r.cells].forEach(c=>{const ls=[...c.querySelectorAll(":scope>.ln")]; if(!ls.length)return; const hit=ls.map(l=>terms.some(w=>norm(l.textContent).includes(w))), any=hit.some(Boolean); ls.forEach((l,i)=>l.hidden=any&&!hit[i]);}));
-      if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
-    }
-    count.textContent=terms.length||gen||v!=="fso"?n+" of "+tot:"";
+    if(gen||q.chs)trimMark(rows,terms); // the shared filter saw "!" / "c20" as text: redo its line trimming and highlighting without them
+    count.textContent=terms.length||gen||q.chs||v!=="fso"?n+" of "+tot:"";
   };
   f.addEventListener("input",apply);
   seg.forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.v, nv=v.includes(k)?v.replace(k,""):v+k; if(!nv)return; v=[..."fso"].filter(x=>nv.includes(x)).join(""); try{localStorage.setItem(key,v)}catch(e){} f.dispatchEvent(new Event("input"));}));
   apply();
+});
+</script>
+<script>
+// Other tables with a Ch column (Definitions): "c20" / "c20,21" keeps only those chapters; the rest of the text filters as usual.
+document.querySelectorAll("table.merge1:not(.vs)").forEach(t=>{
+  const tb=t.tBodies[0], rows=[...tb.rows]; if(!rows.length||!rows[0].cells[0].classList.contains("ch"))return;
+  const tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count");
+  const norm=x=>fold(x).replace(/\s+/g," ");
+  f.addEventListener("input",()=>{const q=chq(f.value); if(!q.chs)return; // no chapter term: the shared filter's result stands
+    const terms=fold(q.text).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean); let n=0;
+    rows.forEach(r=>{const ok=q.chs.has(r.cells[0].textContent.trim())&&terms.every(w=>[...r.cells].some(c=>norm(c.textContent).includes(w))); r.hidden=!ok; if(ok)n++;});
+    trimMark(rows,terms); count.textContent=n+" of "+rows.length;});
 });
 </script>
 <script>
