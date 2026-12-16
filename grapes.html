@@ -106,7 +106,7 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 <summary><h2>Notes and Tannins</h2></summary>
 <div class="tpanel" data-tab="Varieties and Styles">
 
-<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter varieties and styles" title="Add ! to show only each grape’s general row (Style —)&#10;Add c20 or c20,21 to show only those chapters"><span class="seg vsseg" role="group" aria-label="Show columns"><button type="button" data-v="f" aria-pressed="true">Flavours</button><button type="button" data-v="s" aria-pressed="true">Structure</button><button type="button" data-v="o" aria-pressed="true">Other</button></span><span class="count"></span></div>
+<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter varieties and styles" title="Add ! (or right-click) to show only each grape’s general row (Style —)&#10;Add c20 or c20,21 to show only those chapters"><span class="seg vsseg" role="group" aria-label="Show columns"><button type="button" data-v="f" aria-pressed="true">Flavours</button><button type="button" data-v="s" aria-pressed="true">Structure</button><button type="button" data-v="o" aria-pressed="true">Other</button></span><span class="count"></span></div>
 <div class="scroll">
 <table class="grid merge1 vs">
 <thead><tr><th class="ch">Ch</th><th>Wine/Grape</th><th>Style</th><th>Flavours</th><th>Drink/Serve/Process</th><th title="L = Light, M = Medium, F = Full">Body</th><th title="L = Low, M = Medium, H = High, VH = Very high">Tannins</th><th title="L = Low, M = Medium, H = High, VH = Very high">Acidity</th><th title="L = Low, H = High">Alcohol</th><th>Blending</th><th title="Y = Yes, N = No">Single varietal</th></tr></thead>
@@ -636,6 +636,8 @@ document.querySelectorAll("details").forEach(d=>{
   f.addEventListener("input",()=>{own.forEach(o=>{o.value=f.value; o.dispatchEvent(new Event("input"));}); try{localStorage.setItem(fkey,f.value)}catch(e){}});
   try{const v=localStorage.getItem(fkey); if(v){f.value=v; f.dispatchEvent(new Event("input"));}}catch(e){}
   x.addEventListener("click",()=>{f.value=""; f.dispatchEvent(new Event("input")); f.focus();});
+  // Right-click the filter box: add "!" (general rows only, Varieties and Styles), or remove it if there is one
+  f.addEventListener("contextmenu",e=>{e.preventDefault(); const v=f.value; f.value=v.includes("!")?v.replace(/\s*!\s*/g," ").trim():(v.trim()?v.trimEnd()+" !":"!"); f.dispatchEvent(new Event("input"));});
 });
 </script>
 <script>
