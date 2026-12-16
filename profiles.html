@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WSET2 Variety / Style Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f3f2f5; --surface:#ffffff; --fg:#1d1a22; --muted:#6b6573; --line:#dcd8e1; --accent:#7a1f3d;
+  --display:"Gloock", Georgia, "Times New Roman", serif;
+  --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gw:#8a6a00; --gb:#4b3a9a;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; --gw:#e3c35a; --gb:#b3a6f0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; --gw:#e3c35a; --gb:#b3a6f0; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.back{color:var(--accent);text-decoration:none;font-size:.9rem}
+h1{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.2;margin:12px 0 4px}
+h2{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:24px 0 8px;color:var(--accent)}
+a{color:var(--accent)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";font-size:1.1rem;line-height:1;color:var(--accent);transition:transform .15s;margin-top:16px}
+details[open]>summary::before{transform:rotate(90deg)}
+summary h2{display:inline}
+h3{font-size:1rem;margin:20px 0 8px}
+.order td,.order thead th:not(:first-child){text-align:center;width:4.5em}
+.quiz.order tbody tr:not(.shown) td{color:transparent;user-select:none}
+.note{color:var(--muted);font-size:.9rem;font-style:italic;margin:8px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.temps td:nth-last-child(-n+2),.temps thead th:nth-last-child(-n+2){white-space:nowrap;width:1%}
+.serving td:nth-child(3){width:7.5em}
+.serving th:first-child{width:8em}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid{min-width:520px}
+.wide{width:min(1100px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.widen,.reveal-all{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+.filter{font:inherit;font-size:.85rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1 1 160px;max-width:280px}
+.filter:focus{outline:none;border-color:var(--accent)}
+.grid td ul{margin:0;padding-left:1.2em}
+.ln{display:block}
+th.gw,td.gw{color:var(--gw)}th.gb,td.gb{color:var(--gb)}
+mark.hl{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.ln[hidden]{display:none}
+.fwrap{position:relative;display:flex;flex:1 1 160px;max-width:280px}
+.fwrap .filter{flex:1 1 auto;max-width:none;min-width:0;padding-right:30px}
+@media (hover:none) and (pointer:coarse){.filter::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}}
+@media not ((hover:none) and (pointer:coarse)){.fclear{display:none !important}.fwrap .filter{padding-right:10px}}
+.fclear{position:absolute;right:2px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font:inherit;font-size:1.1rem;line-height:1;padding:4px 8px;cursor:pointer}
+.fclear:hover{color:var(--accent)}
+.filter:placeholder-shown+.fclear{display:none}
+.count{font-size:.8rem;color:var(--muted)}
+.widen:hover,.reveal-all:hover{border-color:var(--accent)}
+.tools .widen{order:2;margin-left:auto}
+.tools .reveal-all{order:2;margin-left:auto}
+.tools .reveal-all+.widen{margin-left:0}
+h3.with-btn{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h3.with-btn .reveal-all{font-weight:400}
+.quiz tbody tr{cursor:pointer}
+.quiz tbody tr:not(.shown) td:nth-last-child(-n+2){color:transparent;user-select:none}
+.quiz-all tbody tr:not(.shown) td{color:transparent;user-select:none}
+.sortable.quiz-all thead th{white-space:normal;vertical-align:bottom}
+.grid th,.grid td{vertical-align:top}
+.merge1 .rep{color:transparent}.merge1 .rep mark{background:none}.merge1 .nb{border-bottom-color:transparent}
+.merge1 .ch{width:1%;white-space:nowrap;text-align:center;padding-left:4px;padding-right:4px;color:var(--muted)}.merge1 .ch.rep{color:transparent}
+.sat tbody th{width:38%}
+.sat th,.sat td{vertical-align:top}
+@media (max-width:480px){table{font-size:.85rem}th,td{padding:7px 6px}}
+thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sortable thead th{cursor:pointer;user-select:none;white-space:nowrap}
+.sortable thead th::after{content:"";display:inline-block;width:1em;margin-left:4px}
+.sortable thead th[aria-sort="ascending"]::after{content:"▲"}
+.sortable thead th[aria-sort="descending"]::after{content:"▼"}
+.pairs tbody th{vertical-align:top}
+.pairs tr.tx{display:none}
+.tip{position:absolute;z-index:10;max-width:calc(100vw - 16px);padding:4px 8px;border-radius:6px;background:var(--fg);color:var(--bg);font:.75rem/1.3 var(--body);pointer-events:none}
+.vs thead th[title]{cursor:help}.vs tr.tx{display:none}.vs.hide-f tr>:nth-child(4),.vs.hide-f tr>:nth-child(5),.vs.hide-s tr>:nth-child(n+6):nth-child(-n+9),.vs.hide-o tr>:nth-child(n+10){display:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:0;border-left:1px solid var(--line);padding:3px 10px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.ttabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.ttabs::-webkit-scrollbar{display:none}
+.tools[hidden],.tools [hidden]{display:none}
+.ttabs .tab{flex:none;white-space:nowrap;border:0;border-bottom:2px solid transparent;background:none;border-radius:0;margin-bottom:-1px;padding:5px 10px 4px;font:500 .8rem var(--body);color:var(--muted);cursor:pointer}
+.ttabs .tab:hover{color:var(--fg)}
+.ttabs .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.ttabs .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="index.html">← WSET2 Study</a>
+
+<h1>Variety / Style Profile</h1>
+
+<div id="notes">
+<div class="tpanel" data-tab="Varieties and Styles">
+
+<div class="tools"><button type="button" class="widen" data-key="flavoursWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter varieties and styles" title="Add ! (or right-click) to show only each grape’s general row (Style —)&#10;Add c20 or c20,21 to show only those chapters"><span class="seg vsseg" role="group" aria-label="Show columns"><button type="button" data-v="f" aria-pressed="true">Flavours</button><button type="button" data-v="s" aria-pressed="true">Structure</button><button type="button" data-v="o" aria-pressed="true">Other</button></span><span class="count"></span></div>
+<div class="scroll">
+<table class="grid merge1 vs">
+<thead><tr><th class="ch">Ch</th><th>Wine/Grape</th><th>Style</th><th>Flavours</th><th>Drink/Serve/Process</th><th title="L = Light, M = Medium, F = Full">Body</th><th title="L = Low, M = Medium, H = High, VH = Very high">Tannins</th><th title="L = Low, M = Medium, H = High, VH = Very high">Acidity</th><th title="L = Low, H = High">Alcohol</th><th>Blending</th><th title="Y = Yes, N = No">Single varietal</th></tr></thead>
+<tbody>
+<tr><td class="ch">18</td><th>Grenache</th><td>—</td><td>Red fruit (strawberry, red plum, red cherry)<br>Spice (white pepper, liquorice)</td><td>—</td><td>—</td><td>L–M</td><td>L</td><td>—</td><td>Syrah<br>Tempranillo</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Rosé</td><td>Fruity</td><td>Young<br>Chilled<br>Dry to medium</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Good quality</td><td>Bottle age (earth, meat, dried fruit)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Côtes du Rhône AOC</td><td>Simple<br>Red fruit, white pepper</td><td>Immediate consumption</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Côtes du Rhône Villages AOC</td><td>More concentrated, complex</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Châteauneuf-du-Pape AOC</td><td>Bottle age (dried fruit, earth, meat)</td><td>—</td><td>F</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Minervois AOC</td><td>Red fruit</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Côtes de Provence AOC</td><td>—</td><td>Pale rosé<br>Dry</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Rioja DOCa</td><td>Fresh red fruit</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Navarra DO</td><td>Fresh red fruit</td><td>Rosé: dry</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Priorat DOCa</td><td>Bottle age (dried fruit, caramel)</td><td>Long ageing potential</td><td>F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th>Grenache</th><td>Barossa Valley, McLaren Vale</td><td>Concentrated red fruit, spice</td><td>Long ageing potential</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">19</td><th>Tempranillo</th><td>—</td><td>Red fruit (strawberry, red cherry)<br>Black fruit (blackberry, black plum)<br>New oak (vanilla, smoke, cedar)</td><td>—</td><td>M–F</td><td>M</td><td>M</td><td>—</td><td>Other grapes</td><td>—</td></tr>
+<tr><td class="ch">19</td><th>Tempranillo</th><td>Good quality</td><td>Bottle age (mushroom, leather, dried fruit)</td><td>Bottle age before release</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">19</td><th>Tempranillo</th><td>Catalunya DO</td><td>Simple, fruity<br>Powerful, oak-aged</td><td>High volume</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">19</td><th>Tempranillo</th><td>Ribera del Duero DO</td><td>Fresh black fruit</td><td>—</td><td>F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">19</td><th>Tempranillo</th><td>Joven</td><td>Fruity<br>Primary fruit</td><td>Released year after vintage</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">19</td><th>Tempranillo</th><td>Crianza</td><td>Primary fruit<br>Oak (vanilla, smoke, coconut)</td><td>Oak before release</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">19</td><th>Tempranillo</th><td>Reserva</td><td>Primary fruit<br>Oak<br>Tertiary (dried fruit, mushroom)</td><td>Oak and bottle before release</td><td>—</td><td>Softer</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">19</td><th>Tempranillo</th><td>Gran Reserva</td><td>Most pronounced secondary and tertiary</td><td>Longest ageing before release</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">20</td><th>Carmenère</th><td>—</td><td>Fresh black fruit (blackberry)<br>Oak (coffee, chocolate)</td><td>—</td><td>F</td><td>H</td><td>M–H</td><td>—</td><td>Cabernet Sauvignon<br>Merlot</td><td>Y</td></tr>
+<tr><td class="ch">20</td><th>Carmenère</th><td>Unripe</td><td>Herbaceous (capsicum, tomato leaf)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">20</td><th>Carmenère</th><td>Good quality</td><td>Tertiary (leather, earth)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">20</td><th>Malbec</th><td>—</td><td>Black fruit (blackberry, black plum)<br>New oak (clove, vanilla)</td><td>—</td><td>F</td><td>H</td><td>—</td><td>—</td><td>Cabernet Sauvignon<br>Merlot</td><td>Y</td></tr>
+<tr><td class="ch">20</td><th>Malbec</th><td>Good quality</td><td>Bottle age (dried fruit, meat)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">20</td><th>Pinotage</th><td>—</td><td>Red fruit (strawberry, raspberry, red cherry)<br>Oak (coffee, chocolate, smoke)</td><td>—</td><td>M–F</td><td>M</td><td>H</td><td>—</td><td>Cape Blends<br>Cabernet Sauvignon<br>Merlot</td><td>Y</td></tr>
+<tr><td class="ch">20</td><th>Pinotage</th><td>Fruity</td><td>Fruity<br>Red fruit (strawberry, red cherry)</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">20</td><th>Pinotage</th><td>Powerful</td><td>Concentrated red and black fruit (red plum, blackberry)</td><td>—</td><td>F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Cortese</th><td>—</td><td>Floral (blossom)<br>Green fruit (apple, pear)<br>Citrus fruit (lemon)</td><td>Dry</td><td>L</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Cortese</th><td>Gavi DOCG</td><td>—</td><td>Inert vessels, no oak<br>Ready to drink<br>Not intended to age</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Garganega</th><td>—</td><td>Green fruit (apple, pear)<br>Citrus fruit (lemon)<br>Stone fruit (peach)</td><td>Dry</td><td>M</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Garganega</th><td>Soave DOC</td><td>—</td><td>Inert vessels, no oak<br>Young and fresh</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Garganega</th><td>Soave DOC Classico</td><td>Bottle age (honey, almonds)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Garganega</th><td>Recioto di Soave DOCG</td><td>—</td><td>Appassimento<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Verdicchio</th><td>—</td><td>Simple, fruity<br>Green fruit (apple, pear)<br>Citrus fruit (lemon)<br>Herbal (fennel)</td><td>Not intended to age<br>Dry</td><td>M</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Verdicchio</th><td>Outstanding</td><td>Bottle age (honey, nuts)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Verdicchio</th><td>Verdicchio dei Castelli di Jesi DOC</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Fiano</th><td>—</td><td>Stone fruit (peach)<br>Tropical fruit (melon, mango)<br>Lees (bread, biscuit)<br>Oak (smoke)</td><td>Often drunk young</td><td>M–F</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Fiano</th><td>Good quality</td><td>Bottle age (honey)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th>Fiano</th><td>Fiano di Avellino DOCG</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Nebbiolo</th><td>—</td><td>Red fruit (red cherry, red plum)<br>Dried herbs<br>Floral (rose, violet)<br>Tertiary (mushroom, tobacco, leather)</td><td>Long oak ageing<br>Improves with bottle age</td><td>—</td><td>H</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Nebbiolo</th><td>Barolo DOCG</td><td>Pronounced</td><td>Long ageing potential</td><td>F</td><td>H</td><td>H</td><td>—</td><td>—</td><td>Y</td></tr>
+<tr><td class="ch">22</td><th>Nebbiolo</th><td>Barbaresco DOCG</td><td>—</td><td>Long ageing potential</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Barbera</th><td>—</td><td>Fruity<br>Red fruit (red cherry, red plum)<br>Black pepper</td><td>Often unoaked<br>Drink younger than Neb<br>Ageing potential &lt; Neb</td><td>—</td><td>L–M</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Barbera</th><td>Barbera d'Asti DOCG</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>—</td><td>Red fruit (red cherry, red plum)</td><td>—</td><td>—</td><td>L–M</td><td>H</td><td>—</td><td>Other local grapes</td><td>N</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>Valpolicella DOC</td><td>Simple, fruity</td><td>Rarely new oak<br>Drink young</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>Valpolicella DOC Classico</td><td>More complexity</td><td>—</td><td>More</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>Amarone della Valpolicella DOCG</td><td>Fresh fruit (red cherry)<br>Dried fruit (raisin, prune, fig)</td><td>Appassimento<br>Can age in bottle<br>Dry to off-dry</td><td>F</td><td>H</td><td>—</td><td>H (15%)</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th>Corvina</th><td>Recioto della Valpolicella DOCG</td><td>—</td><td>Appassimento<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>—</td><td>Red fruits (red cherries, red plums)<br>Dried herbs</td><td>Dry</td><td>—</td><td>H</td><td>H</td><td>—</td><td>Other black grapes</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti DOCG</td><td>Simple</td><td>Not intended to age</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti Classico DOCG</td><td>Red fruit<br>Dried herbs<br>Oak (cloves, cedar)<br>Bottle age (meat, leather)</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>Chianti Classico DOCG Riserva</td><td>More tertiary notes</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Sangiovese</th><td>Brunello di Montalcino DOCG</td><td>—</td><td>Oak before release<br>Long ageing potential</td><td>F</td><td>VH</td><td>VH</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Montepulciano</th><td>—</td><td>Black fruit (black plum, black cherry)</td><td>—</td><td>—</td><td>H</td><td>M</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th>Montepulciano</th><td>Montepulciano d'Abruzzo DOC</td><td>Simple, fruity</td><td>High volume and inexpensive<br>Early drinking</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne</th><td>Inexpensive NV</td><td>Apple<br>Light autolytic</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne</th><td>Good quality</td><td>Green fruit (apple)<br>Citrus fruit (lemon)<br>Autolytic (toasted bread, biscuit)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne</th><td>Vintage</td><td>Apple, citrus fruit<br>Autolytic<br>Bottle age (nuts, honey)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Cava</th><td>—</td><td>Simple (high-volume brands)<br>Apple, lemon<br>Subtle autolytic</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>SA, USA, AUS, NZ</th><td>Bottle-fermented</td><td>Riper fruit than Champagne</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Prosecco</th><td>—</td><td>Pear, melon<br>Floral (blossom)</td><td>Dry or off-dry</td><td>L–M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Asti</th><td>—</td><td>Fruity<br>Floral (blossom)<br>Grapes, peaches, pears</td><td>Sweet</td><td>L</td><td>—</td><td>—</td><td>L</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">25</td><th>Sherry</th><td>Fino</td><td>Apple, almonds<br>Flor (bread dough)</td><td>As early as possible<br>Chilled<br>Dry</td><td>—</td><td>—</td><td>—</td><td>15%</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">25</td><th>Sherry</th><td>Oloroso</td><td>Dried fruits (raisins, prunes)<br>Oxidation (walnuts, caramel)</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>17%</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">25</td><th>Sherry</th><td>Amontillado</td><td>Flor (bread dough)<br>Oxidation (walnuts, caramel)</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>17%</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">25</td><th>Sherry</th><td>PX (Pedro Ximénez)</td><td>Dried fruit (fig, raisin, prune)<br>Liquorice, molasses</td><td>Concentrated by sun-drying<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Ruby-style</td><td>Fruity<br>Cooked black fruits (black cherry, blackberry)</td><td>Bottled ready to drink<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>N</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Inexpensive Ruby</td><td>Simple, fruity<br>Red and black fruit</td><td>Sweet</td><td>—</td><td>Lower</td><td>—</td><td>H</td><td>—</td><td>N</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Vintage</td><td>Tertiary (dried fruit, leather, forest floor)</td><td>20+ years<br>Decanted<br>Sweet</td><td>—</td><td>H</td><td>—</td><td>H</td><td>—</td><td>N</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Tawny (aged)</td><td>Dried fruit<br>Oxidation (walnut, caramel, coffee)</td><td>10, 20, 30 or 40 years<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>N</td></tr>
+<tr><td class="ch">25</td><th>Port</th><td>Inexpensive Tawny</td><td>Simple, fruity</td><td>Sweet</td><td>—</td><td>L</td><td>—</td><td>H</td><td>—</td><td>N</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="tpanel" data-tab="Definitions" hidden>
+
+<div class="tools"><button type="button" class="widen" data-key="definitionsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter definitions" title="Add c20 or c20,21 to show only those chapters"><span class="count"></span></div>
+<div class="scroll">
+<table class="grid merge1">
+<thead><tr><th class="ch">Ch</th><th>Term</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td class="ch">22</td><th>Appassimento</th><td>Picking grapes and drying them indoors to concentrate sugars, acids, tannins and flavours.<br>Widely used in Veneto.</td></tr>
+<tr><td class="ch">23</td><th>Classico</th><td>Grapes from historic centre of region.<br>Often hilliest part.<br>More concentrated in flavour than broader region.</td></tr>
+<tr><td class="ch">23</td><th>Riserva</th><td>DOC or DOCG wine aged a set minimum number of months before release.</td></tr>
+<tr><td class="ch">24</td><th>Asti method</th><td>Variation on tank method (no dry base wine).<br>Juice and yeast ferment in pressurised tank.<br>CO<sub>2</sub> escapes at first; tank sealed part way through.<br>Stopped by filtering out yeast.<br>Sweet, low alcohol, sparkling.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="tpanel" data-tab="Tannins/Acidity (Black)" hidden>
+
+<div class="tools"><button type="button" class="widen" data-key="tanninsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter tannins"><span class="count"></span></div>
+<div class="scroll">
+<table class="grid merge1">
+<thead><tr><th>Grape</th><th>Tannins</th><th>Acidity</th><th>Applies to</th></tr></thead>
+<tbody>
+<tr><th>Pinot Noir</th><td>Low–med</td><td>High</td><td></td></tr>
+<tr><th>Pinot Noir</th><td>Low</td><td>High</td><td>Bourgogne AOC</td></tr>
+<tr><th>Pinot Noir</th><td>Med</td><td>—</td><td>Yarra Valley, Mornington Peninsula (riper style); Central Otago</td></tr>
+<tr><th>Zinfandel/Primitivo</th><td>Med–high</td><td>Med–high</td><td></td></tr>
+<tr><th>Merlot</th><td>Med</td><td>Med</td><td></td></tr>
+<tr><th>Cabernet Sauvignon</th><td>High</td><td>High</td><td></td></tr>
+<tr><th>Cabernet Sauvignon</th><td>High, ripe</td><td>—</td><td>Oakville, Rutherford</td></tr>
+<tr><th>Syrah/Shiraz</th><td>Med–high</td><td>Med–high</td><td></td></tr>
+<tr><th>Syrah/Shiraz</th><td>High, ripe</td><td>—</td><td>Barossa Valley</td></tr>
+<tr><th>Gamay</th><td>Low–med</td><td>High</td><td></td></tr>
+<tr><th>Grenache/Garnacha</th><td>Low–med</td><td>Low</td><td></td></tr>
+<tr><th>Tempranillo</th><td>Med</td><td>Med</td><td></td></tr>
+<tr><th>Carmenère</th><td>High</td><td>Med–high</td><td></td></tr>
+<tr><th>Malbec</th><td>High</td><td>—</td><td></td></tr>
+<tr><th>Pinotage</th><td>Med</td><td>High</td><td></td></tr>
+<tr><th>Nebbiolo</th><td>High</td><td>High</td><td></td></tr>
+<tr><th>Barbera</th><td>Low–med</td><td>High</td><td></td></tr>
+<tr><th>Corvina</th><td>Low–med</td><td>High</td><td></td></tr>
+<tr><th>Corvina</th><td>High</td><td>—</td><td>Amarone della Valpolicella DOCG</td></tr>
+<tr><th>Sangiovese</th><td>High</td><td>High</td><td></td></tr>
+<tr><th>Sangiovese</th><td>Very high</td><td>Very high</td><td>Brunello di Montalcino DOCG</td></tr>
+<tr><th>Montepulciano</th><td>High</td><td>Med</td><td></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="tpanel" data-tab="Secondary and Tertiary Notes" hidden>
+
+<div class="tools"><button type="button" class="widen" data-key="tertiaryWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter tertiary notes"><span class="seg" role="group" aria-label="Show notes"><button type="button" data-t="Secondary" aria-pressed="false">Secondary</button><button type="button" data-t="Tertiary" aria-pressed="false">Tertiary</button><button type="button" data-t="" aria-pressed="true">Both</button></span><span class="count"></span></div>
+<div class="scroll">
+<table class="grid pairs">
+<thead><tr><th>Grape</th><th>Type</th><th>Notes</th><th>From</th></tr></thead>
+<tbody>
+<tr><th rowspan="2">Pinot Noir</th><td>Secondary</td><td>Smoke, cloves, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Forest floor, mushroom, earth</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Zinfandel/Primitivo</th><td>Secondary</td><td>Vanilla, coffee</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Earth, meat</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Riesling</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, petrol (gasoline)</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Chenin Blanc</th><td>Secondary</td><td>Smoke, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Honey, dried fruit</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Sémillon/Semillon</th><td>Secondary</td><td>Smoke, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, nuts, honey, caramel</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Furmint</th><td>Secondary</td><td>Vanilla, smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, caramel, nuts</td><td>Oak, bottle</td></tr>
+<tr><th rowspan="2">Chardonnay</th><td>Secondary</td><td>Oak: smoke, vanilla, coconut<br>MLC: butter, cream<br>Lees: bread, biscuit</td><td>Oak, MLC, lees</td></tr>
+<tr><td>Tertiary</td><td>Hazelnut, mushroom</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Sauvignon Blanc</th><td>Secondary</td><td>Smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Honey, nuts</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Pinot Grigio/Pinot Gris</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Ginger, honey</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Gewurztraminer</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, dried fruit</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Merlot</th><td>Secondary</td><td>Vanilla, coconut, smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, tobacco</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Cabernet Sauvignon</th><td>Secondary</td><td>Smoke, vanilla, cloves, cedar</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruits, earth, forest floor</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Syrah/Shiraz</th><td>Secondary</td><td>Smoke, spice, vanilla, coconut</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Earth, meat</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Grenache/Garnacha</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Earth, meat, dried fruit, caramel</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Tempranillo</th><td>Secondary</td><td>Vanilla, smoke, cedar, coconut</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Mushroom, leather, dried fruit</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Carmenère</th><td>Secondary</td><td>Coffee, chocolate</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Leather, earth</td><td style="color:var(--muted)">Bottle</td></tr>
+<tr><th rowspan="2">Malbec</th><td>Secondary</td><td>Clove, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, meat</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Pinotage</th><td>Secondary</td><td>Coffee, chocolate, smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>—</td><td>—</td></tr>
+<tr><th rowspan="2">Garganega</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, almonds</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Verdicchio</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, nuts</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Fiano</th><td>Secondary</td><td>Lees: bread, biscuit<br>Oak: smoke</td><td>Lees, oak</td></tr>
+<tr><td>Tertiary</td><td>Honey</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Nebbiolo</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Mushrooms, tobacco, leather</td><td>Bottle</td></tr>
+<tr><th rowspan="2">Sangiovese</th><td>Secondary</td><td>Cloves, cedar</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Meat, leather</td><td>Bottle</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>Secondary aromas</b>: Created by post-fermentation winemaking. MLC: malolactic conversion.<br><b>Tertiary aromas</b>: Aromas that have their origin in the ageing processes. This could be oxidative (caused by the action of oxygen; due to ageing in oak), which can add tertiary aromas such as coffee or caramel. Alternatively, this could be bottle ageing, which can add tertiary aromas such as petrol (gasoline), honey or mushroom.<br><b>Oxidation</b>: Almond, hazelnut, walnut, chocolate, coffee, caramel.</p>
+</div>
+<div class="tpanel" data-tab="Acidity (White)" hidden>
+
+<div class="tools"><button type="button" class="widen" data-key="whiteAcidWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter white acidity"><span class="count"></span></div>
+<div class="scroll">
+<table class="grid groups">
+<thead><tr><th>Grape</th><th>Acidity</th><th>Applies to</th></tr></thead>
+<tbody>
+<tr><th rowspan="2">Riesling</th><td>High</td><td></td></tr>
+<tr><td>Very high</td><td>Mosel</td></tr>
+<tr><th>Chenin Blanc</th><td>High</td><td></td></tr>
+<tr><th rowspan="2">Sémillon/Semillon</th><td>Med–high</td><td></td></tr>
+<tr><td>High</td><td>Sauternes AOC</td></tr>
+<tr><th>Furmint</th><td>High</td><td></td></tr>
+<tr><th rowspan="3">Chardonnay</th><td>High</td><td>Cool climate; Bourgogne AOC, Chablis AOC, Oregon, Marlborough, Hawke's Bay, Walker Bay</td></tr>
+<tr><td>Med–high</td><td>Moderate climate; Adelaide Hills, Yarra Valley</td></tr>
+<tr><td>Med</td><td>Warm climate; California (Central Valley)</td></tr>
+<tr><th>Sauvignon Blanc</th><td>High</td><td></td></tr>
+<tr><th rowspan="2">Pinot Grigio/Pinot Gris</th><td>Med–high</td><td>Early-harvest style</td></tr>
+<tr><td>Med</td><td>Late-harvest style; Alsace AOC</td></tr>
+<tr><th>Gewurztraminer</th><td>Low–med</td><td></td></tr>
+<tr><th>Viognier</th><td>Low–med</td><td></td></tr>
+<tr><th>Albariño</th><td>High</td><td></td></tr>
+<tr><th>Cortese</th><td>High</td><td></td></tr>
+<tr><th>Garganega</th><td>High</td><td></td></tr>
+<tr><th>Verdicchio</th><td>High</td><td></td></tr>
+<tr><th>Fiano</th><td>Med</td><td></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+
+<script>
+// Alt-click any section heading to expand/collapse all sections
+document.querySelectorAll('details>summary').forEach(s=>s.addEventListener('click',e=>{
+  if(!e.altKey)return;
+  e.preventDefault();
+  const open=!s.parentElement.open;
+  document.querySelectorAll('details').forEach(d=>d.open=open);
+}));
+// Wide/narrow toggle for tables with a .widen button just before them (choice remembered per browser)
+document.querySelectorAll('button.widen').forEach(b=>{
+  const box=b.parentElement.nextElementSibling;
+  const set=w=>{box.classList.toggle('wide',w);b.setAttribute('aria-pressed',w);b.textContent=w?'Narrow table':'Widen table';};
+  try{const v=localStorage.getItem(b.dataset.key);if(v!==null)set(v==='1');}catch(e){}
+  b.addEventListener('click',()=>{const w=!box.classList.contains('wide');set(w);try{localStorage.setItem(b.dataset.key,w?'1':'0');}catch(e){}});
+});
+// Clear (×) button inside each filter box (iOS Safari doesn't show its own)
+document.querySelectorAll('input.filter').forEach(f=>{
+  const w=document.createElement('span'), b=document.createElement('button');
+  w.className='fwrap'; f.before(w); w.append(f, b);
+  b.type='button'; b.className='fclear'; b.setAttribute('aria-label','Clear filter'); b.textContent='×';
+  b.addEventListener('click',()=>{f.value=''; f.dispatchEvent(new Event('input')); f.focus();});
+});
+// Filter box: hide rows that don't contain the typed text (ignores case and accents)
+const fold=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+// Highlight filter matches inside the given elements; clearMarks(root) removes them again
+const clearMarks=root=>{const ps=new Set(); root.querySelectorAll('mark.hl').forEach(m=>{ps.add(m.parentNode); m.replaceWith(m.textContent)}); ps.forEach(p=>p.normalize())};
+const highlight=(roots,terms)=>roots.forEach(root=>{
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+    // Folded text with a map back to positions in the original (accents can change length)
+    let ft='', map=[]; [...n.data].forEach((c,i)=>{for(const x of fold(c)){ft+=x; map.push(i)}});
+    const hits=[]; terms.forEach(t=>{let i=ft.indexOf(t); while(i>=0){hits.push([map[i],map[i+t.length-1]+1]); i=ft.indexOf(t,i+t.length)}});
+    if(!hits.length)return;
+    hits.sort((a,b)=>a[0]-b[0]); const merged=[]; hits.forEach(h=>{const l=merged[merged.length-1]; if(l&&h[0]<=l[1])l[1]=Math.max(l[1],h[1]); else merged.push([...h])});
+    const chars=[...n.data], frag=document.createDocumentFragment(); let pos=0;
+    merged.forEach(([s,e])=>{frag.append(chars.slice(pos,s).join('')); const m=document.createElement('mark'); m.className='hl'; m.textContent=chars.slice(s,e).join(''); frag.append(m); pos=e});
+    frag.append(chars.slice(pos).join('')); n.replaceWith(frag);
+  });
+});
+document.querySelectorAll('input.filter').forEach(f=>{
+  const tb=f.closest('.tools').nextElementSibling.querySelector('tbody'), count=f.closest('.tools').querySelector('.count');
+  const norm=x=>fold(x).replace(/\s+/g,' ');
+  // Cells with several lines (<br>): wrap each line so it can be hidden on its own
+  const lines=new Map();
+  for(const r of tb.rows)for(const c of r.cells){
+    if(!c.querySelector('br'))continue;
+    c.innerHTML=c.innerHTML.split(/<br\s*\/?>/i).map(h=>`<span class="ln">${h}</span>`).join('');
+    lines.set(c,[...c.querySelectorAll(':scope>.ln')]);
+  }
+  const text=c=>lines.has(c)?lines.get(c).map(l=>norm(l.textContent)).join(' '):norm(c.textContent);
+  f.addEventListener('input',()=>{
+    clearMarks(tb);
+    // Each comma-separated phrase must appear within a single cell ("pinot g" matches Pinot Gris, not Pinot Noir + Germany)
+    const terms=fold(f.value).split(',').map(w=>w.trim().replace(/\s+/g,' ')).filter(Boolean); let shown=0;
+    for(const r of tb.rows){
+      const ok=terms.every(w=>[...r.cells].some(c=>text(c).includes(w))); r.hidden=!ok; if(ok)shown++;
+      // Multi-line cells show only the lines containing a phrase (all lines if none do), e.g. "fleurie" → the Burgundy – Beaujolais line
+      for(const c of r.cells){const ls=lines.get(c); if(!ls)continue; const hit=ls.map(l=>terms.some(w=>norm(l.textContent).includes(w))); const any=hit.some(Boolean); ls.forEach((l,i)=>l.hidden=any&&!hit[i])}
+    }
+    if(terms.length)highlight([...tb.rows].filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
+    count.textContent=terms.length?`${shown} of ${tb.rows.length}`:'';
+  });
+});
+// Quiz tables: last two cells hidden until the row is clicked; button shows/hides all
+document.querySelectorAll('table.quiz').forEach(t=>{
+  // Button is in the nearest preceding heading (table may sit inside .scroll after a .tools bar)
+  let p=t.closest('.scroll')||t; do p=p.previousElementSibling; while(p&&!p.querySelector('.reveal-all'));
+  const rows=[...t.tBodies[0].rows], b=p.querySelector('.reveal-all');
+  const sync=()=>{b.textContent=rows.every(r=>r.classList.contains('shown'))?'Hide all':'Show all';};
+  rows.forEach(r=>r.addEventListener('click',()=>{r.classList.toggle('shown');sync();}));
+  b.addEventListener('click',()=>{const show=b.textContent==='Show all';rows.forEach(r=>r.classList.toggle('shown',show));sync();});
+});
+// Click a sortable table heading to cycle: ascending → descending → original order
+document.querySelectorAll('table.sortable').forEach(t=>{
+  const ths=[...t.tHead.rows[0].cells], tb=t.tBodies[0], orig=[...tb.rows];
+  ths.forEach((th,i)=>th.addEventListener('click',()=>{
+    const cur=th.getAttribute('aria-sort');
+    ths.forEach(h=>h.removeAttribute('aria-sort'));
+    if(cur==='descending'){tb.append(...orig);return;}
+    const asc=cur!=='ascending';
+    th.setAttribute('aria-sort',asc?'ascending':'descending');
+    const rows=[...tb.rows];
+    rows.sort((a,b)=>a.cells[i].textContent.localeCompare(b.cells[i].textContent,undefined,{sensitivity:'base'})*(asc?1:-1));
+    tb.append(...rows);
+  }));
+});
+// Open and scroll to the section named in the URL hash (e.g. variety.html#by-country)
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}};
+openHash(); addEventListener("hashchange",openHash);
+</script>
+<script>
+// Secondary and Tertiary Notes: each grape is two rows (grape cell spans both). Runs after the shared filter: keeps the two rows together,
+// and the Secondary / Tertiary / Both toggle shows one or both rows (the grape cell moves to the shown row).
+document.querySelectorAll("table.pairs").forEach(t=>{
+  const tb=t.tBodies[0], tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count"), seg=[...tools.querySelectorAll(".seg button")];
+  const rows=[...tb.rows], pairs=[]; for(let i=0;i<rows.length;i+=2)pairs.push({g:rows[i].cells[0],rs:[rows[i],rows[i+1]]});
+  const norm=x=>fold(x).replace(/\s+/g," "); let type="";
+  const apply=()=>{
+    clearMarks(tb);
+    const terms=fold(f.value).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean); let shown=0;
+    pairs.forEach(p=>{
+      const vis=p.rs.filter(r=>!type||r.cells[r.cells.length-3].textContent===type);
+      p.rs.forEach(r=>r.classList.toggle("tx",!vis.includes(r)));
+      vis[0].prepend(p.g); p.g.rowSpan=vis.length;
+      const cells=vis.flatMap(r=>[...r.cells]); const ok=terms.every(w=>cells.some(c=>norm(c.textContent).includes(w)));
+      p.rs.forEach(r=>r.hidden=!ok); if(ok)shown++;
+    });
+    if(terms.length)highlight(rows.filter(r=>!r.hidden&&!r.classList.contains("tx")).flatMap(r=>[...r.cells]),terms);
+    count.textContent=terms.length?shown+" of "+pairs.length:"";
+  };
+  f.addEventListener("input",apply);
+  seg.forEach(b=>b.addEventListener("click",()=>{type=b.dataset.t; seg.forEach(x=>x.setAttribute("aria-pressed",x===b)); apply();}));
+});
+</script>
+<script>
+// Tannins: a grape with several tannin levels spans several rows (grape cell rowspan). Runs after the shared filter and keeps each grape's rows together.
+document.querySelectorAll("table.groups").forEach(t=>{
+  const tb=t.tBodies[0], tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count");
+  const rows=[...tb.rows], groups=[]; rows.forEach(r=>{if(r.cells[0].tagName==="TH")groups.push([r]);else groups[groups.length-1].push(r);});
+  const norm=x=>fold(x).replace(/s+/g," ");
+  f.addEventListener("input",()=>{
+    clearMarks(tb);
+    const terms=fold(f.value).split(",").map(w=>w.trim().replace(/s+/g," ")).filter(Boolean); let shown=0;
+    groups.forEach(g=>{const cells=g.flatMap(r=>[...r.cells]); const ok=terms.every(w=>cells.some(c=>norm(c.textContent).includes(w))); g.forEach(r=>r.hidden=!ok); if(ok)shown++;});
+    if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
+    count.textContent=terms.length?shown+" of "+groups.length:"";
+  });
+});
+</script>
+<script>
+// Chapter filter for tables with a Ch column: "c20" or "c20,21" in the filter box keeps only those chapters; returns the chapters (or null) and the rest of the text.
+const chq=s=>{let chs=null; const text=s.replace(/(^|[\s,])c(\d+(?:\s*,\s*\d+)*)(?=$|[\s,!])/i,(m,p,d)=>{chs=new Set(d.split(",").map(x=>x.trim())); return p;}); return {chs,text};};
+const trimMark=(rows,terms)=>{const norm=x=>fold(x).replace(/\s+/g," "); clearMarks(rows[0]?rows[0].parentNode:document);
+  rows.forEach(r=>[...r.cells].forEach(c=>{const ls=[...c.querySelectorAll(":scope>.ln")]; if(!ls.length)return; const hit=ls.map(l=>terms.some(w=>norm(l.textContent).includes(w))), any=terms.length&&hit.some(Boolean); ls.forEach((l,i)=>l.hidden=!!any&&!hit[i]);}));
+  if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);};
+</script>
+<script>
+// Varieties and Styles: Flavours / Structure / All toggle hides the other columns, and rows whose shown columns are all "—" (unless the row is "—" everywhere).
+// Runs after the shared filter (re-decides each row on the shown columns only) and before the merge1 script (which draws from r.hidden).
+document.querySelectorAll("table.vs").forEach(t=>{
+  const tb=t.tBodies[0], tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count"), seg=[...tools.querySelectorAll(".vsseg button")];
+  const rows=[...tb.rows], key="grapesVS"; let v="fso"; try{v=localStorage.getItem(key)||"fso"}catch(e){} // which groups are on; old single-choice values ("f","s","o") still read; "" was All
+  const G={f:[3,4],s:[5,6,7,8],o:[9,10]}; // Flavours, Structure, Other (Blending, Single varietal): independent toggles
+  const cols=()=>[..."fso"].filter(k=>v.includes(k)).flatMap(k=>G[k]);
+  const norm=x=>fold(x).replace(/\s+/g," ");
+  const apply=()=>{
+    ["f","s","o"].forEach(k=>t.classList.toggle("hide-"+k,!v.includes(k)));
+    seg.forEach(b=>b.setAttribute("aria-pressed",v.includes(b.dataset.v)));
+    // "!" in the filter: only each grape's general row (Style "—"); the rest of the text filters as usual
+    const q=chq(f.value), gen=q.text.includes("!"), terms=fold(q.text.replace(/!/g,"")).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean), cs=cols(), shownCols=[0,1,2,...cs]; let n=0, tot=0;
+    rows.forEach(r=>{
+      const dash=j=>r.cells[j].textContent.trim()==="—", empty=cs.every(dash)&&![3,4,5,6,7,8,9,10].every(dash); r.classList.toggle("tx",empty); // rows empty everywhere (PDO listings) show in every mode
+      if(empty){r.hidden=true;return;} tot++;
+      if(gen&&!dash(2)){r.hidden=true;return;}
+      if(q.chs&&!q.chs.has(r.cells[0].textContent.trim())){r.hidden=true;return;}
+      const ok=terms.every(w=>shownCols.some(j=>norm(r.cells[j].textContent).includes(w))); r.hidden=!ok; if(ok)n++;
+    });
+    if(gen||q.chs)trimMark(rows,terms); // the shared filter saw "!" / "c20" as text: redo its line trimming and highlighting without them
+    count.textContent=terms.length||gen||q.chs||v!=="fso"?n+" of "+tot:"";
+  };
+  f.addEventListener("input",apply);
+  seg.forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.v, nv=v.includes(k)?v.replace(k,""):v+k; if(!nv)return; v=[..."fso"].filter(x=>nv.includes(x)).join(""); try{localStorage.setItem(key,v)}catch(e){} f.dispatchEvent(new Event("input"));}));
+  apply();
+});
+</script>
+<script>
+// Other tables with a Ch column (Definitions): "c20" / "c20,21" keeps only those chapters; the rest of the text filters as usual.
+document.querySelectorAll("table.merge1:not(.vs)").forEach(t=>{
+  const tb=t.tBodies[0], rows=[...tb.rows]; if(!rows.length||!rows[0].cells[0].classList.contains("ch"))return;
+  const tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count");
+  const norm=x=>fold(x).replace(/\s+/g," ");
+  f.addEventListener("input",()=>{const q=chq(f.value); if(!q.chs)return; // no chapter term: the shared filter's result stands
+    const terms=fold(q.text).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean); let n=0;
+    rows.forEach(r=>{const ok=q.chs.has(r.cells[0].textContent.trim())&&terms.every(w=>[...r.cells].some(c=>norm(c.textContent).includes(w))); r.hidden=!ok; if(ok)n++;});
+    trimMark(rows,terms); count.textContent=n+" of "+rows.length;});
+});
+</script>
+<script>
+// Flavours: each style is its own row (filtered row by row); the wine name is in every row but shown only on the first visible row of its wine,
+// and the border under it is hidden while the next visible row is the same wine, so it looks like one merged cell.
+document.querySelectorAll("table.merge1").forEach(t=>{
+  const rows=[...t.tBodies[0].rows], f=t.closest(".scroll").previousElementSibling.querySelector("input.filter");
+  const mi=rows.length?[...rows[0].cells].map((c,j)=>c.tagName==="TH"||c.classList.contains("ch")?j:-1).filter(j=>j>=0):[]; // merged-looking columns: chapter (td.ch) and wine (th)
+  const draw=()=>{const vis=rows.filter(r=>!r.hidden); vis.forEach((r,k)=>{const p=vis[k-1], n=vis[k+1]; mi.forEach(j=>{const w=r.cells[j].textContent; r.cells[j].classList.toggle("rep",!!p&&p.cells[j].textContent===w); r.cells[j].classList.toggle("nb",!!n&&n.cells[j].textContent===w);});});};
+  f.addEventListener("input",draw); draw();
+});
+</script>
+<script>
+// Notes and Tannins: one section, one table per tab. One filter box drives every tab's own (hidden) filter;
+// each tab's toggle, count and Widen button sit in the shared bar and show only on their tab. Chosen tab remembered per browser.
+document.querySelectorAll("#notes").forEach(d=>{
+  const panels=[...d.querySelectorAll(":scope>.tpanel")]; if(!panels.length)return;
+  const tabs=document.createElement("div"), bar=document.createElement("div"), w=document.createElement("span"), f=document.createElement("input"), x=document.createElement("button");
+  tabs.className="ttabs"; tabs.setAttribute("role","tablist"); bar.className="tools";
+  f.type="search"; f.className="filter"; f.placeholder="Filter…"; f.setAttribute("aria-label","Filter all tabs");
+  x.type="button"; x.className="fclear"; x.setAttribute("aria-label","Clear filter"); x.textContent="×";
+  w.className="fwrap"; w.append(f,x); bar.append(w);
+  const own=panels.map((p,i)=>{
+    const t=p.querySelector(":scope>.tools"); t.hidden=true;
+    [...t.querySelectorAll(".seg,.count,.widen")].forEach(e=>{e.dataset.p=i; bar.append(e);});
+    const b=document.createElement("button"); b.type="button"; b.className="tab"; b.setAttribute("role","tab"); b.textContent=p.dataset.tab; tabs.append(b);
+    return t.querySelector("input.filter");
+  });
+  panels[0].before(tabs,bar);
+  // One Widen button for all tabs: the first tab's button stays visible; the others follow it (each still remembers its own key)
+  const ws=[...bar.querySelectorAll(".widen")], w0=ws[0]; delete w0.dataset.p; ws.slice(1).forEach(b=>{delete b.dataset.p; b.hidden=true;});
+  const sync=()=>ws.slice(1).forEach(b=>{if(b.getAttribute("aria-pressed")!==w0.getAttribute("aria-pressed"))b.click();});
+  w0.addEventListener("click",sync); sync();
+  const key="grapesTab-"+(d.id||""), bs=[...tabs.children];
+  const show=i=>{panels.forEach((p,j)=>p.hidden=j!==i); bs.forEach((b,j)=>b.setAttribute("aria-selected",j===i)); bar.querySelectorAll("[data-p]").forEach(e=>e.hidden=+e.dataset.p!==i); f.title=own[i].title; try{localStorage.setItem(key,panels[i].dataset.tab)}catch(e){}};
+  bs.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+  let i0=0; try{i0=Math.max(0,panels.findIndex(p=>p.dataset.tab===localStorage.getItem(key)))}catch(e){} show(i0); // saved by tab name (old index values are ignored)
+  // Filter text remembered per browser, restored on load
+  const fkey="grapesFilter-"+(d.id||"");
+  f.addEventListener("input",()=>{own.forEach(o=>{o.value=f.value; o.dispatchEvent(new Event("input"));}); try{localStorage.setItem(fkey,f.value)}catch(e){}});
+  try{const v=localStorage.getItem(fkey); if(v){f.value=v; f.dispatchEvent(new Event("input"));}}catch(e){}
+  x.addEventListener("click",()=>{f.value=""; f.dispatchEvent(new Event("input")); f.focus();});
+  // Right-click the filter box: add "!" (general rows only, Varieties and Styles), or remove it if there is one
+  f.addEventListener("contextmenu",e=>{e.preventDefault(); const v=f.value; f.value=v.includes("!")?v.replace(/\s*!\s*/g," ").trim():(v.trim()?v.trimEnd()+" !":"!"); f.dispatchEvent(new Event("input"));});
+});
+</script>
+<script>
+// Grape colour: white grapes gold, black grapes purple (same colours as Grape Facts).
+// Lists copied from wset/wset2/grape-data.js (WHITE/BLACK plus synonyms); a grape missing here stays plain.
+(function(){
+  const W=["Chardonnay","Sauvignon Blanc","Sémillon","Semillon","Viognier","Gewurztraminer","Pinot Gris","Pinot Grigio","Riesling","Chenin Blanc","Furmint","Moscato","Fiano","Cortese","Glera","Garganega","Verdicchio","Albariño","Palomino","Pedro Ximénez"], B=["Pinot Noir","Gamay","Merlot","Cabernet Sauvignon","Meunier","Grenache","Garnacha","Syrah","Shiraz","Corvina","Nebbiolo","Barbera","Sangiovese","Montepulciano","Zinfandel","Primitivo","Tempranillo","Carmenère","Pinotage","Malbec"];
+  document.querySelectorAll("tbody th, tbody tr > td:first-child, tbody tr > td.ch + td").forEach(c=>{const n=c.textContent.trim(), ps=[n,...n.split("/").map(p=>p.trim())];
+    if(ps.some(p=>W.includes(p)))c.classList.add("gw"); else if(ps.some(p=>B.includes(p)))c.classList.add("gb");});
+})();
+</script>
+<script>
+// Tooltips on touch screens (no hover there): tapping an element with a title shows its text for 2.5 s;
+// the filter box shows its title when touched. Reads the title at tap time, so the shared filter's tab-dependent title works.
+(function(){
+  let tip=null, tm=null;
+  const hide=()=>{clearTimeout(tm); if(tip){tip.remove(); tip=null;}};
+  const show=(el,text)=>{hide(); if(!text)return;
+    const r=el.getBoundingClientRect(); tip=document.createElement("div"); tip.className="tip"; tip.textContent=text; document.body.appendChild(tip);
+    const x=Math.max(8,Math.min(r.left+scrollX+r.width/2-tip.offsetWidth/2,document.documentElement.clientWidth-tip.offsetWidth-8));
+    let y=r.top+scrollY-tip.offsetHeight-6; if(y<scrollY+4)y=r.bottom+scrollY+6;
+    tip.style.left=x+"px"; tip.style.top=y+"px"; tm=setTimeout(hide,2500);};
+  document.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")return;
+    const el=e.target.closest("[title]"); if(!el){hide(); return;} show(el,el.getAttribute("title"));});
+  addEventListener("scroll",hide,{passive:true});
+})();
+</script>
+</body>
+</html>
