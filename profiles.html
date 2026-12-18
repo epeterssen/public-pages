@@ -94,6 +94,8 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 .ttabs .tab:hover{color:var(--fg)}
 .ttabs .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 .ttabs .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* Page only: third width step, Widest = whole window less 16px each side (Wider = the shared 1100px .wide) */
+.wide.widest{width:calc(100vw - 32px)}
 </style>
 </head>
 <body>
@@ -537,6 +539,13 @@ document.querySelectorAll("#notes").forEach(d=>{
   const ws=[...bar.querySelectorAll(".widen")], w0=ws[0]; delete w0.dataset.p; ws.slice(1).forEach(b=>{delete b.dataset.p; b.hidden=true;});
   const sync=()=>ws.slice(1).forEach(b=>{if(b.getAttribute("aria-pressed")!==w0.getAttribute("aria-pressed"))b.click();});
   w0.addEventListener("click",sync); sync();
+  // Page only: the shared button cycles Narrow → Wider (1100px) → Widest (whole window), remembered as profilesWidth
+  const wb=w0.cloneNode(true); w0.replaceWith(wb);
+  const boxes=panels.map(p=>p.querySelector(".scroll")).filter(Boolean);
+  const NEXT=["Wider table","Widest table","Narrow table"];
+  const setW=s=>{boxes.forEach(b=>{b.classList.toggle("wide",s>0);b.classList.toggle("widest",s===2)}); wb.textContent=NEXT[s]; wb.setAttribute("aria-pressed",s>0); wb.dataset.w=s;};
+  let w1=w0.getAttribute("aria-pressed")==="true"?1:0; try{const v=localStorage.getItem("profilesWidth"); if(v!==null)w1=+v||0}catch(e){}
+  setW(w1); wb.addEventListener("click",()=>{const s=(+wb.dataset.w+1)%3; setW(s); try{localStorage.setItem("profilesWidth",s)}catch(e){}});
   const key="grapesTab-"+(d.id||""), bs=[...tabs.children];
   const show=i=>{panels.forEach((p,j)=>p.hidden=j!==i); bs.forEach((b,j)=>b.setAttribute("aria-selected",j===i)); bar.querySelectorAll("[data-p]").forEach(e=>e.hidden=+e.dataset.p!==i); f.title=own[i].title; try{localStorage.setItem(key,panels[i].dataset.tab)}catch(e){}};
   bs.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
