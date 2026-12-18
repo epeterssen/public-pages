@@ -98,6 +98,24 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 .wide.widest{width:calc(100vw - 32px)}
 /* Page only: width button number in a fixed, centred box so the arrows don’t move */
 .widen .wn{display:inline-block;width:1.2ch;text-align:center;font-variant-numeric:tabular-nums}
+/* Page only: Process and Red Wine Colour sections (moved from Graphics, 2026-12-18) */
+summary h3{display:inline;color:var(--accent)}
+details details{margin-left:24px}
+details details>summary::before{font-size:.9rem;margin-top:8px}
+.book{margin:6px 0 0;display:flex;flex-direction:column;gap:2px}
+.book .grapes{font-weight:600;color:var(--accent);color:color-mix(in srgb,var(--fg) 50%,var(--accent))}
+.book .regions{font-size:.85rem;color:var(--muted);list-style:none;margin:0;padding:0}
+.book .regions li{margin:1px 0}
+.book .regions .group{color:var(--fg);font-weight:600}
+figure{margin:12px 0 0}
+figure>a{display:block}
+figcaption a{color:var(--accent)}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:6px}
+dialog.zoom{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto}
+dialog.zoom::backdrop{background:rgba(0,0,0,.85)}
+dialog.zoom img{display:block;max-width:none;margin:auto;cursor:zoom-out}
+dialog.zoom .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.6);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -124,7 +142,78 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 </div>
 
 
+
+<details data-noxall id="process">
+<summary><h2>Process</h2></summary>
+
+<details>
+<summary><h3>The grape</h3></summary>
+<figure>
+<a href="images/wset-the-grape.png" class="zoomable"><img src="images/wset-the-grape.png" alt="Diagram of a cut-open black grape with labels: Seeds and stems, Skin, Pulp" loading="lazy"></a>
+<figcaption>The parts of a grape. Image: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+<details>
+<summary><h3>What a vine needs</h3></summary>
+<figure>
+<a href="images/wset-vine-needs.png" class="zoomable"><img src="images/wset-vine-needs.png" alt="Diagram of a trellised vine with arrows pointing to it, labelled: Carbon dioxide, Sunlight, Warmth, Water, Nutrients" loading="lazy"></a>
+<figcaption>What a vine needs. Image: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+<details>
+<summary><h3>World Map</h3></summary>
+<figure>
+<a href="images/wset-world-map.png" class="zoomable"><img src="images/wset-world-map.png" alt="World Map with the bands between 30°N and 50°N and between 30°S and 50°S shaded, and the equator (0°) marked; scale in km and miles" loading="lazy"></a>
+<figcaption>World Map, with the bands between 30° and 50° north and south of the equator. Map: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+<details>
+<summary><h3>Red wine</h3></summary>
+<figure>
+<a href="images/wset-red-wine.png" class="zoomable"><img src="images/wset-red-wine.png" alt="Diagram of red winemaking steps in order: Crushing, Alcoholic fermentation, Draining (typically at the end of alcoholic fermentation), Pressing, Storage or maturation, Packaging" loading="lazy"></a>
+<figcaption>Red wine: the winemaking steps. Image: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+<details>
+<summary><h3>White wine</h3></summary>
+<figure>
+<a href="images/wset-white-wine.png" class="zoomable"><img src="images/wset-white-wine.png" alt="Diagram of white winemaking steps in order: Crushing, Pressing, Alcoholic fermentation, Storage or maturation, Packaging" loading="lazy"></a>
+<figcaption>White wine: the winemaking steps. Image: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+<details>
+<summary><h3>Rosé wine</h3></summary>
+<figure>
+<a href="images/wset-rose-wine.png" class="zoomable"><img src="images/wset-rose-wine.png" alt="Diagram of rosé winemaking steps in order: Crushing, Alcoholic fermentation, Draining (after only a short maceration), Storage, Packaging" loading="lazy"></a>
+<figcaption>Rosé wine: the winemaking steps. Image: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+<details>
+<summary><h3>Sweet wine</h3></summary>
+<figure>
+<a href="images/wset-sweet-wine.png" class="zoomable"><img src="images/wset-sweet-wine.png" alt="Diagram of sweet winemaking. Grapes with concentrated sugar, then Alcoholic fermentation: Yeast stops fermenting before all sugar has been converted to alcohol. Ripe grapes, then fermentation: Remove yeast using filtration; Add sweetness to a dry wine; Kill yeast by adding alcohol" loading="lazy"></a>
+<figcaption>Sweet wine: ways of making it. Image: WSET. Click to enlarge.</figcaption>
+</figure>
+</details>
+</details>
+
+<details data-noxall id="colour">
+<summary><h2>Red Wine Colour</h2></summary>
+<figure>
+<a href="images/red-wine-colour.png" class="zoomable"><img src="images/red-wine-colour.png" style="max-width:360px" alt="Red wine colour swatches, youngest to oldest: Purple, Very young; Ruby, Young; Garnet, Developing; Tawny, Mature; Brown, Old or past peak" loading="lazy"></a>
+<figcaption>Red wine colour scale. Click to enlarge.</figcaption>
+</figure>
+<div class="book"><ul class="regions">
+<li>These are approximate swatches. In the glass, judge color at the rim by tilting the glass over a white background.</li>
+<li><span class="group">Purple:</span> fresh wine with high anthocyanins, such as young Cabernet or Syrah</li>
+<li><span class="group">Ruby:</span> primary fruit is still dominant</li>
+<li><span class="group">Garnet:</span> the first brick tinge appears at the rim. For classified Bordeaux this is often around 8–15 years.</li>
+<li><span class="group">Tawny:</span> orange-amber edge with tertiary notes such as leather, cedar, and forest floor</li>
+<li><span class="group">Brown:</span> fully oxidized. The wine is often fading, though some fortified wines are made to look like this.</li>
+</ul></div>
+</details>
 </main>
+<dialog class="zoom" aria-label="Full-size image"><button type="button" class="close" aria-label="Close">×</button><img alt=""></dialog>
 <script>
 // Alt-click any section heading to expand/collapse all sections
 document.querySelectorAll('details>summary').forEach(s=>s.addEventListener('click',e=>{
@@ -277,6 +366,17 @@ document.querySelectorAll("table.merge1").forEach(t=>{
     const el=e.target.closest("[title]"); if(!el){hide(); return;} show(el,el.getAttribute("title"));});
   addEventListener("scroll",hide,{passive:true});
 })();
+</script>
+<script>
+// Full-size viewer: opens in-page; close with ×, Escape, or a click on the map or backdrop
+const dlg=document.querySelector('dialog.zoom'), big=dlg.querySelector('img');
+document.querySelectorAll('a.zoomable').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const img=a.querySelector('img');
+  big.src=a.href; big.alt=img.alt;
+  dlg.showModal(); dlg.scrollTo(0,0);
+}));
+dlg.addEventListener('click',()=>dlg.close());
 </script>
 </body>
 </html>
