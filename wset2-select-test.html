@@ -57,7 +57,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .opt .k{font-weight:600;color:var(--muted);min-width:1.1em}
-.opt .tick{margin-left:auto;font-weight:600}
+.opt .tick{margin-left:auto;font-weight:600;line-height:1;align-self:center}   /* line-height 1: the ✓ ✗ marks don’t make the tile taller */
 .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .opt[aria-pressed="true"] .k{color:var(--accent)}
 .opt:disabled{cursor:default}
@@ -73,6 +73,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .verdict.g{color:var(--good)} .verdict.b{color:var(--bad)}
 .xnote{color:var(--muted);font-size:.9rem;margin:0}
 .btn{border:none;background:var(--accent);color:var(--surface);border-radius:10px;padding:11px 18px;font:600 .95rem var(--body);cursor:pointer;margin-left:auto}
+#next{min-width:89px}   /* Submit’s width, so the button doesn’t shrink for Next (See results may be wider) */
 .btn:disabled{opacity:.45;cursor:default}
 .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-left:0}
 .end{text-align:center;gap:10px;align-items:center}
@@ -214,7 +215,7 @@ function show(){
   if(i>=deck.length) return end();
   const q=deck[i], opts=build(q);
   card.className="card";
-  card.innerHTML=`<div class="top"><div class="tag"></div><button class="star" id="star" aria-pressed="false" aria-label="Remember">☆</button></div><p class="q"></p><p class="hint">Select all that apply.</p><div class="opts"></div><p class="xnote" hidden></p><div class="foot"><span class="verdict" aria-live="polite"></span><button class="btn" id="next" disabled>Submit</button></div>`;
+  card.innerHTML=`<div class="top"><div class="tag"></div><button class="star" id="star" aria-pressed="false" aria-label="Remember">☆</button></div><p class="q"></p><p class="hint">Select all that apply.</p><div class="opts"></div><div class="foot"><span class="verdict" aria-live="polite"></span><button class="btn" id="next" disabled>Submit</button></div><p class="xnote" hidden></p>`;
   // Tag lists the selected chips (not the question's own country, which would hint at the answer); cut off with … if long
   const tc=chap==="starred"?"★":sel.size===CS.length?"All":CS.filter(ct=>sel.has(ct)).join(", "), tg=card.querySelector(".tag");
   tg.textContent=M.tag+" · "+tc; tg.title=tg.textContent;
@@ -244,7 +245,7 @@ function submit(opts,box,q){
   });
   const v=$("card").querySelector(".verdict");
   v.textContent=ok?"Correct":"Incorrect"; v.className="verdict "+(ok?"g":"b");
-  const x=$("card").querySelector(".xnote"); x.textContent=q.x; if(BY==="region"&&q.c) x.append(document.createElement("br"),`Country: ${q.c}.`); x.hidden=false;
+  const x=$("card").querySelector(".xnote"); x.textContent=q.x; if(BY==="region"&&q.c) x.append(document.createElement("br"),`Country: ${q.c}${q.m?` (${q.m})`:""}.`); x.hidden=false;
   const nx=$("next"); nx.textContent=i===deck.length-1?"See results":"Next";
   nx.onclick=()=>{i++;show()}; nx.focus({preventScroll:true});
   stats();

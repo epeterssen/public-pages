@@ -480,3 +480,7 @@ S([25,"The best Tawny Ports get their colour from…","Extended oxidative ageing
 S([25,"Inexpensive Tawny Port structure?",["Low in tannin","Pale colour"],["Deep brown colour","High in tannin"]]),
 F([25,"Inexpensive Tawny Port is…",["Simple","Fruity"],["Complex","Aged at least 20 years"]])
 ];
+// Notes shown under a chapter question after it is answered (the xnote), keyed by the question text.
+const XN={
+"In the Asti method…":"A variation on the tank method, used for Asti DOCG. No dry base wine: juice ferments in a pressurised tank, the CO₂ escaping at first; partway through, the tank is sealed so the CO₂ stays as bubbles. The yeast is filtered out before all the sugar becomes alcohol, so the wine is low in alcohol, sweet and sparkling.",
+};

@@ -96,6 +96,13 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 .ttabs .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 /* Page only: third width step, Widest = whole window less 16px each side (Wider = the shared 1100px .wide) */
 .wide.widest{width:calc(100vw - 32px)}
+/* Page only: frozen column headers. Each table box scrolls inside itself, about a screen tall */
+.tpanel .scroll{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow:auto}
+.tpanel thead th{position:sticky;top:0;z-index:2;background:var(--surface);box-shadow:inset 0 -1px 0 var(--line)}
+/* Page only: no page scrollbar (the page still scrolls); only the table box shows one */
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+/* Page only: width button number in a fixed, centred box so the arrows don’t move */
+.widen .wn{display:inline-block;width:1.2ch;text-align:center;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -112,6 +119,146 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 <table class="grid merge1 vs">
 <thead><tr><th class="ch">Ch</th><th>Wine/Grape</th><th>Style</th><th>Flavours</th><th>Drink/Serve/Process</th><th title="L = Light, M = Medium, F = Full">Body</th><th title="L = Low, M = Medium, H = High, VH = Very high">Tannins</th><th title="L = Low, M = Medium, H = High, VH = Very high">Acidity</th><th title="L = Low, H = High">Alcohol</th><th>Blending</th><th title="Y = Yes, N = No">Single varietal</th></tr></thead>
 <tbody>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>—</td><td>Fresh to cooked red fruit (strawberry, raspberry, red cherry)</td><td>Drink young</td><td>—</td><td>L–M</td><td>H</td><td>—</td><td>—</td><td>Y</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Too warm</td><td>Cooked, lacks fruit</td><td>—</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Good quality</td><td>Oak (smoke, cloves, vanilla)<br>Bottle age (mushroom, forest floor)</td><td>Several years to show full potential</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Bourgogne AOC</td><td>Fresh red fruit</td><td>Drink young</td><td>L–M</td><td>L</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Village AOCs</td><td>More intense, complex</td><td>Best can age in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Premier Cru, Grand Cru</td><td>Concentrated red fruit (strawberry, red cherry)<br>Oak (smoke, cloves, vanilla)<br>Bottle age (mushroom, forest floor)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Grand Cru</td><td>Most concentrated, complex</td><td>Greatest ageing potential</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>California</td><td>Ripe red fruit (strawberry, red cherry)<br>Oak (smoke, cloves, vanilla)<br>Bottle age (mushroom, forest floor)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Oregon</td><td>Complex, fresh red fruit<br>Oak (smoke, cloves, vanilla)<br>Bottle age (earth, mushroom)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Casablanca Valley</td><td>Red fruit (strawberry)<br>Herbal</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Walker Bay</td><td>Vibrant red fruit</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Yarra Valley, Mornington Peninsula</td><td>Light, fragrant to riper<br>Cooked red fruit (red plum, strawberry)</td><td>—</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">6</td><th>Pinot Noir</th><td>Central Otago</td><td>Pronounced fruit (strawberry, red cherry)</td><td>Oak<br>Few years of bottle age</td><td>M–F</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">7</td><th>Zinfandel/Primitivo</th><td>—</td><td>Red fruit (strawberry, raspberry)<br>Black fruit (black plum, blackberry, blueberry)<br>Dried fruit (raisin, prune)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">7</td><th>Zinfandel/Primitivo</th><td>White Zinfandel</td><td>Simple red fruit (strawberry, raspberry)</td><td>Short maceration<br>Medium sweet</td><td>—</td><td>—</td><td>—</td><td>L (8–10%)</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">7</td><th>Zinfandel/Primitivo</th><td>Red Zinfandel</td><td>Pronounced<br>Red and black fruit (raspberry, blueberry, blackberry)<br>Dried fruit (raisin, prune)<br>Oak (vanilla, coffee)</td><td>Dry</td><td>F</td><td>M–H</td><td>M–H</td><td>H</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">7</td><th>Zinfandel/Primitivo</th><td>Old vines (California)</td><td>Concentrated<br>Bottle age (earth, meat)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">7</td><th>Zinfandel/Primitivo</th><td>Puglia</td><td>Soft, fruity</td><td>High volume<br>Dry</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>—</td><td>Pronounced<br>Fruity, floral</td><td>Inert vessels<br>Dry to sweet</td><td>L–F</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Just-ripe</td><td>Green fruit (apple, pear)<br>Citrus fruit (lemon, lime)<br>Floral (blossom)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Extra-ripe</td><td>Stone fruit (peach, apricot)<br>Tropical fruit (mango, pineapple)<br>Dried fruit (dried apricot)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Good quality</td><td>Bottle age (honey, petrol)</td><td>Years or decades in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Mosel</td><td>—</td><td>Medium sweet</td><td>L</td><td>—</td><td>VH</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Rheingau</td><td>—</td><td>Drier than Mosel</td><td>More</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Pfalz</td><td>—</td><td>Dry</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Landwein</td><td>—</td><td>Dry to off-dry</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Qualitätswein</td><td>More intense</td><td>—</td><td>More</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Kabinett</td><td>Delicate<br>Green fruit (green apple)<br>Citrus fruit (lime)<br>Floral (blossom)</td><td>—</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Spätlese</td><td>More concentrated<br>Riper citrus fruit (lemon, lime)<br>Stone fruit (peach)</td><td>—</td><td>More</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Auslese</td><td>Stone fruit (apricot)<br>Tropical fruit (mango)<br>Dried fruit</td><td>Most have some sweetness</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Eiswein</td><td>Fresh stone fruit (peach, apricot)<br>Tropical fruit (mango, pineapple)</td><td>Frozen on the vine<br>Ages for decades<br>Sweet</td><td>—</td><td>—</td><td>H</td><td>L</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Beerenauslese (BA)</td><td>Fresh stone fruit (apricot)<br>Tropical fruit (mango)<br>Dried fruit, honey</td><td>Botrytis<br>Ages for decades<br>Sweet</td><td>—</td><td>—</td><td>H</td><td>L</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Trockenbeerenauslese (TBA)</td><td>More intense than BA</td><td>Botrytis<br>Ages for decades<br>Sweet</td><td>—</td><td>—</td><td>H</td><td>L</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Alsace AOC</td><td>Pronounced<br>Ripe citrus and stone fruit</td><td>Dry</td><td>M</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Alsace Vendanges tardives</td><td>—</td><td>Late harvest<br>Sweeter</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">8</td><th>Riesling</th><td>Eden Valley, Clare Valley</td><td>Pronounced<br>Lime, lemon, petrol</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Chenin Blanc</th><td>—</td><td>Green fruit (apple)<br>Citrus fruit (lemon)<br>Stone fruit (peach)<br>Tropical fruit (pineapple, mango)</td><td>Oaked and unoaked<br>Dry to sweet</td><td>—</td><td>—</td><td>H</td><td>—</td><td>Chardonnay<br>Viognier</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Chenin Blanc</th><td>Good quality</td><td>—</td><td>Many years in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Chenin Blanc</th><td>Vouvray AOC</td><td>Bottle age (dried fruit, honey)</td><td>Unoaked<br>Dry to sweet, sparkling</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Y</td></tr>
+<tr><td class="ch">9</td><th>Chenin Blanc</th><td>Vouvray dry</td><td>Fresh apple</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Chenin Blanc</th><td>Vouvray Demi-Sec</td><td>—</td><td>Off-dry or medium</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Chenin Blanc</th><td>Vouvray sweet</td><td>Stone fruit or tropical fruit</td><td>Extra-ripe or botrytis<br>Sweet</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Chenin Blanc</th><td>Western Cape</td><td>Peach, pineapple<br>Oak chips or staves (vanilla)</td><td>High volume<br>Dry</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Chenin Blanc</th><td>Old vines (South Africa)</td><td>Pronounced tropical fruit (pineapple, mango)<br>Oak (smoke, vanilla)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Sémillon/Semillon</th><td>—</td><td>Simple<br>Apple, lemon, grass</td><td>—</td><td>L–F</td><td>—</td><td>M–H</td><td>—</td><td>Sauvignon Blanc</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Sémillon/Semillon</th><td>Good quality</td><td>Bottle age (dried fruit, honey, nuts)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Sémillon/Semillon</th><td>Bordeaux</td><td>—</td><td>Oak<br>Develops in bottle for many years<br>Dry or sweet</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Sémillon/Semillon</th><td>Sauternes AOC</td><td>Pronounced stone fruit (apricot)<br>Oak (smoke, vanilla)<br>Bottle age (dried fruit, caramel, honey)</td><td>Botrytis<br>Many years in bottle<br>Sweet</td><td>F</td><td>—</td><td>H</td><td>M–H</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Sémillon/Semillon</th><td>Hunter Valley</td><td>Neutral at first<br>Bottle age (honey, nuts)</td><td>Early harvest<br>Inert vessels<br>Several years in bottle<br>Dry</td><td>L</td><td>—</td><td>—</td><td>L</td><td>—</td><td>Y</td></tr>
+<tr><td class="ch">9</td><th>Sémillon/Semillon</th><td>Barossa Valley</td><td>—</td><td>Hunter style to oak-matured</td><td>L–F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Furmint</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>Other local grapes</td><td>—</td></tr>
+<tr><td class="ch">9</td><th>Furmint</th><td>Tokaji Aszú</td><td>Pronounced<br>Fresh and dried stone fruit (apricot)<br>Citrus fruit<br>Oak (vanilla, smoke)<br>Tertiary (dried fruit, caramel, nuts)</td><td>Botrytis<br>Long time in oak<br>Many years in bottle<br>Sweet (5 or 6 Puttonyos)</td><td>F</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>—</td><td>MLC (butter, cream)<br>Lees (bread, biscuit)<br>Oak (smoke, vanilla, coconut)</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Semillon<br>Chenin Blanc</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Cool climate</td><td>Green fruit (apple, pear)<br>Citrus fruit (lemon)<br>Wet stones</td><td>—</td><td>L–M</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Moderate climate</td><td>Citrus fruit (lemon)<br>Stone fruit (peach)<br>Tropical fruit (melon)</td><td>—</td><td>M–F</td><td>—</td><td>M–H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Warm climate</td><td>Stone fruit (peach)<br>Tropical fruit (pineapple, banana)</td><td>Acidification</td><td>F</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Good quality</td><td>Bottle age (mushroom, hazelnut)</td><td>Years in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Bourgogne AOC</td><td>Simple<br>Apple, lemon</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Chablis AOC</td><td>Apple, lemon, wet stones</td><td>Inert vessels, no oak<br>Dry</td><td>L–M</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Chablis Premier Cru, Grand Cru</td><td>More flavourful, complex</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Côte d'Or</td><td>Riper fruit (peach, melon)</td><td>—</td><td>More</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Meursault AOC, Puligny-Montrachet AOC</td><td>—</td><td>Oak and lees</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Côte d'Or Premier Cru, Grand Cru</td><td>Bottle age (mushroom, hazelnut)</td><td>Decades in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Mâcon AOC</td><td>Fruity<br>Simple lemon, peach, melon</td><td>Mostly unoaked</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Pouilly-Fuissé AOC</td><td>Concentrated stone fruit and tropical fruit</td><td>Oak</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Pays d'Oc IGP</td><td>Ripe, fruity<br>Peach, pineapple, banana</td><td>High volume</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>California</td><td>Peach, pineapple<br>Oak chips or staves</td><td>High volume</td><td>M</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Los Carneros, Sonoma</td><td>Complex fruit</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Napa Valley</td><td>Pronounced tropical fruit<br>New oak (vanilla, spice)</td><td>—</td><td>F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Santa Barbara County</td><td>Côte de Beaune style to tropical fruit<br>New oak</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Higher</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Oregon</td><td>Citrus fruit (lemon) to tropical fruit (melon)</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>South Eastern Australia</td><td>—</td><td>High volume</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Adelaide Hills, Yarra Valley</td><td>Ripe stone fruit (peach)<br>Tropical fruit (pineapple, banana)<br>Balanced oak</td><td>—</td><td>—</td><td>—</td><td>M–H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Margaret River</td><td>Ripe stone fruit (peach)<br>Tropical fruit (pineapple)</td><td>—</td><td>M–F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Marlborough</td><td>Ripe lemon, peach, melon<br>Subtle oak</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Hawke's Bay</td><td>Pronounced stone fruit</td><td>—</td><td>F</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Casablanca Valley</td><td>Citrus fruit (lemon)<br>Stone fruit (peach)<br>Oak (varying)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th>Chardonnay</th><td>Walker Bay</td><td>Ripe stone fruit (peach)<br>Tropical fruit (pineapple)<br>Oak</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>—</td><td>Herbaceous (grass, capsicum, asparagus)<br>Green fruit (apple, gooseberry)<br>Citrus fruit (grapefruit)<br>Wet stones<br>Stone fruit (peach)<br>Tropical fruit (passion fruit)</td><td>Inert vessels<br>Drink young<br>Dry</td><td>L–M</td><td>—</td><td>H</td><td>—</td><td>Semillon</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Sancerre AOC, Pouilly-Fumé AOC</td><td>Green fruit (apple)<br>Herbaceous (grass, asparagus)<br>Wet stones</td><td>Dry</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td><td>Y</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Touraine AOC</td><td>Fruity</td><td>Inexpensive</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Bordeaux AOC</td><td>Simple<br>Grass, green apple</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Graves AOC, Pessac-Léognan AOC</td><td>More concentrated, complex<br>Bottle age (honey, nuts)</td><td>Oak</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Pays d'Oc IGP</td><td>Tropical fruit (passion fruit)<br>Herbaceous (grass)</td><td>Dry</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Marlborough</td><td>Pronounced<br>Grapefruit, peach, passion fruit<br>Capsicum, asparagus</td><td>Blended across sites</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Margaret River</td><td>Concentrated herbaceous (grass)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Adelaide Hills</td><td>Fresh, fruity<br>Citrus to tropical fruit</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Constantia</td><td>Ripe tropical fruit<br>Herbaceous</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Elgin</td><td>Green fruit (apple)<br>Wet stones</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">11</td><th>Sauvignon Blanc</th><td>Napa Valley</td><td>Herbaceous<br>Oak (smoke)</td><td>Early harvest</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">12</td><th>Pinot Grigio/Gris</th><td>—</td><td>—</td><td>Inert vessels</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">12</td><th>Pinot Grigio/Gris</th><td>Light</td><td>Simple<br>Pear, lemon</td><td>High yields, early harvest<br>Drink young<br>Dry</td><td>L</td><td>—</td><td>M–H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">12</td><th>Pinot Grigio/Gris</th><td>Powerful</td><td>Pronounced<br>Lemon<br>Stone fruit (peach)<br>Tropical fruit (mango, banana)<br>Bottle age (ginger, honey)</td><td>Controlled yields, late harvest<br>Dry to medium</td><td>F</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">12</td><th>Pinot Grigio/Gris</th><td>delle Venezie DOC, Veneto IGT</td><td>Simple<br>Short finish</td><td>Unoaked<br>High volume, inexpensive</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">12</td><th>Pinot Grigio/Gris</th><td>Friuli-Venezia Giulia</td><td>More complex</td><td>—</td><td>More</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">12</td><th>Pinot Grigio/Gris</th><td>Alsace AOC</td><td>Pronounced peach, mango<br>Bottle age (ginger, honey)</td><td>Extra-ripe<br>Dry to medium</td><td>M–F</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">12</td><th>Pinot Grigio/Gris</th><td>Alsace Grand Cru AOC</td><td>Riper</td><td>—</td><td>More</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">12</td><th>Pinot Grigio/Gris</th><td>Alsace Vendanges tardives</td><td>—</td><td>Extra-ripe<br>Medium to sweet</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">13</td><th>Gewurztraminer</th><td>—</td><td>Pronounced floral (rose)<br>Stone fruit (peach, apricot)<br>Tropical fruit (lychee)</td><td>Unoaked<br>Dry to sweet</td><td>F</td><td>—</td><td>L–M</td><td>H</td><td>—</td><td>Y</td></tr>
+<tr><td class="ch">13</td><th>Gewurztraminer</th><td>Good quality</td><td>Bottle age (dried fruit, honey)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">13</td><th>Viognier</th><td>—</td><td>Pronounced floral (blossom)<br>Stone fruit (peach, apricot)</td><td>Inert vessels, some oak<br>Dry</td><td>M–F</td><td>—</td><td>L–M</td><td>H</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">13</td><th>Viognier</th><td>Condrieu AOC</td><td>Light oak (vanilla)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Y</td></tr>
+<tr><td class="ch">13</td><th>Albariño</th><td>—</td><td>Citrus fruit (lemon, grapefruit)<br>Stone fruit (peach, apricot)</td><td>Unoaked<br>Drink young<br>Dry</td><td>M</td><td>—</td><td>H</td><td>—</td><td>—</td><td>Y</td></tr>
+<tr><td class="ch">14</td><th>Merlot</th><td>—</td><td>—</td><td>Dry</td><td>—</td><td>M</td><td>M</td><td>—</td><td>Cabernet Sauvignon<br>Grenache<br>Syrah</td><td>Y</td></tr>
+<tr><td class="ch">14</td><th>Merlot</th><td>Just-ripe</td><td>Fresh red fruit (strawberry, red plum)<br>Herbaceous (capsicum)</td><td>—</td><td>L–M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">14</td><th>Merlot</th><td>Riper</td><td>Cooked black fruit (blackberry, black plum)</td><td>—</td><td>M–F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">14</td><th>Merlot</th><td>Good quality</td><td>Bottle age (dried fruit, tobacco)</td><td>Oak and bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">14</td><th>Merlot</th><td>Saint-Émilion AOC, Pomerol AOC</td><td>Pronounced black fruit<br>Oak<br>Bottle age (dried fruit, tobacco)</td><td>—</td><td>F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">14</td><th>Merlot</th><td>California</td><td>Fruity</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">14</td><th>Merlot</th><td>Napa Valley, Sonoma</td><td>Concentrated<br>New oak (vanilla, coconut, smoke)</td><td>—</td><td>F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">14</td><th>Merlot</th><td>Central Valley</td><td>Soft</td><td>High volume<br>Drink young</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">14</td><th>Merlot</th><td>Hawke's Bay</td><td>Light, fruity to full-bodied</td><td>Some long-lived</td><td>L–F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>—</td><td>Pronounced black fruit (blackcurrant, black cherry)<br>Herbal (mint), herbaceous (capsicum)<br>New oak (smoke, vanilla, cloves, cedar)</td><td>Oak before bottling<br>Dry</td><td>M–F</td><td>H</td><td>H</td><td>—</td><td>Merlot<br>Carmenère<br>Pinotage</td><td>Y</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Warm climate</td><td>Cooked fruit</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Good quality</td><td>Bottle age (dried fruit, earth, forest floor)</td><td>Many years in bottle</td><td>—</td><td>Softer</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Haut-Médoc AOC, Graves AOC</td><td>—</td><td>Very long ageing potential</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Grand Cru Classé, Cru Classé</td><td>—</td><td>Many years or decades in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Cru Bourgeois</td><td>—</td><td>Some long ageing potential</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Oakville, Rutherford</td><td>Pronounced ripe black fruit</td><td>—</td><td>F</td><td>H</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Calistoga</td><td>Ripest</td><td>—</td><td>F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>California</td><td>Oak chips or staves</td><td>Drink young</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Maipo Valley, Colchagua Valley (foothills)</td><td>Herbal (mint), herbaceous (capsicum)<br>Black fruit<br>Oak</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Stellenbosch</td><td>Fresh, herbal to cooked fruit</td><td>—</td><td>Up to F</td><td>—</td><td>—</td><td>Up to H</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Margaret River</td><td>Ripe black fruit<br>Subtle oak</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Coonawarra</td><td>Herbal (mint)<br>Pronounced blackcurrant<br>Oak (smoke, cedar)</td><td>Many years in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">15</td><th>Cabernet Sauvignon</th><td>Hawke's Bay</td><td>Fresh red and black fruit<br>Herbaceous (capsicum)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">16</td><th>Syrah/Shiraz</th><td>—</td><td>Black fruit<br>Black pepper<br>Oak (smoke, spice)</td><td>—</td><td>—</td><td>M–H</td><td>M–H</td><td>—</td><td>Rhône Blends<br>Grenache<br>Viognier<br>Cabernet Sauvignon</td><td>Y</td></tr>
+<tr><td class="ch">16</td><th>Syrah/Shiraz</th><td>Moderate climate (Syrah)</td><td>Fresh black fruit (black cherry, blackberry)<br>Herbal<br>Black pepper</td><td>—</td><td>M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">16</td><th>Syrah/Shiraz</th><td>Warm climate (Shiraz)</td><td>Cooked black fruit<br>Liquorice</td><td>—</td><td>F</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">16</td><th>Syrah/Shiraz</th><td>Good quality</td><td>Bottle age (dried fruit, earth, meat, leather)</td><td>A decade or more in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">16</td><th>Syrah/Shiraz</th><td>Côte Rôtie AOC</td><td>Complex, peppery<br>Viognier (floral)</td><td>Many years in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">16</td><th>Syrah/Shiraz</th><td>Crozes-Hermitage AOC</td><td>Less intense, complex than Côte Rôtie, Hermitage</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">16</td><th>Syrah/Shiraz</th><td>South Eastern Australia</td><td>—</td><td>High volume, inexpensive</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">16</td><th>Syrah/Shiraz</th><td>Barossa Valley</td><td>Cooked black fruit (blackberry, black cherry)<br>Black pepper<br>Oak (vanilla, coconut)</td><td>—</td><td>F</td><td>H</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">16</td><th>Syrah/Shiraz</th><td>Hunter Valley</td><td>Fresh black fruit<br>Bottle age (earth, meat)</td><td>—</td><td>M</td><td>M–H</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">17</td><th>Gamay</th><td>—</td><td>Red fruit (raspberry, red cherry, red plum)</td><td>Inert vessels, rarely oak</td><td>—</td><td>L–M</td><td>H</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">17</td><th>Gamay</th><td>Beaujolais</td><td>Red fruit<br>Banana, candy</td><td>Drink young<br>Lightly chilled</td><td>L–M</td><td>L–M</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">17</td><th>Gamay</th><td>Beaujolais AOC</td><td>Simplest</td><td>—</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">17</td><th>Gamay</th><td>Beaujolais Villages AOC</td><td>More intense</td><td>—</td><td>More</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">17</td><th>Gamay</th><td>Cru AOCs (Fleurie)</td><td>Concentrated, structured<br>Red fruit (raspberry, red cherry, red plum)<br>Medium to long finish</td><td>Some develop in bottle</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">18</td><th>Grenache</th><td>—</td><td>Red fruit (strawberry, red plum, red cherry)<br>Spice (white pepper, liquorice)</td><td>—</td><td>—</td><td>L–M</td><td>L</td><td>—</td><td>Syrah<br>Tempranillo</td><td>—</td></tr>
 <tr><td class="ch">18</td><th>Grenache</th><td>Rosé</td><td>Fruity</td><td>Short maceration<br>Drink young<br>Chilled<br>Dry to medium</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">18</td><th>Grenache</th><td>Good quality</td><td>Bottle age (dried fruit, earth, meat)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
@@ -542,8 +689,8 @@ document.querySelectorAll("#notes").forEach(d=>{
   // Page only: the shared button cycles Narrow → Wider (1100px) → Widest (whole window), remembered as profilesWidth
   const wb=w0.cloneNode(true); w0.replaceWith(wb);
   const boxes=panels.map(p=>p.querySelector(".scroll")).filter(Boolean);
-  const NEXT=["Wider table","Widest table","Narrow table"];
-  const setW=s=>{boxes.forEach(b=>{b.classList.toggle("wide",s>0);b.classList.toggle("widest",s===2)}); wb.textContent=NEXT[s]; wb.setAttribute("aria-pressed",s>0); wb.dataset.w=s;};
+  const NEXT=["Wider table","Widest table","Narrow table"]; // tooltip: what a click does; the label shows the current width
+  const setW=s=>{boxes.forEach(b=>{b.classList.toggle("wide",s>0);b.classList.toggle("widest",s===2)}); wb.innerHTML="◂<span class=\"wn\">"+(s+1)+"</span>▸"; wb.title=NEXT[s]; wb.setAttribute("aria-label","Table width "+(s+1)+" of 3. "+NEXT[s]); wb.setAttribute("aria-pressed",s>0); wb.dataset.w=s;};
   let w1=w0.getAttribute("aria-pressed")==="true"?1:0; try{const v=localStorage.getItem("profilesWidth"); if(v!==null)w1=+v||0}catch(e){}
   setW(w1); wb.addEventListener("click",()=>{const s=(+wb.dataset.w+1)%3; setW(s); try{localStorage.setItem("profilesWidth",s)}catch(e){}});
   const key="grapesTab-"+(d.id||""), bs=[...tabs.children];
