@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WSET2 Grape Facts</title>
+<title>WSET2 Grape Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
@@ -94,55 +94,59 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 .ttabs .tab:hover{color:var(--fg)}
 .ttabs .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 .ttabs .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* Page only: third width step, Widest = whole window less 16px each side (Wider = the shared 1100px .wide) */
+.wide.widest{width:calc(100vw - 32px)}
+/* Page only: width button number in a fixed, centred box so the arrows don’t move */
+.widen .wn{display:inline-block;width:1.2ch;text-align:center;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
 <main class="wrap">
 <a class="back" href="index.html">← WSET2 Study</a>
 
-<h1>Grape Facts</h1>
+<h1>Grape Notes</h1>
 
-<details>
-<summary><h2>Varietal Characteristics</h2></summary>
-<div class="tools"><button type="button" class="widen" data-key="varietalWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter varietal characteristics"><span class="count"></span></div>
+<details id="bottle">
+<summary><h2>Bottle Ageing</h2></summary>
+<div class="tools"><button type="button" class="widen" data-key="bottleWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter bottle ageing"><span class="count"></span></div>
 <div class="scroll">
 <table class="grid sortable">
-<thead><tr><th>Grape</th><th>Colour</th><th>Sweetness</th><th>Acidity</th><th>Tannins</th><th>Body</th><th>Skin</th><th>Distinctive</th></tr></thead>
+<thead><tr><th>Ch</th><th>Grape</th><th>Tertiary notes from bottle ageing</th></tr></thead>
 <tbody>
-<tr><th>Pinot Noir</th><td>Black</td><td>Dry</td><td>High</td><td>Low–med</td><td>Light–full</td><td>Thin</td><td>Red fruit (strawberry, raspberry); forest floor, mushroom with age</td></tr>
-<tr><th>Zinfandel/Primitivo</th><td>Black</td><td>Dry, medium (rosé)</td><td>Med–high</td><td>Med–high</td><td>Full</td><td>—</td><td>Uneven ripening: dried fruit (prune, raisin)</td></tr>
-<tr><th>Riesling</th><td>White</td><td>Dry to sweet</td><td>High</td><td>—</td><td>Light–full</td><td>—</td><td>Petrol (gasoline) and honey with age</td></tr>
-<tr><th>Chenin Blanc</th><td>White</td><td>Dry to sweet</td><td>High</td><td>—</td><td>Med</td><td>—</td><td>Very versatile: dry to sweet and sparkling; honey with age</td></tr>
-<tr><th>Sémillon/Semillon</th><td>White</td><td>Dry, sweet</td><td>Med–high</td><td>—</td><td>Light–full</td><td>—</td><td>Grass in youth; honey, nuts with age; botrytis (Sauternes)</td></tr>
-<tr><th>Furmint</th><td>White</td><td>Dry to sweet</td><td>High</td><td>—</td><td>Full</td><td>—</td><td>Botrytis: Tokaji Aszú (apricot, caramel, nuts)</td></tr>
-<tr><th>Chardonnay</th><td>White</td><td>Dry</td><td>Med–high</td><td>—</td><td>Light–full</td><td>—</td><td>Wet stones (cool climate); takes on butter, biscuit, oak</td></tr>
-<tr><th>Sauvignon Blanc</th><td>White</td><td>Dry</td><td>High</td><td>—</td><td>Light–med</td><td>—</td><td>Herbaceous aromas (grass, green bell pepper, asparagus)</td></tr>
-<tr><th>Pinot Grigio/Pinot Gris</th><td>White</td><td>Dry to sweet</td><td>Med–high</td><td>—</td><td>Light–full</td><td>—</td><td>Two styles: light (pear, lemon) or rich; ginger, honey with age</td></tr>
-<tr><th>Gewurztraminer</th><td>White</td><td>Dry to sweet</td><td>Low–med</td><td>—</td><td>Full</td><td>—</td><td>Rose and lychee</td></tr>
-<tr><th>Viognier</th><td>White</td><td>Dry</td><td>Low–med</td><td>—</td><td>Med–full</td><td>—</td><td>Blossom and apricot; sometimes oaked, unusual for an aromatic variety</td></tr>
-<tr><th>Albariño</th><td>White</td><td>Dry</td><td>High</td><td>—</td><td>Med</td><td>—</td><td>Citrus (lemon, grapefruit) and stone fruit</td></tr>
-<tr><th>Merlot</th><td>Black</td><td>Dry</td><td>Med</td><td>Med</td><td>Light–full</td><td>—</td><td>Softens Cabernet blends; tobacco with age</td></tr>
-<tr><th>Cabernet Sauvignon</th><td>Black</td><td>Dry</td><td>High</td><td>High</td><td>Med–full</td><td>Thick</td><td>Blackcurrant; mint or green bell pepper</td></tr>
-<tr><th>Syrah/Shiraz</th><td>Black</td><td>Dry</td><td>Med–high</td><td>Med–high</td><td>Med–full</td><td>Thick</td><td>Small grapes; black pepper aromas; liquorice (warm climate)</td></tr>
-<tr><th>Gamay</th><td>Black</td><td>Dry</td><td>High</td><td>Low–med</td><td>Light–med</td><td>—</td><td>Banana and candy aromas (Beaujolais)</td></tr>
-<tr><th>Grenache/Garnacha</th><td>Black</td><td>Dry, dry to medium (rosé)</td><td>Low</td><td>Low–med</td><td>Med–full</td><td>Thin</td><td>Spice (white pepper, liquorice)</td></tr>
-<tr><th>Tempranillo</th><td>Black</td><td>Dry</td><td>Med</td><td>Med</td><td>Med–full</td><td>—</td><td>Red and black fruit; leather, mushroom with age</td></tr>
-<tr><th>Carmenère</th><td>Black</td><td>Dry</td><td>Med–high</td><td>High</td><td>Full</td><td>—</td><td>Green bell pepper, tomato leaf (if not fully ripe)</td></tr>
-<tr><th>Malbec</th><td>Black</td><td>Dry</td><td>—</td><td>High</td><td>Full</td><td>—</td><td>Black fruit; clove and vanilla from new oak</td></tr>
-<tr><th>Pinotage</th><td>Black</td><td>Dry</td><td>High</td><td>Med</td><td>Med–full</td><td>—</td><td>Coffee, chocolate, smoke (with oak)</td></tr>
-<tr><th>Cortese</th><td>White</td><td>Dry</td><td>High</td><td>—</td><td>Light</td><td>—</td><td>Light floral aromas (blossom)</td></tr>
-<tr><th>Garganega</th><td>White</td><td>Dry, sweet</td><td>High</td><td>—</td><td>Med</td><td>—</td><td>Honey and almonds with age</td></tr>
-<tr><th>Verdicchio</th><td>White</td><td>Dry</td><td>High</td><td>—</td><td>Med</td><td>—</td><td>Herbal notes (fennel)</td></tr>
-<tr><th>Fiano</th><td>White</td><td>Dry</td><td>Med</td><td>—</td><td>Med–full</td><td>—</td><td>Tropical fruit (melon, mango)</td></tr>
-<tr><th>Nebbiolo</th><td>Black</td><td>Dry</td><td>High</td><td>High</td><td>Full</td><td>—</td><td>Rose, violet; dried herbs</td></tr>
-<tr><th>Barbera</th><td>Black</td><td>Dry</td><td>High</td><td>Low–med</td><td>—</td><td>—</td><td>Sometimes black pepper; low tannin, high acid</td></tr>
-<tr><th>Corvina</th><td>Black</td><td>Dry to sweet</td><td>High</td><td>Low–med</td><td>Light–full</td><td>—</td><td>Dried fruit (prunes, raisins, figs) in Amarone</td></tr>
-<tr><th>Sangiovese</th><td>Black</td><td>Dry</td><td>High</td><td>High</td><td>Med–full</td><td>—</td><td>Dried herbs</td></tr>
-<tr><th>Montepulciano</th><td>Black</td><td>Dry</td><td>Med</td><td>High</td><td>—</td><td>—</td><td>Deep colour; black plum, black cherry</td></tr>
+<tr><td>8</td><th class="gw">Riesling</th><td>Honey, petrol</td></tr>
+<tr><td>9</td><th class="gw">Chenin Blanc (Vouvray)</th><td>Dried fruit, honey</td></tr>
+<tr><td>9</td><th class="gw">Semillon</th><td>Dried fruit, honey, nuts</td></tr>
+<tr><td>9</td><th class="gw">Semillon (Sauternes)</th><td>Dried fruit, caramel, honey</td></tr>
+<tr><td>9</td><th class="gw">Furmint (Tokaji Aszú)</th><td>Complex flavours, none named</td></tr>
+<tr><td>10</td><th class="gw">Chardonnay</th><td>Mushroom, hazelnut</td></tr>
+<tr><td>11</td><th class="gw">Sauvignon Blanc (Graves / Pessac-Léognan, with Semillon)</th><td>Honey, nuts</td></tr>
+<tr><td>12</td><th class="gw">Pinot Grigio/Gris (full-bodied style, Alsace)</th><td>Honey, ginger</td></tr>
+<tr><td>13</td><th class="gw">Gewurztraminer</th><td>Dried fruit, honey</td></tr>
+<tr><td>21</td><th class="gw">Garganega (Soave Classico)</th><td>Honey, almonds</td></tr>
+<tr><td>21</td><th class="gw">Verdicchio</th><td>Honey, nuts</td></tr>
+<tr><td>21</td><th class="gw">Fiano</th><td>Honey</td></tr>
+<tr><td>6</td><th class="gb">Pinot Noir</th><td>Mushroom, forest floor</td></tr>
+<tr><td>6</td><th class="gb">Pinot Noir (Oregon)</th><td>Earth, mushroom</td></tr>
+<tr><td>7</td><th class="gb">Zinfandel (old-vine California)</th><td>Earth, meat</td></tr>
+<tr><td>14</td><th class="gb">Merlot (Saint-Émilion, Pomerol)</th><td>Dried fruit, tobacco</td></tr>
+<tr><td>15</td><th class="gb">Cabernet Sauvignon</th><td>Softer tannins; dried fruit, earth, forest floor</td></tr>
+<tr><td>16</td><th class="gb">Syrah/Shiraz</th><td>Dried fruit, earth, meat, leather</td></tr>
+<tr><td>16</td><th class="gb">Syrah/Shiraz (Hunter Valley)</th><td>Earth, meat</td></tr>
+<tr><td>17</td><th class="gb">Gamay (crus)</th><td>Some develop, nothing named</td></tr>
+<tr><td>18</td><th class="gb">Grenache</th><td>Dried fruit, earth, meat</td></tr>
+<tr><td>18</td><th class="gb">Grenache (Priorat)</th><td>Dried fruit, caramel</td></tr>
+<tr><td>19</td><th class="gb">Tempranillo</th><td>Dried fruit, mushroom, leather</td></tr>
+<tr><td>19</td><th class="gb">Tempranillo (Reserva)</th><td>Softer tannins; dried fruit, mushroom</td></tr>
+<tr><td>20</td><th class="gb">Malbec</th><td>Dried fruit, meat</td></tr>
+<tr><td>22</td><th class="gb">Nebbiolo</th><td>Mushroom, tobacco, leather</td></tr>
+<tr><td>22</td><th class="gb">Corvina (Amarone)</th><td>Ages well, nothing named</td></tr>
+<tr><td>23</td><th class="gb">Sangiovese (Chianti Classico)</th><td>Meat, leather</td></tr>
+<tr><td>23</td><th class="gb">Sangiovese (Brunello di Montalcino)</th><td>Long ageing, nothing named</td></tr>
+<tr><td>24</td><th>Vintage Champagne</th><td>Honey, nuts</td></tr>
+<tr><td>25</td><th>Vintage Port</th><td>Garnet colour; dried fruit, leather, forest floor</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note">Chapters 6–23, in chapter order. — means not given (or no tannin, for whites). Skin only where the book states: chapters 6, 15, 16 and 18. Click a column heading to sort; click again to reverse, a third time to restore the original order.</p>
 </details>
 
 
@@ -299,16 +303,39 @@ const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d
 openHash(); addEventListener("hashchange",openHash);
 </script>
 <script>
-// Grape colour: white grapes gold, black grapes purple (from Varietal Characteristics).
+// Page only: every Widen button cycles Narrow → Wider (1100px) → Widest (whole window), labelled ◂1▸ ◂2▸ ◂3▸ (as on Variety / Style Profile).
+// Each button is replaced by a copy (no shared listener); its step is remembered under its data-key + "3".
+document.querySelectorAll("button.widen").forEach(w0=>{
+  const box=w0.closest(".tools").nextElementSibling, key=w0.dataset.key+"3", wb=w0.cloneNode(true); w0.replaceWith(wb);
+  const NEXT=["Wider table","Widest table","Narrow table"];
+  const setW=s=>{box.classList.toggle("wide",s>0); box.classList.toggle("widest",s===2); wb.innerHTML="◂<span class=\"wn\">"+(s+1)+"</span>▸"; wb.title=NEXT[s]; wb.setAttribute("aria-label","Table width "+(s+1)+" of 3. "+NEXT[s]); wb.setAttribute("aria-pressed",s>0); wb.dataset.w=s;};
+  let s0=w0.getAttribute("aria-pressed")==="true"?1:0; try{const v=localStorage.getItem(key); if(v!==null)s0=+v||0}catch(e){}
+  setW(s0); wb.addEventListener("click",()=>{const s=(+wb.dataset.w+1)%3; setW(s); try{localStorage.setItem(key,s)}catch(e){}});
+});
+</script>
+<script>
+// Tables with a Ch first column (Bottle Ageing): "c20" or "c20,21" in the filter keeps only those chapters; the rest of the text filters as usual.
+const chq=s=>{let chs=null; const text=s.replace(/(^|[\s,])c(\d+(?:\s*,\s*\d+)*)(?=$|[\s,!])/i,(m,p,d)=>{chs=new Set(d.split(",").map(x=>x.trim())); return p;}); return {chs,text};};
+document.querySelectorAll("table").forEach(t=>{
+  const h0=t.querySelector("thead th"); if(!h0||h0.textContent.trim()!=="Ch")return;
+  const rows=[...t.tBodies[0].rows], tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count");
+  const norm=x=>fold(x).replace(/\s+/g," ");
+  f.addEventListener("input",()=>{const q=chq(f.value); if(!q.chs)return; // no chapter term: the shared filter's result stands
+    const terms=fold(q.text).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean); let n=0;
+    clearMarks(t.tBodies[0]);
+    rows.forEach(r=>{const ok=q.chs.has(r.cells[0].textContent.trim())&&terms.every(w=>[...r.cells].some(c=>norm(c.textContent).includes(w))); r.hidden=!ok; if(ok)n++;});
+    if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
+    count.textContent=n+" of "+rows.length;});
+  f.title="c20 or c20,21 keeps only those chapters";
+});
+</script>
+<script>
+// Grape colour: white grapes gold, black grapes purple.
+// Lists copied from wset/wset2/grape-data.js (WHITE/BLACK plus synonyms); a grape missing here stays plain.
 (function(){
-  const C={};
-  document.querySelectorAll("table").forEach(t=>{
-    const hs=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());
-    const ci=hs.indexOf("Colour"); if(ci<0) return;
-    t.querySelectorAll("tbody tr").forEach(r=>{const g=r.cells[0].textContent.trim(),c=r.cells[ci].textContent.trim();
-      const k=c==="White"?"gw":c==="Black"?"gb":""; if(!k) return; C[g]=k; g.split("/").forEach(p=>C[p.trim()]=k);});
-  });
-  document.querySelectorAll("tbody th, tbody tr > td:first-child, tbody tr > td.ch + td").forEach(c=>{const k=C[c.textContent.trim()]; if(k) c.classList.add(k);});
+  const W=["Chardonnay","Sauvignon Blanc","Sémillon","Semillon","Viognier","Gewurztraminer","Pinot Gris","Pinot Grigio","Riesling","Chenin Blanc","Furmint","Moscato","Fiano","Cortese","Glera","Garganega","Verdicchio","Albariño","Palomino","Pedro Ximénez"], B=["Pinot Noir","Gamay","Merlot","Cabernet Sauvignon","Meunier","Grenache","Garnacha","Syrah","Shiraz","Corvina","Nebbiolo","Barbera","Sangiovese","Montepulciano","Zinfandel","Primitivo","Tempranillo","Carmenère","Pinotage","Malbec"];
+  document.querySelectorAll("tbody th, tbody tr > td:first-child, tbody tr > td.ch + td").forEach(c=>{const n=c.textContent.trim(), ps=[n,...n.split("/").map(p=>p.trim())];
+    if(ps.some(p=>W.includes(p)))c.classList.add("gw"); else if(ps.some(p=>B.includes(p)))c.classList.add("gb");});
 })();
 </script>
 <script>
