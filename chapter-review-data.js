@@ -464,7 +464,7 @@ F([25,"Typical Oloroso flavours?",["Raisins","Prunes","Walnuts","Caramel"],["App
 S([25,"Amontillado Sherry…",["Is deeper in colour than Fino","Is dry"],["Is paler than Fino","Is sweet"]]),
 F([25,"Amontillado Sherry has…",["Bread dough flavours from flor","Walnut/caramel flavours from oxidative ageing"],["Fig and molasses flavours","Tropical fruit flavours"]]),
 [25,"Sweetened Sherries must…","Carry a different or supplementary label term","Be made from Pedro Ximénez only","Be aged under flor","Be sold within a year"],
-[25,"'Medium' and 'Cream' Sherries are usually…","Sweetened Amontillado or Oloroso","Sweetened Fino","Dry Oloroso","Unfortified Palomino"],
+[25,"'Medium' and 'Cream' Sherries are often…","Sweetened Amontillado or Oloroso","Sweetened Fino","Dry Oloroso","Unfortified Palomino"],
 S([25,"Typical PX Sherry structure?",["Deep brown colour","Sweet"],["Pale lemon colour","Dry"]]),
 F([25,"Typical PX Sherry flavours?",["Fig","Prune","Raisin","Liquorice","Molasses"],["Apple","Almonds"]]),
 [25,"PX Sherry is often used to…","Sweeten Cream Sherries","Fortify Fino","Feed the flor","Colour Oloroso"],
