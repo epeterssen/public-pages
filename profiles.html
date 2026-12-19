@@ -19,8 +19,11 @@
 :root[data-theme="dark"]{
   --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; --gw:#e3c35a; --gb:#b3a6f0; color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
-.wrap{max-width:720px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.back{color:var(--accent);text-decoration:none;font-size:.9rem}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.titlebar{display:flex;align-items:flex-start;gap:10px;margin:2px 0 4px}.titlebar h1{margin:0;padding-top:3px;min-width:0} /* button 22px from the top, like the home page ☰; h1 first line centred on it */
+.back{box-sizing:border-box;flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);text-decoration:none}
+.back::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M15%2018l-6-6%206-6'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M15%2018l-6-6%206-6'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.back:hover{border-color:var(--accent);color:var(--accent)}.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.2;margin:12px 0 4px}
 h2{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:24px 0 8px;color:var(--accent)}
 a{color:var(--accent)}
@@ -101,7 +104,7 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 @media (pointer:coarse){.tools .filter{font-size:16px}} /* iOS zooms the page in (then it pans sideways) when an input under 16px gets focus */
 .vs thead th{white-space:nowrap} /* a wrapped header made the whole header row two lines tall */
-.wrap{box-sizing:border-box;height:100%;display:flex;flex-direction:column;padding-bottom:12px}
+.wrap{box-sizing:border-box;max-width:992px;height:100%;display:flex;flex-direction:column;padding-bottom:12px}
 #notes{flex:1;min-height:0;display:flex;flex-direction:column}
 #notes>.ttabs,#notes>.tools{flex:none}
 .tpanel:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column}
@@ -116,9 +119,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 </head>
 <body>
 <main class="wrap">
-<a class="back" href="index.html">← WSET2 Study</a>
-
-<h1>Variety / Style Profile</h1>
+<div class="titlebar"><a class="back" href="index.html" aria-label="Back to WSET2 Study" title="WSET2 Study"></a><h1>Variety / Style Profile</h1></div>
 
 <div id="notes">
 <div class="tpanel" data-tab="Varieties and Styles">
@@ -325,14 +326,14 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <tr><td class="ch">23</td><th>Sangiovese</th><td>Brunello di Montalcino DOCG</td><td>—</td><td>Oak before release<br>Long ageing potential</td><td>F</td><td>VH</td><td>VH</td><td>—</td><td>—</td><td>Warm, sunny</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">23</td><th>Montepulciano</th><td>—</td><td>Black fruit (black plum, black cherry)</td><td>—</td><td>—</td><td>H</td><td>M</td><td>—</td><td>Warm</td><td>Apennine Mountains divide Tuscany from Abruzzo</td><td>—</td><td>—</td><td>Abruzzo</td><td>—</td></tr>
 <tr><td class="ch">23</td><th>Montepulciano</th><td>Montepulciano d'Abruzzo DOC</td><td>Simple, fruity</td><td>High volume and inexpensive<br>Drink young</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>Champagne</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>Champagne</th><td>Inexpensive NV</td><td>Apple<br>Light autolytic</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>Champagne</th><td>Good quality</td><td>Green fruit (apple)<br>Citrus fruit (lemon)<br>Autolytic (toasted bread, biscuit)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>Champagne</th><td>Vintage</td><td>Apple, citrus fruit<br>Autolytic<br>Bottle age (honey, nuts)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne AOC</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>H</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne AOC</th><td>Inexpensive NV</td><td>Apple<br>Light autolytic</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne AOC</th><td>Good quality</td><td>Green fruit (apple)<br>Citrus fruit (lemon)<br>Autolytic (toasted bread, biscuit)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th>Champagne AOC</th><td>Vintage</td><td>Apple, citrus fruit<br>Autolytic<br>Bottle age (honey, nuts)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">24</td><th>Cava</th><td>—</td><td>Simple (high-volume brands)<br>Apple, lemon<br>Subtle autolytic</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">24</td><th>Bottle-fermented</th><td>SA, USA, AUS, NZ</td><td>Riper fruit than Champagne</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>L (best examples)</td></tr>
-<tr><td class="ch">24</td><th>Glera</th><td>Prosecco DOC</td><td>Pear, melon<br>Floral (blossom)</td><td>Tank method<br>Dry or off-dry</td><td>L–M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">24</td><th>Moscato</th><td>Asti DOCG</td><td>Fruity<br>Floral (blossom)<br>Grapes, peaches, pears</td><td>Asti method<br>Sweet</td><td>L</td><td>—</td><td>—</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th title="Italy. Grape: Glera" style="cursor:help">Prosecco DOC</th><td>—</td><td>Pear, melon<br>Floral (blossom)</td><td>Tank method<br>Dry or off-dry</td><td>L–M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th title="Italy (Piemonte). Grape: Moscato" style="cursor:help">Asti DOCG</th><td>—</td><td>Fruity<br>Floral (blossom)<br>Grapes, peaches, pears</td><td>Asti method<br>Sweet</td><td>L</td><td>—</td><td>—</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">25</td><th>Sherry</th><td>Fino</td><td>Apple, almonds<br>Flor (bread dough)</td><td>As early as possible<br>Chilled<br>Dry</td><td>—</td><td>—</td><td>—</td><td>15%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">25</td><th>Sherry</th><td>Oloroso</td><td>Dried fruits (raisins, prunes)<br>Oxidation (walnuts, caramel)</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>17%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">25</td><th>Sherry</th><td>Amontillado</td><td>Flor (bread dough)<br>Oxidation (walnuts, caramel)</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>17%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
