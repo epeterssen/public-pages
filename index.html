@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
 <title>WSET2 Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
@@ -11,12 +12,12 @@
   --bg:#f3f2f5; --surface:#ffffff; --fg:#1d1a22; --muted:#6b6573; --line:#dcd8e1; --accent:#7a1f3d;
   --display:"Gloock", Georgia, "Times New Roman", serif;
   --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --panel:260px;
+  --panel:260px; --star:#b7791f;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; color-scheme:dark}}
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; --star:#f2c14e; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; color-scheme:dark}
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b; --accent:#e08aa6; --star:#f2c14e; color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
 .wrap{max-width:960px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
 header{display:flex;align-items:center;gap:12px}
@@ -30,6 +31,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;margin:0}
 .link:hover,.link:focus-visible{border-color:var(--accent)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .link b{font-family:var(--display);font-weight:400;font-size:1.3rem;display:block;color:var(--accent)}
+.link .starn{float:right;font-family:var(--body);font-size:1rem;line-height:1.95;color:var(--star)}
 
 /* Side panel */
 .toggle{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font-size:1.2rem;cursor:pointer}
@@ -132,7 +134,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
     <span class="sub">Chapters and regions combined.</span>
   </a>
   <a class="link" href="wset2-remember.html">
-    <b>☆ Remember</b>
+    <b>☆ Remember<span class="starn" id="starn" hidden></span></b>
     <span class="sub">Your starred questions from every test.</span>
   </a>
   <a class="link" href="wset2-temperatures-question-bank.html">
@@ -161,6 +163,27 @@ document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click'
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
 let saved=null;try{saved=localStorage.getItem('panelOpen')}catch(e){}
 if(saved==='1'&&matchMedia('(min-width:1000px)').matches)setOpen(true);
+</script>
+<script>
+// Remember button: ★ (n), the number of starred questions in this browser, counted as wset2-remember.html counts them
+// (same stores and keys; a question starred on two tests counts once; stars of questions no longer in the data are ignored).
+// The question data is loaded after the page; nothing shows if it fails or nothing is starred. Refreshed when coming back to the page.
+(()=>{
+  const files=["chapter-review-data.js","select-data.js","temps-data.js","fine-vintage-data.js"];
+  const load=i=>i<files.length?new Promise((ok,no)=>{const t=document.createElement("script");t.src=files[i];t.onload=ok;t.onerror=no;document.body.append(t)}).then(()=>load(i+1)):Promise.resolve();
+  let STORES=null;
+  const count=()=>{if(!STORES)return; const seen=new Set();
+    STORES.forEach(([key,map])=>{let st={}; try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){} Object.keys(st).forEach(k=>{if(map[k])seen.add(map[k])})});
+    const el=document.getElementById("starn"); el.textContent="★ ("+seen.size+")"; el.hidden=!seen.size};
+  load(0).then(()=>{
+    const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
+    const idx=(list,kf)=>{const m={}; list.forEach(q=>m[kf(q)]=q); return m}, chK=q=>"q"+hash(q[1]);
+    STORES=[["wset2-review-starred",{...idx(Q,chK),...idx(QR,q=>"r"+hash("region|"+q.q))}],["wset2-select-variety-starred",idx(QV,q=>"q"+hash("variety|"+q.q))],
+      ["wset2-select-region-starred",idx(QR,q=>"q"+hash("region|"+q.q))],["wset2-temps-starred",idx(TQ,chK)],["wset2-fv-starred",idx(FVQ,chK)],["wset2-starred",idx(Q,chK)]];
+    count();
+  }).catch(()=>{});
+  addEventListener("pageshow",count);
+})();
 </script>
 </body>
 </html>

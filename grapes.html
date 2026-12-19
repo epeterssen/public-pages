@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
 <title>WSET2 Definitions and Methods</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
@@ -125,7 +126,7 @@ dialog.zoom .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));rig
 <h1>Definitions and Methods</h1>
 
 <div id="definitions">
-<div class="tools"><button type="button" class="widen" data-key="definitionsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter definitions and methods" title="Add c20 or c20,21 to show only those chapters"><span class="count"></span></div>
+<div class="tools"><button type="button" class="widen" data-key="definitionsWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter definitions and methods" title="Add c20, c20,21, c18-20, c4- or c-9 to show only those chapters"><span class="count"></span></div>
 <div class="scroll">
 <table class="grid merge1">
 <thead><tr><th class="ch">Ch</th><th>Term</th><th>Definition</th></tr></thead>
@@ -317,7 +318,7 @@ document.querySelectorAll("button.widen").forEach(w0=>{
 </script>
 <script>
 // Tables with a Ch first column (Definitions): "c20" or "c20,21" in the filter keeps only those chapters; the rest of the text filters as usual.
-const chq=s=>{let chs=null; const text=s.replace(/(^|[\s,])c(\d+(?:\s*,\s*\d+)*)(?=$|[\s,!])/i,(m,p,d)=>{chs=new Set(d.split(",").map(x=>x.trim())); return p;}); return {chs,text};};
+const chq=s=>{let chs=null; const it="(?:\\d+(?:\\s*[-–]\\s*\\d*)?|[-–]\\s*\\d+)"; const text=s.replace(new RegExp("(^|[\\s,])c("+it+"(?:\\s*,\\s*"+it+")*)(?=$|[\\s,!])","i"),(m,p,d)=>{chs=new Set(); d.split(",").forEach(x=>{const r=/[-–]/.test(x), [u,w=""]=x.split(/[-–]/).map(y=>y.trim()), a=u?+u:1, b=r?(w?+w:25):a; for(let i=Math.min(a,b);i<=Math.max(a,b);i++)chs.add(String(i));}); return p;}); return {chs,text};}; // c20, c20,21, c18-20, c4- (4 on), c-9 (up to 9)
 const trimMark=(rows,terms)=>{const norm=x=>fold(x).replace(/\s+/g," "); clearMarks(rows[0]?rows[0].parentNode:document);
   rows.forEach(r=>[...r.cells].forEach(c=>{const ls=[...c.querySelectorAll(":scope>.ln")]; if(!ls.length)return; const hit=ls.map(l=>terms.some(w=>norm(l.textContent).includes(w))), any=terms.length&&hit.some(Boolean); ls.forEach((l,i)=>l.hidden=!!any&&!hit[i]);}));
   if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);};
@@ -329,7 +330,7 @@ document.querySelectorAll("table").forEach(t=>{
     const terms=fold(q.text).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean); let n=0;
     rows.forEach(r=>{const ok=q.chs.has(r.cells[0].textContent.trim())&&terms.every(w=>[...r.cells].some(c=>norm(c.textContent).includes(w))); r.hidden=!ok; if(ok)n++;});
     trimMark(rows,terms); count.textContent=n+" of "+rows.length;});
-  f.title="c20 or c20,21 keeps only those chapters";
+  f.title="c20, c20,21, c18-20, c4- or c-9 keeps only those chapters";
 });
 </script>
 <script>
