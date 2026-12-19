@@ -283,7 +283,7 @@ F([19,"Traditional oak for Tempranillo adds…",["Vanilla","Smoke","Cedar"],["Bu
 [19,"Spanish ageing terms from shortest to longest?","Joven → Crianza → Reserva → Gran Reserva","Crianza → Joven → Reserva → Gran Reserva","Joven → Reserva → Crianza → Gran Reserva","Reserva → Crianza → Joven → Gran Reserva"],
 [19,"In Rioja, Joven wines are termed…","Genérico","Crianza","Reserva","Gran Reserva"],
 [19,"Crianza, Reserva and Gran Reserva are…","National Spanish terms","Rioja-only terms","EU-wide terms","Ribera del Duero terms"],
-[19,"Ribera del Duero is very full-bodied with fresh black fruit thanks to…",["High altitude","Warm days","Cool nights"],["Sea breezes","Morning fog","Botrytis"]],
+[19,"Ribera del Duero's climate features…",["High altitude","Warm days","Cool nights"],["Low altitude","Cool days","Warm nights"]],
 F([19,"Bottle-aged Tempranillo develops…",["Mushroom","Leather","Dried fruit"],["Tobacco","Forest floor","Meat","Petrol"]]),
 [19,"What is Rioja's climate?","Moderate","Cool","Hot","Warm"],
 S([19,"Why are other grapes sometimes added to Tempranillo for long ageing?",["To increase acidity","To increase tannins"],["To add sweetness","To lower alcohol","To add oak flavour"]]),
@@ -482,5 +482,6 @@ F([25,"Inexpensive Tawny Port is…",["Simple","Fruity"],["Complex","Aged at lea
 ];
 // Notes shown under a chapter question after it is answered (the xnote), keyed by the question text.
 const XN={
+"Carmenère is native to… but now mostly grown in…":"Country: Chile (Central Valley).",
 "In the Asti method…":"A variation on the tank method, used for Asti DOCG. No dry base wine: juice ferments in a pressurised tank, the CO₂ escaping at first; partway through, the tank is sealed so the CO₂ stays as bubbles. The yeast is filtered out before all the sugar becomes alcohol, so the wine is low in alcohol, sweet and sparkling.",
 };

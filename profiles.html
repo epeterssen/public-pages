@@ -98,7 +98,9 @@ thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:va
 /* Page only: third width step, Widest = whole window less 16px each side (Wider = the shared 1100px .wide) */
 .wide.widest{width:calc(100vw - 32px)}
 /* Page only: the page fits the window and never scrolls; the table box takes the space left and scrolls inside itself (frozen column headers) */
-html,body{height:100%;overflow:hidden}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+@media (pointer:coarse){.tools .filter{font-size:16px}} /* iOS zooms the page in (then it pans sideways) when an input under 16px gets focus */
+.vs thead th{white-space:nowrap} /* a wrapped header made the whole header row two lines tall */
 .wrap{box-sizing:border-box;height:100%;display:flex;flex-direction:column;padding-bottom:12px}
 #notes{flex:1;min-height:0;display:flex;flex-direction:column}
 #notes>.ttabs,#notes>.tools{flex:none}
@@ -107,7 +109,7 @@ html,body{height:100%;overflow:hidden}
 /* border on the box, not the table: a collapsed table border leaves a 1px strip above the frozen header where rows show through */
 .tpanel .scroll{border:1px solid var(--line);background:var(--surface)}.tpanel .scroll>table{border:0}
 .tpanel .note{flex:none}
-.tpanel thead th{position:sticky;top:0;z-index:2;background:var(--surface);box-shadow:inset 0 -1px 0 var(--line)}
+.tpanel thead th{position:sticky;top:-1px;z-index:2;background:var(--surface);box-shadow:inset 0 -1px 0 var(--line),0 -2px 0 var(--surface)} /* top:-1px and the upward shadow cover the sub-pixel gap iOS leaves above a sticky header */
 /* Page only: width button number in a fixed, centred box so the arrows don’t move */
 .widen .wn{display:inline-block;width:1.2ch;text-align:center;font-variant-numeric:tabular-nums}
 </style>
@@ -345,6 +347,63 @@ html,body{height:100%;overflow:hidden}
 </div>
 </div>
 
+<div class="tpanel" data-tab="Secondary and Tertiary Notes" hidden>
+
+<div class="tools"><button type="button" class="widen" data-key="tertiaryWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter tertiary notes" title="Add c20, c20,21, c18-20, c4- or c-9 to show only those chapters"><span class="seg" role="group" aria-label="Show notes"><button type="button" data-t="Secondary" aria-pressed="false">Secondary</button><button type="button" data-t="Tertiary" aria-pressed="false">Tertiary</button><button type="button" data-t="" aria-pressed="true">Both</button></span><span class="count"></span></div>
+<div class="scroll">
+<table class="grid pairs">
+<thead><tr><th class="ch">Ch</th><th>Grape</th><th>Type</th><th>Notes</th><th>From</th></tr></thead>
+<tbody>
+<tr><td class="ch" rowspan="2">6</td><th rowspan="2">Pinot Noir</th><td>Secondary</td><td>Smoke, cloves, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Forest floor, mushroom, earth</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">7</td><th rowspan="2">Zinfandel/Primitivo</th><td>Secondary</td><td>Vanilla, coffee</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Earth, meat</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">8</td><th rowspan="2">Riesling</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, petrol (gasoline)</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">9</td><th rowspan="2">Chenin Blanc</th><td>Secondary</td><td>Smoke, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Honey, dried fruit</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">9</td><th rowspan="2">Sémillon/Semillon</th><td>Secondary</td><td>Smoke, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, nuts, honey, caramel</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">9</td><th rowspan="2">Furmint</th><td>Secondary</td><td>Vanilla, smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, caramel, nuts</td><td>Oak, bottle</td></tr>
+<tr><td class="ch" rowspan="2">10</td><th rowspan="2">Chardonnay</th><td>Secondary</td><td>Oak: smoke, vanilla, coconut<br>MLC: butter, cream<br>Lees: bread, biscuit</td><td>Oak, MLC, lees</td></tr>
+<tr><td>Tertiary</td><td>Hazelnut, mushroom</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">11</td><th rowspan="2">Sauvignon Blanc</th><td>Secondary</td><td>Smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Honey, nuts</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">12</td><th rowspan="2">Pinot Grigio/Pinot Gris</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Ginger, honey</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">13</td><th rowspan="2">Gewurztraminer</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, dried fruit</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">14</td><th rowspan="2">Merlot</th><td>Secondary</td><td>Vanilla, coconut, smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, tobacco</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">15</td><th rowspan="2">Cabernet Sauvignon</th><td>Secondary</td><td>Smoke, vanilla, cloves, cedar</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruits, earth, forest floor</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">16</td><th rowspan="2">Syrah/Shiraz</th><td>Secondary</td><td>Smoke, spice, vanilla, coconut</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Earth, meat</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">18</td><th rowspan="2">Grenache/Garnacha</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Earth, meat, dried fruit, caramel</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">19</td><th rowspan="2">Tempranillo</th><td>Secondary</td><td>Vanilla, smoke, cedar, coconut</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Mushroom, leather, dried fruit</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">20</td><th rowspan="2">Carmenère</th><td>Secondary</td><td>Coffee, chocolate</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Leather, earth</td><td style="color:var(--muted)">Bottle</td></tr>
+<tr><td class="ch" rowspan="2">20</td><th rowspan="2">Malbec</th><td>Secondary</td><td>Clove, vanilla</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Dried fruit, meat</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">20</td><th rowspan="2">Pinotage</th><td>Secondary</td><td>Coffee, chocolate, smoke</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>—</td><td>—</td></tr>
+<tr><td class="ch" rowspan="2">21</td><th rowspan="2">Garganega</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, almonds</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">21</td><th rowspan="2">Verdicchio</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Honey, nuts</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">21</td><th rowspan="2">Fiano</th><td>Secondary</td><td>Lees: bread, biscuit<br>Oak: smoke</td><td>Lees, oak</td></tr>
+<tr><td>Tertiary</td><td>Honey</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">22</td><th rowspan="2">Nebbiolo</th><td>Secondary</td><td>—</td><td>—</td></tr>
+<tr><td>Tertiary</td><td>Mushrooms, tobacco, leather</td><td>Bottle</td></tr>
+<tr><td class="ch" rowspan="2">23</td><th rowspan="2">Sangiovese</th><td>Secondary</td><td>Cloves, cedar</td><td>Oak</td></tr>
+<tr><td>Tertiary</td><td>Meat, leather</td><td>Bottle</td></tr>
+</tbody>
+</table>
+</div>
+</div>
 <div class="tpanel" data-tab="Bottle Ageing" hidden>
 <div class="tools"><button type="button" class="widen" data-key="bottleWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter bottle ageing" title="c20, c20,21, c18-20, c4- or c-9 keeps only those chapters"><span class="count"></span></div>
 <div class="scroll">
@@ -387,64 +446,6 @@ html,body{height:100%;overflow:hidden}
 </div>
 </div>
 
-<div class="tpanel" data-tab="Secondary and Tertiary Notes" hidden>
-
-<div class="tools"><button type="button" class="widen" data-key="tertiaryWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter tertiary notes"><span class="seg" role="group" aria-label="Show notes"><button type="button" data-t="Secondary" aria-pressed="false">Secondary</button><button type="button" data-t="Tertiary" aria-pressed="false">Tertiary</button><button type="button" data-t="" aria-pressed="true">Both</button></span><span class="count"></span></div>
-<div class="scroll">
-<table class="grid pairs">
-<thead><tr><th>Grape</th><th>Type</th><th>Notes</th><th>From</th></tr></thead>
-<tbody>
-<tr><th rowspan="2">Pinot Noir</th><td>Secondary</td><td>Smoke, cloves, vanilla</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Forest floor, mushroom, earth</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Zinfandel/Primitivo</th><td>Secondary</td><td>Vanilla, coffee</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Earth, meat</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Riesling</th><td>Secondary</td><td>—</td><td>—</td></tr>
-<tr><td>Tertiary</td><td>Honey, petrol (gasoline)</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Chenin Blanc</th><td>Secondary</td><td>Smoke, vanilla</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Honey, dried fruit</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Sémillon/Semillon</th><td>Secondary</td><td>Smoke, vanilla</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Dried fruit, nuts, honey, caramel</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Furmint</th><td>Secondary</td><td>Vanilla, smoke</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Dried fruit, caramel, nuts</td><td>Oak, bottle</td></tr>
-<tr><th rowspan="2">Chardonnay</th><td>Secondary</td><td>Oak: smoke, vanilla, coconut<br>MLC: butter, cream<br>Lees: bread, biscuit</td><td>Oak, MLC, lees</td></tr>
-<tr><td>Tertiary</td><td>Hazelnut, mushroom</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Sauvignon Blanc</th><td>Secondary</td><td>Smoke</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Honey, nuts</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Pinot Grigio/Pinot Gris</th><td>Secondary</td><td>—</td><td>—</td></tr>
-<tr><td>Tertiary</td><td>Ginger, honey</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Gewurztraminer</th><td>Secondary</td><td>—</td><td>—</td></tr>
-<tr><td>Tertiary</td><td>Honey, dried fruit</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Merlot</th><td>Secondary</td><td>Vanilla, coconut, smoke</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Dried fruit, tobacco</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Cabernet Sauvignon</th><td>Secondary</td><td>Smoke, vanilla, cloves, cedar</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Dried fruits, earth, forest floor</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Syrah/Shiraz</th><td>Secondary</td><td>Smoke, spice, vanilla, coconut</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Earth, meat</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Grenache/Garnacha</th><td>Secondary</td><td>—</td><td>—</td></tr>
-<tr><td>Tertiary</td><td>Earth, meat, dried fruit, caramel</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Tempranillo</th><td>Secondary</td><td>Vanilla, smoke, cedar, coconut</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Mushroom, leather, dried fruit</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Carmenère</th><td>Secondary</td><td>Coffee, chocolate</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Leather, earth</td><td style="color:var(--muted)">Bottle</td></tr>
-<tr><th rowspan="2">Malbec</th><td>Secondary</td><td>Clove, vanilla</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Dried fruit, meat</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Pinotage</th><td>Secondary</td><td>Coffee, chocolate, smoke</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>—</td><td>—</td></tr>
-<tr><th rowspan="2">Garganega</th><td>Secondary</td><td>—</td><td>—</td></tr>
-<tr><td>Tertiary</td><td>Honey, almonds</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Verdicchio</th><td>Secondary</td><td>—</td><td>—</td></tr>
-<tr><td>Tertiary</td><td>Honey, nuts</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Fiano</th><td>Secondary</td><td>Lees: bread, biscuit<br>Oak: smoke</td><td>Lees, oak</td></tr>
-<tr><td>Tertiary</td><td>Honey</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Nebbiolo</th><td>Secondary</td><td>—</td><td>—</td></tr>
-<tr><td>Tertiary</td><td>Mushrooms, tobacco, leather</td><td>Bottle</td></tr>
-<tr><th rowspan="2">Sangiovese</th><td>Secondary</td><td>Cloves, cedar</td><td>Oak</td></tr>
-<tr><td>Tertiary</td><td>Meat, leather</td><td>Bottle</td></tr>
-</tbody>
-</table>
-</div>
-<p class="note"><b>Secondary aromas</b>: Created by post-fermentation winemaking. MLC: malolactic conversion.<br><b>Tertiary aromas</b>: Aromas that have their origin in the ageing processes. This could be oxidative (caused by the action of oxygen; due to ageing in oak), which can add tertiary aromas such as coffee or caramel. Alternatively, this could be bottle ageing, which can add tertiary aromas such as petrol (gasoline), honey or mushroom.<br><b>Oxidation</b>: Almond, hazelnut, walnut, chocolate, coffee, caramel.</p>
-</div>
 </div>
 </main>
 
@@ -543,20 +544,20 @@ openHash(); addEventListener("hashchange",openHash);
 // and the Secondary / Tertiary / Both toggle shows one or both rows (the grape cell moves to the shown row).
 document.querySelectorAll("table.pairs").forEach(t=>{
   const tb=t.tBodies[0], tools=t.closest(".scroll").previousElementSibling, f=tools.querySelector("input.filter"), count=tools.querySelector(".count"), seg=[...tools.querySelectorAll(".seg button")];
-  const rows=[...tb.rows], pairs=[]; for(let i=0;i<rows.length;i+=2)pairs.push({g:rows[i].cells[0],rs:[rows[i],rows[i+1]]});
+  const rows=[...tb.rows], pairs=[]; for(let i=0;i<rows.length;i+=2)pairs.push({c:rows[i].cells[0],g:rows[i].cells[1],rs:[rows[i],rows[i+1]]}); // c = Ch cell, g = grape cell (both span the pair)
   const norm=x=>fold(x).replace(/\s+/g," "); let type="";
   const apply=()=>{
     clearMarks(tb);
-    const terms=fold(f.value).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean); let shown=0;
+    const q=chq(f.value), terms=fold(q.text).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean); let shown=0; // "c23", "c20-23" etc. keep only those chapters
     pairs.forEach(p=>{
       const vis=p.rs.filter(r=>!type||r.cells[r.cells.length-3].textContent===type);
       p.rs.forEach(r=>r.classList.toggle("tx",!vis.includes(r)));
-      vis[0].prepend(p.g); p.g.rowSpan=vis.length;
-      const cells=vis.flatMap(r=>[...r.cells]); const ok=terms.every(w=>cells.some(c=>norm(c.textContent).includes(w)));
+      vis[0].prepend(p.g); vis[0].prepend(p.c); p.g.rowSpan=p.c.rowSpan=vis.length;
+      const cells=vis.flatMap(r=>[...r.cells]); const ok=(!q.chs||q.chs.has(p.c.textContent.trim()))&&terms.every(w=>cells.some(c=>norm(c.textContent).includes(w)));
       p.rs.forEach(r=>r.hidden=!ok); if(ok)shown++;
     });
     if(terms.length)highlight(rows.filter(r=>!r.hidden&&!r.classList.contains("tx")).flatMap(r=>[...r.cells]),terms);
-    count.textContent=terms.length?shown+" of "+pairs.length:"";
+    count.textContent=terms.length||q.chs?shown+" of "+pairs.length:"";
   };
   f.addEventListener("input",apply);
   seg.forEach(b=>b.addEventListener("click",()=>{type=b.dataset.t; seg.forEach(x=>x.setAttribute("aria-pressed",x===b)); apply();}));
@@ -699,6 +700,18 @@ document.querySelectorAll("#notes").forEach(d=>{
   document.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")return;
     const el=e.target.closest("[title]"); if(!el){hide(); return;} show(el,el.getAttribute("title"));});
   addEventListener("scroll",hide,{passive:true});
+})();
+</script>
+<script src="select-data.js"></script>
+<script>
+// Varieties and Styles: appellations and regions (Wine/Grape and Style cells) get a tooltip "Country (main region)", from select-data.js (QR: the Region by Variety
+// table, as in the By Region test's answer note). Matched on the name without AOC/DOCG/DO… and without brackets; a cell with several names gets each one's.
+(()=>{if(typeof QR==="undefined")return;
+  const key=x=>x.replace(/\s*\(.*?\)/g,"").replace(/\s+(AOC|AOP|DOCG|DOCa|DOC|DO|IGP|IGT)\b/g,"").replace(/\s+/g," ").trim().toLowerCase();
+  const M=new Map(QR.map(r=>[key(r.q),r.c+(r.m?" ("+r.m+")":"")]));
+  document.querySelectorAll("table.vs tbody tr").forEach(r=>[r.cells[1],r.cells[2]].forEach(c=>{if(!c||c.title)return;
+    const ts=[...new Set(c.textContent.split(/,\s*|\s+\/\s+/).map(p=>M.get(key(p))).filter(Boolean))];
+    if(ts.length){c.title=ts.join("; "); c.style.cursor="help";}}));
 })();
 </script>
 </body>
