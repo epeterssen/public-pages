@@ -482,6 +482,7 @@ F([25,"Inexpensive Tawny Port is…",["Simple","Fruity"],["Complex","Aged at lea
 ];
 // Notes shown under a chapter question after it is answered (the xnote), keyed by the question text.
 const XN={
+"How many Beaujolais crus have their own appellation?":"Within the Beaujolais Villages area, ten ‘crus’ have been awarded their own appellation. One of the best known is Fleurie AOC.",
 "Carmenère is native to… but now mostly grown in…":"Country: Chile (Central Valley).",
 "In the Asti method…":"A variation on the tank method, used for Asti DOCG. No dry base wine: juice ferments in a pressurised tank, the CO₂ escaping at first; partway through, the tank is sealed so the CO₂ stays as bubbles. The yeast is filtered out before all the sugar becomes alcohol, so the wine is low in alcohol, sweet and sparkling.",
 };
