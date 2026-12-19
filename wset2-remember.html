@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Remember</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: single centered study column; chapter chips, one question card, answer stack, score bar */
+:root{
+  --bg:#f3f2f5; --surface:#ffffff; --fg:#1d1a22; --muted:#6b6573; --line:#dcd8e1;
+  --accent:#7a1f3d; --accent-soft:#f1e3e8;
+  --star:#b7791f; --good:#1f7a45; --good-bg:#e2f3e8; --bad:#b3261e; --bad-bg:#fbe4e2;
+  --display:"Gloock", Georgia, "Times New Roman", serif;
+  --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b;
+  --accent:#e08aa6; --accent-soft:#3a2230;
+  --star:#f2c14e; --good:#5fd08a; --good-bg:#16301f; --bad:#ff8a80; --bad-bg:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141218; --surface:#1e1b23; --fg:#ece8f0; --muted:#a39dab; --line:#34303b;
+  --accent:#e08aa6; --accent-soft:#3a2230;
+  --star:#f2c14e; --good:#5fd08a; --good-bg:#16301f; --bad:#ff8a80; --bad-bg:#3a1a18; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;margin:0;text-wrap:balance}
+.back{color:var(--accent);text-decoration:none;font-size:.9rem;align-self:flex-start;margin-bottom:-12px}
+.sub{color:var(--muted);margin:0;font-size:.9rem;line-height:1.38}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chiprow{display:flex;align-items:center;gap:4px;min-width:0}
+.chiprow+.chiprow{margin-top:-12px}   /* chip rows sit under the score bar, 6px apart */
+.cchips{flex:1 1 auto;min-width:0}   /* slider rules: slider.css */
+.chips2{display:flex;align-items:center;gap:4px;flex:none}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:2px 9px;font:500 .75rem var(--body);line-height:1.4;cursor:pointer}
+.chip:disabled{opacity:.45;cursor:default}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar b{color:var(--fg)}
+.track{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.q{font-family:var(--display);font-size:1.3rem;line-height:1.3;margin:0;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:12px 14px;font:400 1rem var(--body);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt .k{font-weight:600;color:var(--muted);min-width:1.1em}
+.opt .tick{margin-left:auto;font-weight:600;line-height:1;align-self:center}   /* line-height 1: the ✓ ✗ marks don’t make the tile taller */
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .k{color:var(--accent)}
+.hint{color:var(--muted);font-size:.85rem;margin:-8px 0 0}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.right .k,.opt.right .tick{color:var(--good)}
+.opt.missed{border-color:var(--good);border-style:dashed;background:var(--surface)}
+.opt.missed .k,.opt.missed .tick{color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k,.opt.wrong .tick{color:var(--bad)}
+.opt.dim{opacity:.5}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.verdict{font-weight:600;font-size:.95rem}
+.verdict.g{color:var(--good)} .verdict.b{color:var(--bad)}
+.btn{border:none;background:var(--accent);color:var(--surface);border-radius:10px;padding:11px 18px;font:600 .95rem var(--body);cursor:pointer}
+#next{min-width:89px}   /* Submit’s width, so the button doesn’t shrink for Next (See results may be wider) */
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.end{text-align:center;gap:10px;align-items:center}
+.xnote{color:var(--muted);font-size:.9rem;margin:0}
+.status{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+.status:empty{display:none}
+.chip.miss{border-color:var(--star);color:var(--star)}
+.chip.miss[aria-pressed="true"]{background:var(--star);border-color:var(--star);color:var(--surface)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-6px 0 -10px}
+.star{border:none;background:transparent;color:var(--muted);font-size:1.5rem;line-height:1;padding:4px 6px;cursor:pointer;border-radius:8px}
+.star[aria-pressed="true"]{color:var(--star)}
+.star:hover{color:var(--star)}
+.star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.big{font-family:var(--display);font-size:3rem;margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip.sw{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;line-height:1;padding-top:0;padding-bottom:0;padding-left:2px;border-color:transparent;background:none;color:var(--muted)}
+.chip.sw .trk{width:46px;height:18px;border-radius:9px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.chip.sw .trk::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:left .15s}
+.chip.sw[data-k="all"]{color:var(--accent)}
+.chip.sw{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tip{position:absolute;z-index:10;padding:4px 8px;border-radius:6px;background:var(--fg);color:var(--bg);font-size:.75rem;white-space:nowrap;pointer-events:none}
+.chip.sw[data-k="all"] .trk{background:var(--accent)}
+.chip.sw[data-k="s"] .trk::after{left:2px}.chip.sw[data-k="f"] .trk::after{left:12px}.chip.sw[data-k="o"] .trk::after{left:21px}.chip.sw[data-k="all"] .trk::after{left:30px}
+.chip.sw:not([data-k="all"]) .trk{background:var(--muted)}
+@media (prefers-reduced-motion: reduce){.fill{transition:none}.chip.sw .trk,.chip.sw .trk::after{transition:none}}
+</style>
+<style>*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
+<script src="chapter-review-data.js"></script>
+<script src="select-data.js"></script>
+<script src="temps-data.js"></script>
+<script src="fine-vintage-data.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="index.html">← WSET2 Study</a>
+  <header>
+    <h1>Remember</h1>
+    <p class="sub">Every question you starred, from all tests.</p>
+    <p class="status" id="status">Loading starred questions…</p>
+  </header>
+  <section class="card" id="card"></section>
+  <div>
+    <div class="bar"><span id="pos">Question 1 of 0</span><span>Score <b id="score">0/0 (0%)</b></span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+</div>
+
+<script>
+// Remember: every question starred (☆ → ★) on Book Review, By Variety, By Region, Temperatures and Percentages, Fine Vintage
+// and the old Chapter Review page, in one deck. No filters. Unstarring here removes the question from every store that holds it
+// (so it leaves the other tests' ★ too); starring it again puts it back in the store it came from.
+// Chapter-style questions are arrays [ch, q, …]; By Variety / By Region questions are objects {q, a, n, f, x}.
+const $=id=>document.getElementById(id);
+const isCh=q=>Array.isArray(q);
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
+// Kind of each question (for its tag, question text and note)
+const KIND=new Map(); Q.forEach(q=>KIND.set(q,"ch")); TQ.forEach(q=>KIND.set(q,"tp")); FVQ.forEach(q=>KIND.set(q,"fv")); QR.forEach(q=>KIND.set(q,"rg")); QV.forEach(q=>KIND.set(q,"vr"));
+// Each store: localStorage key / db collection, and its key → question map (keys as each test makes them)
+const idx=(list,kf)=>{const m={}; list.forEach(q=>m[kf(q)]=q); return m};
+const chK=q=>"q"+hash(q[1]);
+const STORES=[
+  {name:"Book Review", local:"wset2-review-starred", coll:"wset2-review-starred", map:{...idx(Q,chK),...idx(QR,q=>"r"+hash("region|"+q.q))}, doc:q=>isCh(q)?{ch:q[0],q:q[1]}:{q:q.q,answer:q.a.join(" / ")}},
+  {name:"By Variety", local:"wset2-select-variety-starred", coll:"wset2-select-variety-starred", map:idx(QV,q=>"q"+hash("variety|"+q.q)), doc:q=>({q:q.q,answer:q.a.join(" / ")})},
+  {name:"By Region", local:"wset2-select-region-starred", coll:"wset2-select-region-starred", map:idx(QR,q=>"q"+hash("region|"+q.q)), doc:q=>({q:q.q,answer:q.a.join(" / ")})},
+  {name:"Temperatures", local:"wset2-temps-starred", coll:"starred", map:idx(TQ,chK), doc:q=>({ch:q[0],q:q[1],answer:q[2]})},
+  {name:"Fine Vintage", local:"wset2-fv-starred", coll:"starred", map:idx(FVQ,chK), doc:q=>({ch:q[0],q:q[1],answer:q[2]})},
+  {name:"Chapter Review", local:"wset2-starred", coll:"starred", map:idx(Q,chK), doc:q=>({ch:q[0],q:q[1]})},
+];
+// stars[i] = {key: doc} for store i; in the artifact db the three "starred" stores read the same collection
+let stars=STORES.map(()=>({})), mode="none", db=null, writing=Promise.resolve();
+const origin=new Map(); // question → [store index, key] where it was first found, so a re-star goes back there
+let deck=[], i=0, right=0, answered=0, missed=[], started=false;
+function setStatus(t){$("status").textContent=t}
+function keyIn(s,q){for(const [k,v] of Object.entries(STORES[s].map)) if(v===q) return k}
+function isStarred(q){return STORES.some((st,s)=>{const k=keyIn(s,q); return k&&stars[s][k]})}
+function starDeck(){const seen=new Set(), out=[];
+  STORES.forEach((st,s)=>Object.keys(stars[s]).forEach(k=>{const q=st.map[k]; if(!q||seen.has(q))return; seen.add(q); out.push(q); if(!origin.has(q))origin.set(q,[s,k]);}));
+  return out}
+function loadLocal(){stars=STORES.map(st=>{try{return JSON.parse(localStorage.getItem(st.local)||"{}")}catch(e){return {}}})}
+function saveLocal(s){try{localStorage.setItem(STORES[s].local,JSON.stringify(stars[s]))}catch(e){}}
+function refreshStar(){const b=$("star"); if(!b||!deck[i]) return; const on=isStarred(deck[i].src||deck[i]); b.setAttribute("aria-pressed",String(on)); b.textContent=on?"★":"☆"; b.title=on?"Remove from Remember":"Remember this question"}
+function starsIn(){if(!started){started=true; start()} else stats()}
+async function initStore(){
+  try{db=await claude.use("db")}catch(e){}
+  if(!db){mode="local";loadLocal();setStatus("");starsIn();return}
+  mode="db"; const colls=[...new Set(STORES.map(s=>s.coll))], got=new Set();
+  let t=setTimeout(()=>setStatus("Can't reach starred questions yet."),10000);
+  colls.forEach(c=>db.collection(c).onSnapshot(snap=>{
+    const m={}; snap.docs.forEach(d=>{if(d.exists)m[d.id]=d.data()});
+    STORES.forEach((st,s)=>{if(st.coll===c){stars[s]={}; Object.keys(m).forEach(k=>{if(st.map[k])stars[s][k]=m[k]})}});
+    got.add(c); if(got.size===colls.length){clearTimeout(t); setStatus(snap.metadata.fromCache?"":"Starred questions are saved to your account."); starsIn()} refreshStar();
+  },e=>{clearTimeout(t);mode="local";loadLocal();setStatus("Saving stars in this browser only.");starsIn()}));
+}
+function write(s,k,doc){
+  if(mode==="db"){const c=db.collection(STORES[s].coll); writing=writing.then(()=>doc?c.doc(k).set(doc):c.doc(k).delete()).catch(()=>setStatus("Couldn't save that star. Check your connection."))}
+  else saveLocal(s);
+}
+// Off: removed from every store holding it. On again: back into the store it came from.
+function toggleStar(q){
+  q=q.src||q;
+  if(isStarred(q)) STORES.forEach((st,s)=>{const k=keyIn(s,q); if(k&&stars[s][k]){delete stars[s][k]; write(s,k,null)}});
+  else{const [s,k]=origin.get(q); const doc={...STORES[s].doc(q),starredAt:new Date().toISOString()}; stars[s][k]=doc; write(s,k,doc)}
+  refreshStar();
+}
+function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+
+function parts(list){
+  const out=[];
+  list.forEach(q=>{
+    if(q.src){out.push(q);return}
+    if(!isCh(q)){
+      const n=Math.ceil(q.a.length/4); if(n<2){out.push({...q,p:q.a,src:q});return}
+      const a=shuffle(q.a), ps=Array.from({length:n},()=>[]); a.forEach((x,j)=>ps[j%n].push(x));
+      ps.forEach(p=>out.push({...q,p,src:q})); return;
+    }
+    if(!Array.isArray(q[2])||q[2].length<=4){out.push(q);return}
+    const r=shuffle(q[2]), k=Math.ceil(r.length/4), lo=Math.max(1,4-q[3].length);
+    let sz;
+    do{sz=[];let left=r.length;for(let j=k;j>1;j--){const mn=Math.max(lo,left-4*(j-1)),mx=Math.min(4,left-lo*(j-1));const s=mn+Math.floor(Math.random()*(mx-mn+1));sz.push(s);left-=s}sz.push(left)}while(sz.some(s=>s<lo||s>4));
+    let p=0; sz.forEach(s=>{out.push(Object.assign([q[0],q[1],r.slice(p,p+s),q[3]],{src:q}));p+=s});
+  });
+  return out;
+}
+function build(q){
+  if(!isCh(q)){const ok=q.p, w=[];
+    for(const x of [...shuffle(q.n),...shuffle(q.f)]){if(ok.length+w.length>=4)break; if(!w.includes(x)&&!q.a.includes(x))w.push(x)}
+    return shuffle([...ok.map(t=>({t,ok:true})),...w.map(t=>({t,ok:false}))]);}
+  const multi=Array.isArray(q[2]), r=multi?q[2]:[q[2]], w=multi?q[3]:q.slice(3);
+  return shuffle([...r.map(t=>({t,ok:true})),...shuffle(w).slice(0,4-r.length).map(t=>({t,ok:false}))]);
+}
+function start(list){
+  deck=shuffle(parts(list||starDeck()));
+  i=0; right=0; answered=0; missed=[]; show();
+}
+function stats(){
+  $("pos").textContent=`Question ${Math.min(i+1,deck.length)} of ${deck.length}`;
+  $("score").textContent=`${right}/${answered} (${answered?Math.round(right/answered*100):0}%)`;
+  $("fill").style.width=(deck.length?answered/deck.length*100:0)+"%";
+}
+function show(){
+  stats();
+  const card=$("card");
+  if(!deck.length){card.className="card end";card.innerHTML=`<div class="tag">Nothing remembered</div><p class="sub">Tap ☆ on any test question to remember it.</p>`;return}
+  if(i>=deck.length) return end();
+  const q=deck[i], src=q.src||q, kind=KIND.get(src), opts=build(q);
+  card.className="card";
+  card.innerHTML=`<div class="top"><div class="tag"></div><button class="star" id="star" aria-pressed="false" aria-label="Remember">☆</button></div><p class="q"></p><p class="hint">Select all that apply.</p><div class="opts"></div><div class="foot"><span class="verdict" aria-live="polite"></span><button class="btn" id="next" disabled>Submit</button></div><p class="xnote" hidden></p>`;
+  const tg=card.querySelector(".tag");
+  tg.textContent={ch:()=>`Chapter ${q[0]} · ${CH[q[0]]}`, tp:()=>"Temperatures · "+TCH[q[0]], fv:()=>`Fine Vintage · Chapter ${q[0]} · ${FVCH[q[0]]}`, rg:()=>"By Region", vr:()=>"By Variety"}[kind]();
+  tg.title=tg.textContent;
+  card.querySelector(".q").textContent=isCh(q)?q[1]:kind==="vr"?`Which regions is ${q.q} noted for?`:`Which grapes is ${q.q} noted for?`;
+  $("star").onclick=()=>toggleStar(q); refreshStar();
+  const box=card.querySelector(".opts"), nx=$("next");
+  const sync=()=>{nx.disabled=![...box.children].some(b=>b.getAttribute("aria-pressed")==="true")};
+  opts.forEach((o,n)=>{
+    const b=document.createElement("button"); b.className="opt"; b.id="opt-"+n; b.setAttribute("aria-pressed","false");
+    b.innerHTML=`<span class="k">${"ABCD"[n]}</span><span></span><span class="tick"></span>`; b.children[1].textContent=o.t;
+    b.onclick=()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true")); sync()};
+    box.appendChild(b);
+  });
+  nx.onclick=()=>submit(opts,box,q);
+}
+function submit(opts,box,q){
+  const picked=[...box.children].map(b=>b.getAttribute("aria-pressed")==="true");
+  const ok=opts.every((o,n)=>o.ok===picked[n]);
+  answered++; if(ok) right++; else missed.push(isCh(q)?(q.src||q):q);
+  [...box.children].forEach((el,n)=>{
+    el.disabled=true; const o=opts[n], p=picked[n], t=el.querySelector(".tick");
+    if(o.ok&&p){el.classList.add("right"); t.textContent="✓"}
+    else if(o.ok){el.classList.add("missed"); t.textContent="missed"}
+    else if(p){el.classList.add("wrong"); t.textContent="✗"}
+    else el.classList.add("dim");
+  });
+  const v=$("card").querySelector(".verdict");
+  v.textContent=ok?"Correct":"Incorrect"; v.className="verdict "+(ok?"g":"b");
+  if(isCh(q)&&KIND.get(q.src||q)==="ch"&&XN[q[1]]){const x=$("card").querySelector(".xnote"); x.textContent=XN[q[1]]; x.hidden=false}
+  if(!isCh(q)){const x=$("card").querySelector(".xnote"); x.textContent=q.x; if(q.c) x.append(document.createElement("br"),`Country: ${q.c}${q.m?` (${q.m})`:""}.`); x.hidden=false}
+  const nx=$("next"); nx.textContent=i===deck.length-1?"See results":"Next";
+  nx.onclick=()=>{i++;show()}; nx.focus({preventScroll:true});
+  stats();
+}
+function end(){
+  const pct=deck.length?Math.round(right/deck.length*100):0;
+  const card=$("card"); card.className="card end";
+  card.innerHTML=`<div class="tag">Done</div><p class="big">${right}/${deck.length}</p><p class="sub">${pct}% correct</p><div class="row"></div>`;
+  const row=card.querySelector(".row");
+  if(missed.length){const m=document.createElement("button");m.className="btn";m.id="redo-missed";m.textContent=`Retry ${missed.length} missed`;const list=missed.slice();m.onclick=()=>start(list);row.appendChild(m)}
+  const r=document.createElement("button");r.className="btn ghost";r.id="restart";r.textContent="Start over";r.onclick=()=>start();row.appendChild(r);
+}
+initStore();
+</script>
+</body>
+</html>
