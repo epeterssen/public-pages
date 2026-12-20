@@ -332,8 +332,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <tr><td class="ch">24</td><th>Champagne AOC</th><td>Vintage</td><td>Apple, citrus fruit<br>Autolytic<br>Bottle age (honey, nuts)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">24</td><th>Cava</th><td>—</td><td>Simple (high-volume brands)<br>Apple, lemon<br>Subtle autolytic</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">24</td><th>Bottle-fermented</th><td>SA, USA, AUS, NZ</td><td>Riper fruit than Champagne</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>L (best examples)</td></tr>
-<tr><td class="ch">24</td><th title="Italy. Grape: Glera" style="cursor:help">Prosecco DOC</th><td>—</td><td>Pear, melon<br>Floral (blossom)</td><td>Tank method<br>Dry or off-dry</td><td>L–M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td class="ch">24</td><th title="Italy (Piemonte). Grape: Moscato" style="cursor:help">Asti DOCG</th><td>—</td><td>Fruity<br>Floral (blossom)<br>Grapes, peaches, pears</td><td>Asti method<br>Sweet</td><td>L</td><td>—</td><td>—</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th title="Italy – Veneto&#10;Grape: Glera" style="cursor:help">Prosecco DOC</th><td>—</td><td>Pear, melon<br>Floral (blossom)</td><td>Tank method<br>Dry or off-dry</td><td>L–M</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">24</td><th title="Italy – Piemonte&#10;Grape: Moscato" style="cursor:help">Asti DOCG</th><td>—</td><td>Fruity<br>Floral (blossom)<br>Grapes, peaches, pears</td><td>Asti method<br>Sweet</td><td>L</td><td>—</td><td>—</td><td>L</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">25</td><th>Sherry</th><td>Fino</td><td>Apple, almonds<br>Flor (bread dough)</td><td>As early as possible<br>Chilled<br>Dry</td><td>—</td><td>—</td><td>—</td><td>15%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">25</td><th>Sherry</th><td>Oloroso</td><td>Dried fruits (raisins, prunes)<br>Oxidation (walnuts, caramel)</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>17%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td class="ch">25</td><th>Sherry</th><td>Amontillado</td><td>Flor (bread dough)<br>Oxidation (walnuts, caramel)</td><td>Dry</td><td>—</td><td>—</td><td>—</td><td>17%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
@@ -707,14 +707,14 @@ document.querySelectorAll("#notes").forEach(d=>{
 </script>
 <script src="select-data.js"></script>
 <script>
-// Varieties and Styles: appellations and regions (Wine/Grape and Style cells) get a tooltip "Country (main region)", from select-data.js (QR: the Region by Variety
+// Varieties and Styles: appellations and regions (Wine/Grape and Style cells) get a tooltip "Country – place", from select-data.js (QR: the Region by Variety
 // table, as in the By Region test's answer note). Matched on the name without AOC/DOCG/DO… and without brackets; a cell with several names gets each one's.
 (()=>{if(typeof QR==="undefined")return;
   const key=x=>x.replace(/\s*\(.*?\)/g,"").replace(/\s+(AOC|AOP|DOCG|DOCa|DOC|DO|IGP|IGT)\b/g,"").replace(/\s+/g," ").trim().toLowerCase();
-  const M=new Map(QR.map(r=>[key(r.q),r.c+(r.m?" ("+r.m+")":"")]));
+  const M=new Map(QR.map(r=>[key(r.q),r.c+(r.m?" – "+r.m:"")]));
   document.querySelectorAll("table.vs tbody tr").forEach(r=>[r.cells[1],r.cells[2]].forEach(c=>{if(!c||c.title)return;
     const ts=[...new Set(c.textContent.split(/,\s*|\s+\/\s+/).map(p=>M.get(key(p))).filter(Boolean))];
-    if(ts.length){c.title=ts.join("; "); c.style.cursor="help";}}));
+    if(ts.length){c.title=ts.join("\n"); c.style.cursor="help";}}));
 })();
 </script>
 </body>

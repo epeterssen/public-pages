@@ -262,7 +262,7 @@ function submit(opts,box,q){
   const v=$("card").querySelector(".verdict");
   v.textContent=ok?"Correct":"Incorrect"; v.className="verdict "+(ok?"g":"b");
   if(isCh(q)&&XN[q[1]]){const x=$("card").querySelector(".xnote"); x.textContent=XN[q[1]]; x.hidden=false}
-  if(!isCh(q)){const x=$("card").querySelector(".xnote"); x.textContent=q.x; x.append(document.createElement("br"),`Country: ${q.c}${q.m?` (${q.m})`:""}.`); x.hidden=false}
+  if(!isCh(q)){const x=$("card").querySelector(".xnote"); x.textContent=q.x; x.append(document.createElement("br"),`Country: ${q.c}${q.m?` – ${q.m}`:""}.`); x.hidden=false}
   const nx=$("next"); nx.textContent=i===deck.length-1?"See results":"Next";
   nx.onclick=()=>{i++;show()}; nx.focus({preventScroll:true});
   stats();
