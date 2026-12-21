@@ -369,7 +369,7 @@ S([22,"Valpolicella DOC Classico…",["Comes from the hillier heartland","Has mo
 S([23,"Typical Sangiovese structure?",["High tannin","High acid"],["Low tannin","Low acid"]]),
 
 F([23,"Typical Sangiovese flavours?",["Red cherry","Red plum","Dried herbs"],["Blackberry","Blackcurrant"]]),
-[23,"Chianti Classico DOCG differs from Chianti DOCG by…",["Higher altitude","A long ripening season"],["Being made from Montepulciano","Being sweet","Coming from the coast"]],
+[23,"Chianti Classico DOCG…",["Sits higher than Chianti DOCG","Has a long ripening season"],["Is made from Montepulciano","Is sweet","Comes from the coast"]],
 [23,"Brunello is the local name for…","Sangiovese in Montalcino","Nebbiolo in Barolo","Montepulciano in Abruzzo","Corvina in Valpolicella"],
 [23,"'Classico' on an Italian label means…","Grapes from the historic centre of the region","Aged a minimum time before release","Made by appassimento","From a single vineyard"],
 [23,"'Riserva' on an Italian label means…","Aged at least a set number of months before release","From the historic centre","Made from old vines","Sweet"],
@@ -482,6 +482,20 @@ F([25,"Inexpensive Tawny Port is…",["Simple","Fruity"],["Complex","Aged at lea
 ];
 // Notes shown under a chapter question after it is answered (the xnote), keyed by the question text.
 const XN={
+"In the best Rioja wines, the dominant grape is…":"Tempranillo dominates the best Rioja. Garnacha adds body and fresh red fruit, also in early-drinking blends.",
+"Which village is in the Côte de Nuits?":"Country: France – Burgundy – Côte de Nuits.",
+"Pouilly-Fuissé AOC is in the…":"Country: France – Burgundy – Mâconnais.",
+"Albariño is grown in which Spanish region?":"Country: Spain – Galicia.",
+"The most famous Merlot-dominated wines come from…":"Country: France – Bordeaux – Right Bank.",
+"Most of New Zealand's Merlot comes from…":"Country: New Zealand – North Island.",
+"Spain's most powerful, full-bodied Garnacha wines come from…":"Country: Spain – Catalunya.",
+"Barbaresco DOCG is located…":"Country: Italy – Piemonte.",
+"Where in Italy is Primitivo grown?":"Country: Italy.",
+"Where are some of the finest Viogniers made?":"Country: France – Rhône – Northern Rhône.",
+"Most Cava comes from…":"Country: Spain – Catalunya.",
+"Asti DOCG comes from…":"Country: Italy – Piemonte.",
+"Port grapes come from…":"Country: Portugal – Douro.",
+"Montepulciano d'Abruzzo DOC comes from…":"Country: Italy – Abruzzo.",
 "Sweetened Sherries must…":"Pale Cream: sweetened Fino. Medium and Cream: often sweetened Amontillado or Oloroso. Cream Sherries are often sweetened with PX.",
 "Grenache rosé sweetness?":"Short maceration method. Dry to medium in sweetness; drunk chilled while young and fruity.",
 "Typical cool-climate Chardonnay flavours?":"Green fruit (apple, pear), citrus (lemon), wet stones.",

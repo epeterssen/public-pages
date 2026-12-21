@@ -219,7 +219,7 @@ function show(){
   const tg=card.querySelector(".tag");
   tg.textContent={ch:()=>`Chapter ${q[0]} · ${CH[q[0]]}`, tp:()=>"Temperatures · "+TCH[q[0]], fv:()=>`Fine Vintage · Chapter ${q[0]} · ${FVCH[q[0]]}`, rg:()=>"By Region", vr:()=>"By Variety"}[kind]();
   tg.title=tg.textContent;
-  card.querySelector(".q").textContent=isCh(q)?q[1]:kind==="vr"?`Which regions is ${q.q} noted for?`:`Which grapes is ${q.q} noted for?`;
+  card.querySelector(".q").textContent=isCh(q)?q[1]:kind==="vr"?`Which regions use ${q.q}?`:`Which grapes are used in ${q.q}?`;
   $("star").onclick=()=>toggleStar(q); refreshStar();
   const box=card.querySelector(".opts"), nx=$("next");
   const sync=()=>{nx.disabled=![...box.children].some(b=>b.getAttribute("aria-pressed")==="true")};

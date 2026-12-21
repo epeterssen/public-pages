@@ -116,9 +116,9 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 // Mode from the address: ?by=region shows a region and asks for its grapes; otherwise a grape and asks for its regions
 const BY=new URLSearchParams(location.search).get("by")==="region"?"region":"variety";
 const M={
-  variety:{Q:QV,title:"By Variety",tag:"Variety",ask:(n,c)=>`Which regions${c?" in "+c:""} is ${n} noted for?`,
-    intro:"A grape is shown; select every region it is noted for. 1–4 of the 4 options are right. Tap countries to combine them."},
-  region:{Q:QR,title:"By Region",tag:"Region",ask:n=>`Which grapes is ${n} noted for?`,
+  variety:{Q:QV,title:"By Variety",tag:"Variety",ask:(n,c)=>`Which regions${c?" in "+c:""} use ${n}?`,
+    intro:"A grape is shown; select every region that uses it. 1–4 of the 4 options are right. Tap countries to combine them."},
+  region:{Q:QR,title:"By Region",tag:"Region",ask:n=>`Which grapes are used in ${n}?`,
     intro:"Select every grape for the given region."},
 }[BY];
 const Q=M.Q;
