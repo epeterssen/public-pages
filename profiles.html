@@ -118,7 +118,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 /* Filter drawer (☰ beside the back button), as the home page's Resources panel: column groups and Flavours categories for Varieties and Styles */
 .toggle{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font-size:1.2rem;cursor:pointer}
 .toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.panel{position:fixed;inset:0 auto 0 0;width:260px;max-width:85vw;background:var(--surface);border-right:1px solid var(--line);padding:20px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;overflow-y:auto;transform:translateX(-100%);transition:transform .2s;z-index:20}
+.panel{position:fixed;inset:0 auto 0 0;width:260px;max-width:85vw;background:color-mix(in srgb,var(--surface) 90%,transparent);border-right:1px solid var(--line);padding:20px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;overflow-y:auto;transform:translateX(-100%);transition:transform .2s;z-index:20}
 body.open .panel{transform:none}
 .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .panel h2{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:0}
@@ -126,12 +126,12 @@ body.open .panel{transform:none}
 .panel h3 button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-transform:none;letter-spacing:0}
 .panel label{display:flex;gap:8px;align-items:center;padding:3px 4px;cursor:pointer;font-size:.92rem}.panel label input{accent-color:var(--accent);margin:0}
 .vsseg{display:none!important} /* column toggles live in the filter drawer; the hidden buttons still carry the state */
-.panel .sep{border-top:1px solid var(--line);margin:6px 0}.panel .off{opacity:.45}
+.panel .sep{border-top:1px solid color-mix(in srgb,var(--muted) 50%,var(--line));margin:6px 0}.panel .off{opacity:.45}
 .panel .xp{margin-left:auto;font:inherit;font-size:.8rem;color:var(--muted);background:none;border:0;padding:2px 6px;cursor:pointer}.panel .xp::before{content:"▶";display:inline-block;transition:transform .15s}.panel .xp[aria-expanded="true"]::before{transform:rotate(90deg)}
 .panel .cats{padding-left:22px}.panel .cats[hidden]{display:none}.panel .clr{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:0;padding:4px;cursor:pointer}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
 body.open .scrim{opacity:1;pointer-events:auto}
-@media (min-width:1000px){body.open .scrim{opacity:0;pointer-events:none} body.open .wrap{margin-left:calc(260px + max(24px, (100vw - 260px - 992px) / 2))}}
+@media (min-width:1000px){body.open .scrim{opacity:0;pointer-events:none}} /* the drawer covers the table; the page never moves */
 </style>
 </head>
 <body>
@@ -749,6 +749,7 @@ document.querySelectorAll("#notes").forEach(d=>{
   const setOpen=o=>{document.body.classList.toggle("open",o); opener.setAttribute("aria-expanded",o); try{localStorage.setItem("profilesPanel",o?"1":"0")}catch(e){}};
   document.querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>setOpen(!document.body.classList.contains("open"))));
   document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
+  document.addEventListener("click",e=>{if(document.body.classList.contains("open")&&!e.target.closest("#panel,[data-toggle],.vsseg"))setOpen(false)}); // a click anywhere outside the drawer folds it
   try{if(localStorage.getItem("profilesPanel")==="1")setOpen(true)}catch(e){}
   const C=[["Red fruit",/^red (and black )?fruits?$/],["Black fruit",/^(red and )?black fruits?$/],["Citrus fruit",/^citrus/],["Green fruit",/^green fruit/],["Stone fruit",/stone fruit/],["Tropical fruit",/tropical fruit/],["Dried fruit",/^dried fruits?\b/],
     ["Herbaceous",/\bherbaceous\b/],["Herbal",/\bherbal\b/],["Floral",/\bfloral\b/],["Spice",/^spice$/],["Other",/^other$/],
@@ -766,8 +767,12 @@ document.querySelectorAll("#notes").forEach(d=>{
   xp.addEventListener("click",e=>{e.preventDefault(); showCats(catBox.hidden);}); let co=false; try{co=localStorage.getItem("vsCatsOpen")==="1"}catch(e){} showCats(co||on.size>0);
   C.forEach(c=>{if(!c){const s=document.createElement("div"); s.className="sep"; catBox.append(s); return;} const l=cb(c[0],on.has(c[0]),i=>{i.checked?on.add(c[0]):on.delete(c[0]); fire();}); ci.push(l.firstChild); catBox.append(l);});
   const clr=document.createElement("button"); clr.type="button"; clr.className="clr"; clr.textContent="Clear"; clr.onclick=()=>{on.clear(); ci.forEach(i=>i.checked=false); fire();}; catBox.append(clr);
-  window.vsCatOn=active;
-  window.vsCat=r=>!active()||lines(r.cells[3]).some(hit);
+  // Wines: Red (black grape), White (white grape), Style (wines that aren't a grape: Champagne AOC, Sherry, Port…), from the grape colour on the Wine/Grape cell; remembered as vsKinds
+  const K=["Red","White","Style"], kind=r=>{const c=r.cells[1].classList; return c.contains("gb")?"Red":c.contains("gw")?"White":"Style";};
+  let kon=new Set(K); try{const s=JSON.parse(localStorage.getItem("vsKinds")||"null"); if(Array.isArray(s)&&s.length)kon=new Set(s.filter(k=>K.includes(k)))}catch(e){}
+  head("Wines"); K.forEach(k=>box.append(cb(k,kon.has(k),i=>{if(!i.checked&&kon.size===1){i.checked=true;return;} i.checked?kon.add(k):kon.delete(k); try{localStorage.setItem("vsKinds",JSON.stringify([...kon]))}catch(e){} f.dispatchEvent(new Event("input"));})));
+  window.vsCatOn=()=>active()||kon.size<K.length;
+  window.vsCat=r=>kon.has(kind(r))&&(!active()||lines(r.cells[3]).some(hit));
   window.vsAfter=rows=>{gb.forEach(([i,b])=>i.checked=b.getAttribute("aria-pressed")==="true"); catBox.classList.toggle("off",t.classList.contains("hide-f"));
     if(active())rows.forEach(r=>{if(!r.hidden)r.cells[3].querySelectorAll(":scope>.ln").forEach(l=>{if(!hit(l))l.hidden=true;});});};
   f.dispatchEvent(new Event("input"));
