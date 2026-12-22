@@ -127,6 +127,9 @@ body.open .panel{transform:none}
 .panel label{display:flex;gap:8px;align-items:center;padding:3px 4px;cursor:pointer;font-size:.92rem}.panel label input{accent-color:var(--accent);margin:0}
 .vsseg{display:none!important} /* column toggles live in the filter drawer; the hidden buttons still carry the state */
 .panel .sep{border-top:1px solid color-mix(in srgb,var(--muted) 50%,var(--line));margin:6px 0}.panel .off{opacity:.45}
+.nt.first{display:inline-block}.nt.first::first-letter{text-transform:uppercase} /* Notes by Source: first shown note capitalised when earlier ones are hidden */
+.dup{text-decoration:underline dotted;text-underline-offset:3px;cursor:help} /* Notes by Source: a note found in another row too; the title names it */
+.panel .dis{opacity:.4;pointer-events:none} /* drawer options that don't apply to the shown tab */
 .panel .xp{margin-left:auto;font:inherit;font-size:.8rem;color:var(--muted);background:none;border:0;padding:2px 6px;cursor:pointer}.panel .xp::before{content:"▶";display:inline-block;transition:transform .15s}.panel .xp[aria-expanded="true"]::before{transform:rotate(90deg)}
 .panel .cats{padding-left:22px}.panel .cats[hidden]{display:none}.panel .clr{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:0;padding:4px;cursor:pointer}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
@@ -467,6 +470,75 @@ body.open .scrim{opacity:1;pointer-events:auto}
 </table>
 </div>
 </div>
+<div class="tpanel" data-tab="Signatures" hidden>
+<div class="tools"><button type="button" class="widen" data-key="signaturesWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter signatures" title="c20, c20,21, c18-20, c4- or c-9 keeps only those chapters"><span class="count"></span></div>
+<div class="scroll">
+<table class="grid merge1">
+<thead><tr><th class="ch">Ch</th><th>Grape</th><th>Signature</th><th title="Cooler climate or less ripe grapes" style="cursor:help">Cooler</th><th title="Warmer climate or riper grapes" style="cursor:help">Warmer</th></tr></thead>
+<tbody>
+<tr><td class="ch">6</td><th class="gb">Pinot Noir</th><td>Pale to medium colour<br>Red fruit (strawberry, raspberry, red cherry)<br>High acidity, low to medium tannins</td><td>Red fruit (fresh)</td><td>Red fruit (cooked)</td></tr>
+<tr><td class="ch">7</td><th class="gb">Zinfandel/Primitivo</th><td>Red and black fruit (raspberry, blueberry, blackberry)<br>Dried fruit (raisin, prune)<br>Full body, high alcohol (red)</td><td>Red fruit (strawberry, raspberry)</td><td>Black fruit (black plum, blackberry, blueberry)<br>Dried fruit (raisin, prune)</td></tr>
+<tr><td class="ch">8</td><th class="gw">Riesling</th><td>Pronounced, fruity, floral<br>High acidity<br>Dry to sweet<br>Bottle age (honey, petrol)</td><td>Citrus fruit (lemon, lime)<br>Green fruit (apple, pear)<br>Floral (blossom)</td><td>Stone fruit (peach, apricot)<br>Tropical fruit (mango, pineapple)<br>Dried fruit (dried apricot)</td></tr>
+<tr><td class="ch">9</td><th class="gw">Chenin Blanc</th><td>High acidity<br>Dry to sweet<br>Oaked or unoaked</td><td>Citrus fruit (lemon)<br>Green fruit (apple)</td><td>Stone fruit (peach)<br>Tropical fruit (pineapple, mango)</td></tr>
+<tr><td class="ch">9</td><th class="gw">Sémillon/Semillon</th><td>Citrus fruit (lemon)<br>Green fruit (apple)<br>Herbaceous (grass)<br>Botrytis (Sauternes)<br>Bottle age (honey, nuts)</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">9</td><th class="gw">Furmint</th><td>High acidity<br>Tokaji Aszú: botrytis, sweet<br>Stone fruit (apricot)<br>Tertiary (dried fruit, caramel, nuts)</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">10</td><th class="gw">Chardonnay</th><td>MLC (butter, cream)<br>Lees (bread, biscuit)<br>Oak (smoke, vanilla, coconut)</td><td>Citrus fruit (lemon)<br>Green fruit (apple, pear)<br>Other (wet stones)<br>High acidity, light to medium body</td><td>Stone fruit (peach)<br>Tropical fruit (pineapple, banana)<br>Medium acidity, full body</td></tr>
+<tr><td class="ch">11</td><th class="gw">Sauvignon Blanc</th><td>Herbaceous (pronounced, grass, capsicum, asparagus)<br>High acidity, light to medium body<br>Dry, inert vessels, drink young</td><td>Citrus fruit (grapefruit)<br>Green fruit (apple, gooseberry)<br>Other (wet stones)</td><td>Stone fruit (peach)<br>Tropical fruit (passion fruit)</td></tr>
+<tr><td class="ch">12</td><th class="gw">Pinot Grigio/Gris</th><td>Two styles, set by yields and harvest date<br>Inert vessels</td><td>Simple<br>Citrus fruit (lemon)<br>Green fruit (pear)<br>Light body, medium to high acidity</td><td>Pronounced<br>Citrus fruit (lemon)<br>Stone fruit (peach)<br>Tropical fruit (mango, banana)<br>Full body, medium acidity</td></tr>
+<tr><td class="ch">13</td><th class="gw">Gewurztraminer</th><td>Stone fruit (peach, apricot)<br>Tropical fruit (lychee)<br>Floral (pronounced, rose)<br>Full body, high alcohol, low to medium acidity</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">13</td><th class="gw">Viognier</th><td>Stone fruit (peach, apricot)<br>Floral (pronounced, blossom)<br>Medium to full body, high alcohol, low to medium acidity</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">13</td><th class="gw">Albariño</th><td>Citrus fruit (lemon, grapefruit)<br>Stone fruit (peach, apricot)<br>High acidity, medium body<br>Unoaked, drink young</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">14</td><th class="gb">Merlot</th><td>Medium tannins, medium acidity<br>Bottle age (dried fruit, tobacco)</td><td>Red fruit (fresh, strawberry, red plum)<br>Herbaceous (capsicum)<br>Light to medium body</td><td>Black fruit (cooked, blackberry, black plum)<br>Medium to full body</td></tr>
+<tr><td class="ch">15</td><th class="gb">Cabernet Sauvignon</th><td>Deep colour<br>Black fruit (pronounced, blackcurrant, black cherry)<br>Herbal (mint), herbaceous (capsicum)<br>High tannins, high acidity</td><td>Struggles to ripen</td><td>Black fruit (cooked)</td></tr>
+<tr><td class="ch">16</td><th class="gb">Syrah/Shiraz</th><td>Black fruit<br>Spice (black pepper)<br>Medium to high tannins and acidity<br>Bottle age (dried fruit, earth, meat, leather)</td><td>Black fruit (fresh, black cherry, blackberry)<br>Herbal<br>Spice (black pepper)<br>Medium body</td><td>Black fruit (cooked)<br>Spice (liquorice)<br>Full body, high alcohol</td></tr>
+<tr><td class="ch">17</td><th class="gb">Gamay</th><td>Red fruit (raspberry, red cherry, red plum)<br>Tropical fruit (banana)<br>Other (candy)<br>High acidity, low to medium tannins</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">18</td><th class="gb">Grenache</th><td>Red fruit (strawberry, red plum, red cherry)<br>Spice (white pepper, liquorice)<br>Low to medium tannins, low acidity<br>High sugar (grapes)</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">19</td><th class="gb">Tempranillo</th><td>Red fruit (strawberry, red cherry)<br>Black fruit (blackberry, black plum)<br>New oak (vanilla, smoke, cedar)<br>Medium tannins, medium acidity</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">20</td><th class="gb">Carmenère</th><td>Deep colour<br>Black fruit (fresh, blackberry)<br>Oak (coffee, chocolate)<br>High tannins, full body</td><td>Herbaceous (capsicum, tomato leaf)</td><td>Black fruit (fresh, blackberry)</td></tr>
+<tr><td class="ch">20</td><th class="gb">Malbec</th><td>Deep colour<br>Black fruit (blackberry, black plum)<br>New oak (clove, vanilla)<br>High tannins, full body</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">20</td><th class="gb">Pinotage</th><td>Red fruit (strawberry, raspberry, red cherry)<br>Oak (coffee, chocolate, smoke)<br>High acidity, medium tannins<br>Fruity to powerful</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th class="gw">Cortese</th><td>Citrus fruit (lemon)<br>Green fruit (apple, pear)<br>Floral (blossom)<br>High acidity, light body</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th class="gw">Garganega</th><td>Citrus fruit (lemon)<br>Green fruit (apple, pear)<br>Stone fruit (peach)<br>High acidity, medium body</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th class="gw">Verdicchio</th><td>Citrus fruit (lemon)<br>Green fruit (apple, pear)<br>Herbal (fennel)<br>High acidity, medium body</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">21</td><th class="gw">Fiano</th><td>Stone fruit (peach)<br>Tropical fruit (melon, mango)<br>Medium acidity, medium to full body</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th class="gb">Nebbiolo</th><td>Red fruit (red cherry, red plum)<br>Herbal (dried herbs)<br>Floral (rose, violet)<br>High tannins, high acidity<br>Tertiary (mushroom, tobacco, leather)</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th class="gb">Barbera</th><td>Red fruit (red cherry, red plum)<br>Spice (black pepper)<br>High acidity, low to medium tannins</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">22</td><th class="gb">Corvina</th><td>Red fruit (red cherry, red plum)<br>High acidity, low to medium tannins<br>Appassimento (Amarone, Recioto)</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th class="gb">Sangiovese</th><td>Red fruit (red cherry, red plum)<br>Herbal (dried herbs)<br>High tannins, high acidity</td><td>—</td><td>—</td></tr>
+<tr><td class="ch">23</td><th class="gb">Montepulciano</th><td>Deep colour<br>Black fruit (black plum, black cherry)<br>High tannins, medium acidity</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="tpanel" data-tab="Notes by Source" hidden>
+<div class="tools"><button type="button" class="widen" data-key="sourcesWide" aria-pressed="false">Widen table</button><input type="search" class="filter" placeholder="Filter…" aria-label="Filter notes by source"><span class="count"></span></div>
+<div class="scroll">
+<table class="grid merge1">
+<thead><tr><th>Type</th><th>Group</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Red fruit</th><td>Strawberry, raspberry, red cherry, red plum</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Black fruit</th><td>Black plum, blackberry, blueberry, blackcurrant, black cherry</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Citrus fruit</th><td>Lemon, lime, grapefruit</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Green fruit</th><td>Apple, pear, gooseberry, grape</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Stone fruit</th><td>Peach, apricot</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Tropical fruit</th><td>Mango, pineapple, melon, banana, passion fruit, lychee</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Dried fruit</th><td>Raisin, prune, dried apricot, fig</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Herbaceous</th><td>Grass, capsicum, asparagus, tomato leaf</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Herbal</th><td>Mint, fennel, dried herbs</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Floral</th><td>Blossom, rose, violet</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Spice</th><td>Black pepper, white pepper, liquorice</td></tr>
+<tr><th title="From the grape and alcoholic fermentation" style="cursor:help">Primary</th><th>Other</th><td>Wet stones, candy</td></tr>
+<tr><th title="From post-fermentation winemaking (yeast, MLC, oak)" style="cursor:help">Secondary</th><th>Oak</th><td>Smoke, cloves, vanilla, <span class="dup" title="Also in Oxidation">coffee</span>, coconut, cedar, <span class="dup" title="Also a Primary group">spice</span>, chocolate</td></tr>
+<tr><th title="From post-fermentation winemaking (yeast, MLC, oak)" style="cursor:help">Secondary</th><th>MLC</th><td>Butter, cream</td></tr>
+<tr><th title="From post-fermentation winemaking (yeast, MLC, oak)" style="cursor:help">Secondary</th><th>Lees</th><td>Bread, <span class="dup" title="Also in Autolytic">biscuit</span></td></tr>
+<tr><th title="From post-fermentation winemaking (yeast, MLC, oak)" style="cursor:help">Secondary</th><th>Flor</th><td>Bread dough</td></tr>
+<tr><th title="From post-fermentation winemaking (yeast, MLC, oak)" style="cursor:help">Secondary</th><th>Autolytic</th><td>Toasted bread, <span class="dup" title="Also in Lees">biscuit</span></td></tr>
+<tr><th title="From maturation (oxidation or bottle ageing)" style="cursor:help">Tertiary</th><th>Bottle age</th><td><span class="dup" title="Also a Primary group">Dried fruit</span>, earth, meat, mushroom, tobacco, leather, forest floor, <span class="dup" title="Also in Oxidation">caramel</span>, honey, nuts, hazelnut, almonds, ginger, petrol</td></tr>
+<tr><th title="From maturation (oxidation or bottle ageing)" style="cursor:help">Tertiary</th><th>Oxidation</th><td>Walnut, <span class="dup" title="Also in Bottle age">caramel</span>, <span class="dup" title="Also in Oak">coffee</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
 
 </div>
 </main>
@@ -767,10 +839,40 @@ document.querySelectorAll("#notes").forEach(d=>{
   xp.addEventListener("click",e=>{e.preventDefault(); showCats(catBox.hidden);}); let co=false; try{co=localStorage.getItem("vsCatsOpen")==="1"}catch(e){} showCats(co||on.size>0);
   C.forEach(c=>{if(!c){const s=document.createElement("div"); s.className="sep"; catBox.append(s); return;} const l=cb(c[0],on.has(c[0]),i=>{i.checked?on.add(c[0]):on.delete(c[0]); fire();}); ci.push(l.firstChild); catBox.append(l);});
   const clr=document.createElement("button"); clr.type="button"; clr.className="clr"; clr.textContent="Clear"; clr.onclick=()=>{on.clear(); ci.forEach(i=>i.checked=false); fire();}; catBox.append(clr);
-  // Wines: Red (black grape), White (white grape), Style (wines that aren't a grape: Champagne AOC, Sherry, Port…), from the grape colour on the Wine/Grape cell; remembered as vsKinds
-  const K=["Red","White","Style"], kind=r=>{const c=r.cells[1].classList; return c.contains("gb")?"Red":c.contains("gw")?"White":"Style";};
-  let kon=new Set(K); try{const s=JSON.parse(localStorage.getItem("vsKinds")||"null"); if(Array.isArray(s)&&s.length)kon=new Set(s.filter(k=>K.includes(k)))}catch(e){}
-  head("Wines"); K.forEach(k=>box.append(cb(k,kon.has(k),i=>{if(!i.checked&&kon.size===1){i.checked=true;return;} i.checked?kon.add(k):kon.delete(k); try{localStorage.setItem("vsKinds",JSON.stringify([...kon]))}catch(e){} f.dispatchEvent(new Event("input"));})));
+  // Grapes: Black (black grape), White (white grape), Style (wines that aren't a grape: Champagne AOC, Sherry, Port…), from the grape colour on the Wine/Grape cell; remembered as vsKinds
+  const K=["Black","White","Style"], kind=r=>{const c=r.cells[1].classList; return c.contains("gb")?"Black":c.contains("gw")?"White":"Style";};
+  let kon=new Set(K); try{const s=JSON.parse(localStorage.getItem("vsKinds")||"null"); if(Array.isArray(s)&&s.length)kon=new Set(s.map(k=>k==="Red"?"Black":k).filter(k=>K.includes(k)))}catch(e){}
+  const colEls=[box.querySelector("h3"),...gb.map(([i])=>i.parentNode),catBox];
+  head("Grapes"); const wineH=box.lastChild;
+  const kl=K.map(k=>{const l=cb(k,kon.has(k),i=>{if(!i.checked&&kon.size===1){i.checked=true;return;} i.checked?kon.add(k):kon.delete(k); try{localStorage.setItem("vsKinds",JSON.stringify([...kon]))}catch(e){} f.dispatchEvent(new Event("input")); if(sigF)sigF.dispatchEvent(new Event("input")); if(srcF)srcF.dispatchEvent(new Event("input"));}); box.append(l); return l;});
+  // Other tabs: options that don't apply are greyed out. Signatures takes Black / White (it has no Style rows); Columns and categories are Varieties and Styles only.
+  const sig=document.querySelector('.tpanel[data-tab="Signatures"] table'), sigF=sig&&sig.closest(".scroll").previousElementSibling.querySelector("input.filter");
+  const src=document.querySelector('.tpanel[data-tab="Notes by Source"] table'), srcF=src&&src.closest(".scroll").previousElementSibling.querySelector("input.filter");
+  const tabNow=()=>{const p=[...document.querySelectorAll("#notes>.tpanel")].find(p=>!p.hidden); return p?p.dataset.tab:"";};
+  const dis=(el,d)=>{el.classList.toggle("dis",d); el.querySelectorAll("input,button").forEach(x=>x.disabled=d);};
+  const state=()=>{const tb=tabNow(), vs=tb==="Varieties and Styles", sg=tb==="Signatures", ns=tb==="Notes by Source"; colEls.forEach(e=>dis(e,!vs)); dis(wineH,!vs&&!sg&&!ns); kl.forEach((l,j)=>dis(l,!vs&&!ns&&!(sg&&K[j]!=="Style")));};
+  document.querySelectorAll(".ttabs .tab").forEach(b=>b.addEventListener("click",state)); state();
+  if(sig){const rows=[...sig.tBodies[0].rows], count=document.querySelector('.tools .count[data-p="'+[...document.querySelectorAll("#notes>.tpanel")].findIndex(p=>p.contains(sig))+'"]');
+    sigF.addEventListener("input",()=>{const rw=kon.has("Black")||kon.has("White"), lim=rw&&!(kon.has("Black")&&kon.has("White")); // neither on (only Style): show both
+      if(lim)rows.forEach(r=>{if(!r.hidden&&!kon.has(kind(r)))r.hidden=true;});
+      const vis=rows.filter(r=>!r.hidden); vis.forEach((r,k)=>{const p=vis[k-1], n=vis[k+1]; [0,1].forEach(j=>{const w=r.cells[j].textContent; r.cells[j].classList.toggle("rep",!!p&&p.cells[j].textContent===w); r.cells[j].classList.toggle("nb",!!n&&n.cells[j].textContent===w);});}); // redo the merged look after hiding
+      if(count&&(lim||count.textContent))count.textContent=vis.length+" of "+rows.length;});
+    sigF.dispatchEvent(new Event("input"));}
+  // Notes by Source: each note learns which kinds (Black / White / Style) use it, from the Varieties and Styles Flavours lines of the same group
+  // (bracketed items; plurals and case ignored for matching). The Grapes checkboxes then hide notes no ticked kind uses, and rows left empty.
+  if(src){const rows=[...src.tBodies[0].rows], count=document.querySelector('.tools .count[data-p="'+[...document.querySelectorAll("#notes>.tpanel")].findIndex(p=>p.contains(src))+'"]');
+    const one=w=>fold(w).trim().replace(/\s+/g," ").replace(/ies$/,"y").replace(/(?<!s)s$/,""), use=new Map(); // "group|note" → kinds
+    t.querySelectorAll("tbody tr").forEach(r=>{const k=kind(r); lines(r.cells[3]).forEach(l=>{const tx=l.textContent, g=cats(l).map(c=>c==="Tertiary"?"Bottle age":c), m=tx.match(/\(([^)]*)\)/g)||[];
+      m.flatMap(b=>b.slice(1,-1).split(",")).forEach(w=>g.forEach(c=>{const key=c+"|"+one(w); if(!use.has(key))use.set(key,new Set()); use.get(key).add(k);}));});});
+    rows.forEach(r=>{const c=r.cells[2], g=r.cells[1].textContent.trim(); c.innerHTML=c.innerHTML.split(", ").map(p=>'<span class="nt">'+p+'</span>').join('<span class="cm">, </span>');
+      c.querySelectorAll(".nt").forEach(n=>{const ks=use.get(g+"|"+one(n.textContent)); n.dataset.k=ks?[...ks].join(" "):K.join(" ");});}); // a note not found anywhere stays shown
+    srcF.addEventListener("input",()=>{const lim=kon.size<K.length;
+      rows.forEach(r=>{const ns=[...r.cells[2].querySelectorAll(".nt")]; let first=true;
+        ns.forEach(n=>{const on=!lim||n.dataset.k.split(" ").some(k=>kon.has(k)); n.hidden=!on; n.classList.toggle("first",on&&first); const cm=n.previousElementSibling; if(cm)cm.hidden=!on||first; if(on)first=false;});
+        if(first&&!r.hidden)r.hidden=true;});
+      const vis=rows.filter(r=>!r.hidden); vis.forEach((r,k)=>{const p=vis[k-1], n=vis[k+1]; [0,1].forEach(j=>{const w=r.cells[j].textContent; r.cells[j].classList.toggle("rep",!!p&&p.cells[j].textContent===w); r.cells[j].classList.toggle("nb",!!n&&n.cells[j].textContent===w);});});
+      if(count&&(lim||count.textContent))count.textContent=vis.length+" of "+rows.length;});
+    srcF.dispatchEvent(new Event("input"));}
   window.vsCatOn=()=>active()||kon.size<K.length;
   window.vsCat=r=>kon.has(kind(r))&&(!active()||lines(r.cells[3]).some(hit));
   window.vsAfter=rows=>{gb.forEach(([i,b])=>i.checked=b.getAttribute("aria-pressed")==="true"); catBox.classList.toggle("off",t.classList.contains("hide-f"));
