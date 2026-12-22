@@ -567,9 +567,10 @@ document.querySelectorAll('input.filter').forEach(f=>{
 });
 // Filter box: hide rows that don't contain the typed text (ignores case and accents)
 const fold=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const inc=(s,w)=>w.split('|').some(p=>(p=p.trim())&&s.includes(p)); // "a | b" in a filter phrase = a or b
 // Highlight filter matches inside the given elements; clearMarks(root) removes them again
 const clearMarks=root=>{const ps=new Set(); root.querySelectorAll('mark.hl').forEach(m=>{ps.add(m.parentNode); m.replaceWith(m.textContent)}); ps.forEach(p=>p.normalize())};
-const highlight=(roots,terms)=>roots.forEach(root=>{
+const highlight=(roots,terms)=>(terms=terms.flatMap(t=>t.split('|')).map(t=>t.trim()).filter(Boolean),roots).forEach(root=>{
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
   nodes.forEach(n=>{
     // Folded text with a map back to positions in the original (accents can change length)
@@ -598,9 +599,9 @@ document.querySelectorAll('input.filter').forEach(f=>{
     // Each comma-separated phrase must appear within a single cell ("pinot g" matches Pinot Gris, not Pinot Noir + Germany)
     const terms=fold(f.value).split(',').map(w=>w.trim().replace(/\s+/g,' ')).filter(Boolean); let shown=0;
     for(const r of tb.rows){
-      const ok=terms.every(w=>[...r.cells].some(c=>text(c).includes(w))); r.hidden=!ok; if(ok)shown++;
+      const ok=terms.every(w=>[...r.cells].some(c=>inc(text(c),w))); r.hidden=!ok; if(ok)shown++;
       // Multi-line cells show only the lines containing a phrase (all lines if none do), e.g. "fleurie" → the Burgundy – Beaujolais line
-      for(const c of r.cells){const ls=lines.get(c); if(!ls)continue; const hit=ls.map(l=>terms.some(w=>norm(l.textContent).includes(w))); const any=hit.some(Boolean); ls.forEach((l,i)=>l.hidden=any&&!hit[i])}
+      for(const c of r.cells){const ls=lines.get(c); if(!ls)continue; const hit=ls.map(l=>terms.some(w=>inc(norm(l.textContent),w))); const any=hit.some(Boolean); ls.forEach((l,i)=>l.hidden=any&&!hit[i])}
     }
     if(terms.length)highlight([...tb.rows].filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
     count.textContent=terms.length?`${shown} of ${tb.rows.length}`:'';
@@ -647,7 +648,7 @@ document.querySelectorAll("table.pairs").forEach(t=>{
       const vis=p.rs.filter(r=>!type||r.cells[r.cells.length-3].textContent===type);
       p.rs.forEach(r=>r.classList.toggle("tx",!vis.includes(r)));
       vis[0].prepend(p.g); vis[0].prepend(p.c); p.g.rowSpan=p.c.rowSpan=vis.length;
-      const cells=vis.flatMap(r=>[...r.cells]); const ok=(!q.chs||q.chs.has(p.c.textContent.trim()))&&terms.every(w=>cells.some(c=>norm(c.textContent).includes(w)));
+      const cells=vis.flatMap(r=>[...r.cells]); const ok=(!q.chs||q.chs.has(p.c.textContent.trim()))&&terms.every(w=>cells.some(c=>inc(norm(c.textContent),w)));
       p.rs.forEach(r=>r.hidden=!ok); if(ok)shown++;
     });
     if(terms.length)highlight(rows.filter(r=>!r.hidden&&!r.classList.contains("tx")).flatMap(r=>[...r.cells]),terms);
@@ -666,7 +667,7 @@ document.querySelectorAll("table.groups").forEach(t=>{
   f.addEventListener("input",()=>{
     clearMarks(tb);
     const terms=fold(f.value).split(",").map(w=>w.trim().replace(/s+/g," ")).filter(Boolean); let shown=0;
-    groups.forEach(g=>{const cells=g.flatMap(r=>[...r.cells]); const ok=terms.every(w=>cells.some(c=>norm(c.textContent).includes(w))); g.forEach(r=>r.hidden=!ok); if(ok)shown++;});
+    groups.forEach(g=>{const cells=g.flatMap(r=>[...r.cells]); const ok=terms.every(w=>cells.some(c=>inc(norm(c.textContent),w))); g.forEach(r=>r.hidden=!ok); if(ok)shown++;});
     if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);
     count.textContent=terms.length?shown+" of "+groups.length:"";
   });
@@ -676,7 +677,7 @@ document.querySelectorAll("table.groups").forEach(t=>{
 // Chapter filter for tables with a Ch column: "c20" or "c20,21" in the filter box keeps only those chapters; returns the chapters (or null) and the rest of the text.
 const chq=s=>{let chs=null; const it="(?:\\d+(?:\\s*[-–]\\s*\\d*)?|[-–]\\s*\\d+)"; const text=s.replace(new RegExp("(^|[\\s,])c("+it+"(?:\\s*,\\s*"+it+")*)(?=$|[\\s,!])","i"),(m,p,d)=>{chs=new Set(); d.split(",").forEach(x=>{const r=/[-–]/.test(x), [u,w=""]=x.split(/[-–]/).map(y=>y.trim()), a=u?+u:1, b=r?(w?+w:25):a; for(let i=Math.min(a,b);i<=Math.max(a,b);i++)chs.add(String(i));}); return p;}); return {chs,text};}; // c20, c20,21, c18-20, c4- (4 on), c-9 (up to 9)
 const trimMark=(rows,terms)=>{const norm=x=>fold(x).replace(/\s+/g," "); clearMarks(rows[0]?rows[0].parentNode:document);
-  rows.forEach(r=>[...r.cells].forEach(c=>{const ls=[...c.querySelectorAll(":scope>.ln")]; if(!ls.length)return; const hit=ls.map(l=>terms.some(w=>norm(l.textContent).includes(w))), any=terms.length&&hit.some(Boolean); ls.forEach((l,i)=>l.hidden=!!any&&!hit[i]);}));
+  rows.forEach(r=>[...r.cells].forEach(c=>{const ls=[...c.querySelectorAll(":scope>.ln")]; if(!ls.length)return; const hit=ls.map(l=>terms.some(w=>inc(norm(l.textContent),w))), any=terms.length&&hit.some(Boolean); ls.forEach((l,i)=>l.hidden=!!any&&!hit[i]);}));
   if(terms.length)highlight(rows.filter(r=>!r.hidden).flatMap(r=>[...r.cells]),terms);};
 </script>
 <script>
@@ -700,7 +701,7 @@ document.querySelectorAll("table.vs").forEach(t=>{
       if(gen&&!dash(2)){r.hidden=true;return;}
       if(q.chs&&!q.chs.has(r.cells[0].textContent.trim())){r.hidden=true;return;}
       if(window.vsCat&&!vsCat(r)){r.hidden=true;return;} // drawer: Flavours categories
-      const ok=terms.every(w=>shownCols.some(j=>norm(r.cells[j].textContent).includes(w))); r.hidden=!ok; if(ok)n++;
+      const ok=terms.every(w=>shownCols.some(j=>inc(norm(r.cells[j].textContent),w))); r.hidden=!ok; if(ok)n++;
     });
     if(gen||q.chs)trimMark(rows,terms); // the shared filter saw "!" / "c20" as text: redo its line trimming and highlighting without them
     if(window.vsAfter)vsAfter(rows); // drawer: hide Flavours lines outside the ticked categories, sync its checkboxes
@@ -720,7 +721,7 @@ document.querySelectorAll("table.merge1:not(.vs)").forEach(t=>{
   const norm=x=>fold(x).replace(/\s+/g," ");
   f.addEventListener("input",()=>{const q=chq(f.value); if(!q.chs)return; // no chapter term: the shared filter's result stands
     const terms=fold(q.text).split(",").map(w=>w.trim().replace(/\s+/g," ")).filter(Boolean); let n=0;
-    rows.forEach(r=>{const ok=q.chs.has(r.cells[0].textContent.trim())&&terms.every(w=>[...r.cells].some(c=>norm(c.textContent).includes(w))); r.hidden=!ok; if(ok)n++;});
+    rows.forEach(r=>{const ok=q.chs.has(r.cells[0].textContent.trim())&&terms.every(w=>[...r.cells].some(c=>inc(norm(c.textContent),w))); r.hidden=!ok; if(ok)n++;});
     trimMark(rows,terms); count.textContent=n+" of "+rows.length;});
 });
 </script>
