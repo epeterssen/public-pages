@@ -715,7 +715,7 @@ openHash(); addEventListener("hashchange",openHash);
   // Row 2: tabs slider, filter box (with × on touch screens), Widen icon
   const bar=document.getElementById("gtools");
   const tabBox=document.createElement("div"); tabBox.className="cchips ttabs"; tabBox.setAttribute("role","tablist"); tabBox.setAttribute("aria-label","Tables");
-  const f=document.createElement("input"); f.type="search"; f.className="filter"; f.placeholder="Filter…"; f.setAttribute("aria-label","Filter every table on this page");
+  const f=document.createElement("input"); f.type="search"; f.className="filter"; f.placeholder="Filter…"; f.setAttribute("aria-label","Filter every table on this page"); f.title="Commas: every phrase must match (france, chardonnay)\na | b: either one (rioja | barolo)";
   const fw=document.createElement("span"), fx=document.createElement("button"); fw.className="fwrap"; fx.type="button"; fx.className="fclear"; fx.setAttribute("aria-label","Clear filter"); fx.textContent="×";
   fw.append(f,fx); fx.onclick=()=>{f.value=""; f.dispatchEvent(new Event("input")); f.focus()};
   const wb=document.createElement("button"); wb.type="button"; wb.className="widen wicon"; wb.textContent="⇔";

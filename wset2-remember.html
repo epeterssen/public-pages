@@ -73,6 +73,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
 .end{text-align:center;gap:10px;align-items:center}
 .xnote{color:var(--muted);font-size:.9rem;margin:0}
+.xnote hr{border:0;border-top:1px solid var(--line);margin:6px 0}
 .status{font-size:.8rem;color:var(--muted);margin:4px 0 0}
 .status:empty{display:none}
 .chip.miss{border-color:var(--star);color:var(--star)}
@@ -100,6 +101,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 <script src="select-data.js"></script>
 <script src="temps-data.js"></script>
 <script src="fine-vintage-data.js"></script>
+<script src="select-material-data.js"></script>
 </head>
 <body>
 
@@ -117,7 +119,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 </div>
 
 <script>
-// Remember: every question starred (☆ → ★) on Book Review, By Variety, By Region, Temperatures and Percentages, Fine Vintage
+// Remember: every question starred (☆ → ★) on Book Review, Select, By Variety, By Region, Temperatures and Percentages, Fine Vintage
 // and the old Chapter Review page, in one deck. No filters. Unstarring here removes the question from every store that holds it
 // (so it leaves the other tests' ★ too); starring it again puts it back in the store it came from.
 // Chapter-style questions are arrays [ch, q, …]; By Variety / By Region questions are objects {q, a, n, f, x}.
@@ -125,7 +127,7 @@ const $=id=>document.getElementById(id);
 const isCh=q=>Array.isArray(q);
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
 // Kind of each question (for its tag, question text and note)
-const KIND=new Map(); Q.forEach(q=>KIND.set(q,"ch")); TQ.forEach(q=>KIND.set(q,"tp")); FVQ.forEach(q=>KIND.set(q,"fv")); QR.forEach(q=>KIND.set(q,"rg")); QV.forEach(q=>KIND.set(q,"vr"));
+const KIND=new Map(); Q.forEach(q=>KIND.set(q,"ch")); TQ.forEach(q=>KIND.set(q,"tp")); FVQ.forEach(q=>KIND.set(q,"fv")); QR.forEach(q=>KIND.set(q,"rg")); QV.forEach(q=>KIND.set(q,"vr")); [...RB,...CS].forEach(q=>KIND.set(q,"sm"));
 // Each store: localStorage key / db collection, and its key → question map (keys as each test makes them)
 const idx=(list,kf)=>{const m={}; list.forEach(q=>m[kf(q)]=q); return m};
 const chK=q=>"q"+hash(q[1]);
@@ -135,6 +137,7 @@ const STORES=[
   {name:"By Region", local:"wset2-select-region-starred", coll:"wset2-select-region-starred", map:idx(QR,q=>"q"+hash("region|"+q.q)), doc:q=>({q:q.q,answer:q.a.join(" / ")})},
   {name:"Temperatures", local:"wset2-temps-starred", coll:"starred", map:idx(TQ,chK), doc:q=>({ch:q[0],q:q[1],answer:q[2]})},
   {name:"Fine Vintage", local:"wset2-fv-starred", coll:"starred", map:idx(FVQ,chK), doc:q=>({ch:q[0],q:q[1],answer:q[2]})},
+  {name:"Select", local:"wset2-selectmat-starred", coll:"wset2-selectmat-starred", map:idx([...RB,...CS],q=>"s"+hash("selmat|"+q.q)), doc:q=>({q:q.q,answer:q.a.join(" / ")})},
   {name:"Chapter Review", local:"wset2-starred", coll:"starred", map:idx(Q,chK), doc:q=>({ch:q[0],q:q[1]})},
 ];
 // stars[i] = {key: doc} for store i; in the artifact db the three "starred" stores read the same collection
@@ -193,6 +196,7 @@ function parts(list){
   return out;
 }
 function build(q){
+  if(q.o) return q.o.map(t=>({t,ok:q.a.includes(t)})); // Select test: fixed options
   if(!isCh(q)){const ok=q.p, w=[];
     for(const x of [...shuffle(q.n),...shuffle(q.f)]){if(ok.length+w.length>=4)break; if(!w.includes(x)&&!q.a.includes(x))w.push(x)}
     return shuffle([...ok.map(t=>({t,ok:true})),...w.map(t=>({t,ok:false}))]);}
@@ -217,9 +221,9 @@ function show(){
   card.className="card";
   card.innerHTML=`<div class="top"><div class="tag"></div><button class="star" id="star" aria-pressed="false" aria-label="Remember">☆</button></div><p class="q"></p><p class="hint">Select all that apply.</p><div class="opts"></div><div class="foot"><span class="verdict" aria-live="polite"></span><button class="btn" id="next" disabled>Submit</button></div><p class="xnote" hidden></p>`;
   const tg=card.querySelector(".tag");
-  tg.textContent={ch:()=>`Chapter ${q[0]} · ${CH[q[0]]}`, tp:()=>"Temperatures · "+TCH[q[0]], fv:()=>`Fine Vintage · Chapter ${q[0]} · ${FVCH[q[0]]}`, rg:()=>"By Region", vr:()=>"By Variety"}[kind]();
+  tg.textContent={ch:()=>`Chapter ${q[0]} · ${CH[q[0]]}`, tp:()=>"Temperatures · "+TCH[q[0]], fv:()=>`Fine Vintage · Chapter ${q[0]} · ${FVCH[q[0]]}`, rg:()=>"By Region", vr:()=>"By Variety", sm:()=>`Select · Chapter ${q.c} · ${CH[q.c]}`}[kind]();
   tg.title=tg.textContent;
-  card.querySelector(".q").textContent=isCh(q)?q[1]:kind==="vr"?`Which regions use ${q.q}?`:`Which grapes are used in ${q.q}?`;
+  card.querySelector(".q").textContent=isCh(q)?q[1]:kind==="sm"?q.q:kind==="vr"?`Which regions use ${q.q}?`:`Which grapes are used in ${q.q}?`;
   $("star").onclick=()=>toggleStar(q); refreshStar();
   const box=card.querySelector(".opts"), nx=$("next");
   const sync=()=>{nx.disabled=![...box.children].some(b=>b.getAttribute("aria-pressed")==="true")};
@@ -245,7 +249,8 @@ function submit(opts,box,q){
   const v=$("card").querySelector(".verdict");
   v.textContent=ok?"Correct":"Incorrect"; v.className="verdict "+(ok?"g":"b");
   if(isCh(q)&&KIND.get(q.src||q)==="ch"&&XN[q[1]]){const x=$("card").querySelector(".xnote"); x.textContent=XN[q[1]]; x.hidden=false}
-  if(!isCh(q)){const x=$("card").querySelector(".xnote"); x.textContent=q.x; if(q.c) x.append(document.createElement("br"),`Country: ${q.c}${q.m?` – ${q.m}`:""}.`); x.hidden=false}
+  if(!isCh(q)&&q.o){const x=$("card").querySelector(".xnote"); x.replaceChildren(...q.x.flatMap((l,k)=>k?[document.createElement("br"),l]:[l]),...(q.r?[document.createElement("hr"),q.r]:[])); x.hidden=false}
+  else if(!isCh(q)){const x=$("card").querySelector(".xnote"); x.textContent=q.x; if(q.c) x.append(document.createElement("br"),`Country: ${q.c}${q.m?` – ${q.m}`:""}.`); x.hidden=false}
   const nx=$("next"); nx.textContent=i===deck.length-1?"See results":"Next";
   nx.onclick=()=>{i++;show()}; nx.focus({preventScroll:true});
   stats();

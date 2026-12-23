@@ -129,10 +129,16 @@ body.open .scrim{opacity:1;pointer-events:auto}
     <span class="sub">Choose varieties.</span>
   </a>
   </div>
+  <div class="pair">
   <a class="link" href="wset2-book-review.html">
     <b>Book Review</b>
-    <span class="sub">Chapters and regions combined.</span>
+    <span class="sub">All material.</span>
   </a>
+  <a class="link" href="wset2-select-material.html">
+    <b>Select</b>
+    <span class="sub">Selected material.</span>
+  </a>
+  </div>
   <a class="link" href="wset2-remember.html">
     <b>☆ Remember<span class="starn" id="starn" hidden></span></b>
     <span class="sub">Your starred questions from every test.</span>
@@ -169,7 +175,7 @@ if(saved==='1'&&matchMedia('(min-width:1000px)').matches)setOpen(true);
 // (same stores and keys; a question starred on two tests counts once; stars of questions no longer in the data are ignored).
 // The question data is loaded after the page; nothing shows if it fails or nothing is starred. Refreshed when coming back to the page.
 (()=>{
-  const files=["chapter-review-data.js","select-data.js","temps-data.js","fine-vintage-data.js"];
+  const files=["chapter-review-data.js","select-data.js","temps-data.js","fine-vintage-data.js","select-material-data.js"];
   const load=i=>i<files.length?new Promise((ok,no)=>{const t=document.createElement("script");t.src=files[i];t.onload=ok;t.onerror=no;document.body.append(t)}).then(()=>load(i+1)):Promise.resolve();
   let STORES=null;
   const count=()=>{if(!STORES)return; const seen=new Set();
@@ -179,7 +185,8 @@ if(saved==='1'&&matchMedia('(min-width:1000px)').matches)setOpen(true);
     const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
     const idx=(list,kf)=>{const m={}; list.forEach(q=>m[kf(q)]=q); return m}, chK=q=>"q"+hash(q[1]);
     STORES=[["wset2-review-starred",{...idx(Q,chK),...idx(QR,q=>"r"+hash("region|"+q.q))}],["wset2-select-variety-starred",idx(QV,q=>"q"+hash("variety|"+q.q))],
-      ["wset2-select-region-starred",idx(QR,q=>"q"+hash("region|"+q.q))],["wset2-temps-starred",idx(TQ,chK)],["wset2-fv-starred",idx(FVQ,chK)],["wset2-starred",idx(Q,chK)]];
+      ["wset2-select-region-starred",idx(QR,q=>"q"+hash("region|"+q.q))],["wset2-temps-starred",idx(TQ,chK)],["wset2-fv-starred",idx(FVQ,chK)],["wset2-starred",idx(Q,chK)],
+      ["wset2-selectmat-starred",idx([...RB,...CS],q=>"s"+hash("selmat|"+q.q))]];
     count();
   }).catch(()=>{});
   addEventListener("pageshow",count);
