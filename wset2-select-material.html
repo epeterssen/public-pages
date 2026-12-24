@@ -120,14 +120,14 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 // Question sets: one chip each under the score bar; on = its questions are in the deck. Remembered per browser.
 // Stars (☆ → ★): this browser only, key "s"+hash of the question text; read by Remember and the home page ★ count.
 const STAR="wset2-selectmat-starred", hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
-const key=q=>"s"+hash("selmat|"+q.q), ALLQ=[...RB,...CS];
+const key=q=>"s"+hash("selmat|"+(q.id||q.q)), ALLQ=SMALL;
 let stars={}; try{stars=JSON.parse(localStorage.getItem(STAR)||"{}")}catch(e){}
 let starMode=false;
 const starDeck=()=>ALLQ.filter(q=>stars[key(q)]);
 function refreshStar(){const s=$("star"); if(!s||!deck[i]) return; const on=!!stars[key(deck[i])]; s.setAttribute("aria-pressed",String(on)); s.textContent=on?"★":"☆"; s.title=on?"Remove from Remember":"Remember this question"}
 function toggleStar(q){const k=key(q); if(stars[k]) delete stars[k]; else stars[k]={q:q.q,answer:q.a.join(" / "),starredAt:new Date().toISOString()};
   try{localStorage.setItem(STAR,JSON.stringify(stars))}catch(e){} refreshStar(); chips()}
-const SETS=[{k:"rb",name:"Red | Black",q:RB},{k:"cs",name:"Cit | Grn | Stn | Trop",q:CS}], PREF="wset2-selectmat-sets";
+const SETS=[{k:"rb",name:"Red | Black",q:RB},{k:"cs",name:"Cit | Grn | Stn | Trop",q:CS},{k:"nt",name:"Other notes",q:NT}], PREF="wset2-selectmat-sets";
 let on=new Set(SETS.map(s=>s.k)); try{const v=JSON.parse(localStorage.getItem(PREF)); if(Array.isArray(v)) on=new Set(v)}catch(e){}
 function chips(){const box=$("sets"); box.replaceChildren(...SETS.map(s=>{const b=document.createElement("button"); b.className="chip"; b.textContent=s.name; b.setAttribute("aria-pressed",!starMode&&on.has(s.k)); b.onclick=()=>{if(starMode){starMode=false;on=new Set([s.k])} else on.has(s.k)?on.delete(s.k):on.add(s.k); try{localStorage.setItem(PREF,JSON.stringify([...on]))}catch(e){} chips(); start()}; return b}));
   const n=starDeck().length, b=document.createElement("button"); b.className="chip miss"; b.textContent="★ ("+n+")"; b.title="Questions you starred";
@@ -142,13 +142,13 @@ function start(list){deck=book(list||(starMode?starDeck():SETS.filter(s=>on.has(
 function show(){
   stats(); if(!deck.length){$("card").className="card end"; $("card").innerHTML=`${starMode?'<div class="tag">Nothing starred</div><p class="sub">Tap ☆ on any question to remember it.</p>':'<div class="tag">Nothing selected</div><p class="sub">Turn on a question set below.</p>'}`; return}
   if(i>=deck.length) return end();
-  const q=deck[i], card=$("card"); card.className="card";
+  const q=deck[i], card=$("card"); deal4(q); card.className="card";
   card.innerHTML=`<div class="top"><div class="tag"></div><button class="star" id="star" aria-pressed="false" aria-label="Remember">☆</button></div><p class="q"></p>${q.multi?'<p class="hint">Select all that apply.</p>':""}<div class="opts"></div><div class="foot"><span class="verdict" aria-live="polite"></span><button class="btn" id="next" ${q.multi?"":"hidden"}>Submit</button></div><p class="xnote" hidden></p>`;
   card.querySelector(".tag").textContent=`Chapter ${q.c} · ${CH[q.c]}`;
   card.querySelector(".q").textContent=q.q;
   $("star").onclick=()=>toggleStar(q); refreshStar();
   const box=card.querySelector(".opts");
-  q.o.forEach((o,n)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="k">${"ABCD"[n]}</span><span></span><span class="tick"></span>`;b.children[1].textContent=o;
+  q.o.forEach((o,n)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="k">${"ABCDEFGHIJKL"[n]}</span><span></span><span class="tick"></span>`;b.children[1].textContent=o;
     if(q.multi){b.setAttribute("aria-pressed","false");b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")} else b.onclick=()=>pick([n],box,q);
     box.appendChild(b)});
   if(q.multi) $("next").onclick=()=>pick([...box.children].flatMap((b,k)=>b.getAttribute("aria-pressed")==="true"?[k]:[]),box,q);

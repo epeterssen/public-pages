@@ -127,7 +127,7 @@ const $=id=>document.getElementById(id);
 const isCh=q=>Array.isArray(q);
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
 // Kind of each question (for its tag, question text and note)
-const KIND=new Map(); Q.forEach(q=>KIND.set(q,"ch")); TQ.forEach(q=>KIND.set(q,"tp")); FVQ.forEach(q=>KIND.set(q,"fv")); QR.forEach(q=>KIND.set(q,"rg")); QV.forEach(q=>KIND.set(q,"vr")); [...RB,...CS].forEach(q=>KIND.set(q,"sm"));
+const KIND=new Map(); Q.forEach(q=>KIND.set(q,"ch")); TQ.forEach(q=>KIND.set(q,"tp")); FVQ.forEach(q=>KIND.set(q,"fv")); QR.forEach(q=>KIND.set(q,"rg")); QV.forEach(q=>KIND.set(q,"vr")); SMALL.forEach(q=>KIND.set(q,"sm"));
 // Each store: localStorage key / db collection, and its key → question map (keys as each test makes them)
 const idx=(list,kf)=>{const m={}; list.forEach(q=>m[kf(q)]=q); return m};
 const chK=q=>"q"+hash(q[1]);
@@ -137,7 +137,7 @@ const STORES=[
   {name:"By Region", local:"wset2-select-region-starred", coll:"wset2-select-region-starred", map:idx(QR,q=>"q"+hash("region|"+q.q)), doc:q=>({q:q.q,answer:q.a.join(" / ")})},
   {name:"Temperatures", local:"wset2-temps-starred", coll:"starred", map:idx(TQ,chK), doc:q=>({ch:q[0],q:q[1],answer:q[2]})},
   {name:"Fine Vintage", local:"wset2-fv-starred", coll:"starred", map:idx(FVQ,chK), doc:q=>({ch:q[0],q:q[1],answer:q[2]})},
-  {name:"Select", local:"wset2-selectmat-starred", coll:"wset2-selectmat-starred", map:idx([...RB,...CS],q=>"s"+hash("selmat|"+q.q)), doc:q=>({q:q.q,answer:q.a.join(" / ")})},
+  {name:"Select", local:"wset2-selectmat-starred", coll:"wset2-selectmat-starred", map:idx(SMALL,q=>"s"+hash("selmat|"+(q.id||q.q))), doc:q=>({q:q.q,answer:q.a.join(" / ")})},
   {name:"Chapter Review", local:"wset2-starred", coll:"starred", map:idx(Q,chK), doc:q=>({ch:q[0],q:q[1]})},
 ];
 // stars[i] = {key: doc} for store i; in the artifact db the three "starred" stores read the same collection
@@ -217,7 +217,7 @@ function show(){
   const card=$("card");
   if(!deck.length){card.className="card end";card.innerHTML=`<div class="tag">Nothing remembered</div><p class="sub">Tap ☆ on any test question to remember it.</p>`;return}
   if(i>=deck.length) return end();
-  const q=deck[i], src=q.src||q, kind=KIND.get(src), opts=build(q);
+  const q=deck[i], src=q.src||q, kind=KIND.get(src); if(typeof deal4==="function") deal4(q); const opts=build(q);
   card.className="card";
   card.innerHTML=`<div class="top"><div class="tag"></div><button class="star" id="star" aria-pressed="false" aria-label="Remember">☆</button></div><p class="q"></p><p class="hint">Select all that apply.</p><div class="opts"></div><div class="foot"><span class="verdict" aria-live="polite"></span><button class="btn" id="next" disabled>Submit</button></div><p class="xnote" hidden></p>`;
   const tg=card.querySelector(".tag");
@@ -229,7 +229,7 @@ function show(){
   const sync=()=>{nx.disabled=![...box.children].some(b=>b.getAttribute("aria-pressed")==="true")};
   opts.forEach((o,n)=>{
     const b=document.createElement("button"); b.className="opt"; b.id="opt-"+n; b.setAttribute("aria-pressed","false");
-    b.innerHTML=`<span class="k">${"ABCD"[n]}</span><span></span><span class="tick"></span>`; b.children[1].textContent=o.t;
+    b.innerHTML=`<span class="k">${"ABCDEFGHIJKL"[n]}</span><span></span><span class="tick"></span>`; b.children[1].textContent=o.t;
     b.onclick=()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true")); sync()};
     box.appendChild(b);
   });

@@ -186,7 +186,7 @@ if(saved==='1'&&matchMedia('(min-width:1000px)').matches)setOpen(true);
     const idx=(list,kf)=>{const m={}; list.forEach(q=>m[kf(q)]=q); return m}, chK=q=>"q"+hash(q[1]);
     STORES=[["wset2-review-starred",{...idx(Q,chK),...idx(QR,q=>"r"+hash("region|"+q.q))}],["wset2-select-variety-starred",idx(QV,q=>"q"+hash("variety|"+q.q))],
       ["wset2-select-region-starred",idx(QR,q=>"q"+hash("region|"+q.q))],["wset2-temps-starred",idx(TQ,chK)],["wset2-fv-starred",idx(FVQ,chK)],["wset2-starred",idx(Q,chK)],
-      ["wset2-selectmat-starred",idx([...RB,...CS],q=>"s"+hash("selmat|"+q.q))]];
+      ["wset2-selectmat-starred",idx(SMALL,q=>"s"+hash("selmat|"+(q.id||q.q)))]];
     count();
   }).catch(()=>{});
   addEventListener("pageshow",count);

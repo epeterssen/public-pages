@@ -53,3 +53,42 @@ const VX=n=>{const v=(typeof QV!=="undefined"?QV:[]).find(q=>q.q===({"Grenache":
 // Every question as {c, tag, q, o:options, a:[right], multi, x:note lines, r:regions line (shown under a rule)}.
 const RB=SQ.map(q=>({c:q[0],tag:"Black grapes",q:`${q[1]}?`,o:OPTS,a:q[2]==="Both"?["Red fruit","Black fruit"]:[q[2]],multi:1,x:q[3],r:VX(q[1])}));
 const CS=WQ.map(q=>({c:q[0],tag:"White grapes",q:`${q[1]}?`,o:["Citrus fruit","Green fruit","Stone fruit","Tropical fruit"],a:q[2],multi:1,x:q[3],r:VX(q[1])}));
+// Other notes (every grape in Signatures): [chapter, grape, [right groups], note lines]; everything but red/black/citrus/green/stone/tropical fruit,
+// structure and process lines. A grape with none has the answer None. Multi-answer.
+const NOPTS=["Dried fruit","Floral","Herbaceous","Herbal","Spice","MLC","Lees","Oak","Bottle age / Tertiary","Other","None"];
+const NQ=[[6,"Pinot Noir",["None"],[]],
+[7,"Zinfandel/Primitivo",["Dried fruit"],["Dried fruit (raisin, prune)","Warmer: Dried fruit (raisin, prune)"]],
+[8,"Riesling",["Floral","Dried fruit","Bottle age / Tertiary"],["Bottle age (honey, petrol)","Cooler: Floral (blossom)","Warmer: Dried fruit (dried apricot)"]],
+[9,"Chenin Blanc",["None"],[]],
+[9,"Sémillon/Semillon",["Herbaceous","Bottle age / Tertiary"],["Herbaceous (grass)","Bottle age (honey, nuts)"]],
+[9,"Furmint",["Bottle age / Tertiary"],["Tertiary (dried fruit, caramel, nuts)"]],
+[10,"Chardonnay",["MLC","Lees","Oak","Other"],["MLC (butter, cream)","Lees (bread, biscuit)","Oak (smoke, vanilla, coconut)","Cooler: Other (wet stones)"]],
+[11,"Sauvignon Blanc",["Herbaceous","Other"],["Herbaceous (pronounced, grass, capsicum, asparagus)","Cooler: Other (wet stones)"]],
+[12,"Pinot Grigio/Gris",["None"],[]],
+[13,"Gewurztraminer",["Floral"],["Floral (pronounced, rose)"]],
+[13,"Viognier",["Floral"],["Floral (pronounced, blossom)"]],
+[13,"Albariño",["None"],[]],
+[14,"Merlot",["Herbaceous","Bottle age / Tertiary"],["Bottle age (dried fruit, tobacco)","Cooler: Herbaceous (capsicum)"]],
+[15,"Cabernet Sauvignon",["Herbaceous","Herbal"],["Herbaceous (capsicum)","Herbal (mint)"]],
+[16,"Syrah/Shiraz",["Herbal","Spice","Bottle age / Tertiary"],["Spice (black pepper)","Bottle age (dried fruit, earth, meat, leather)","Cooler: Herbal","Cooler: Spice (black pepper)","Warmer: Spice (liquorice)"]],
+[17,"Gamay",["Other"],["Other (candy)"]],
+[18,"Grenache",["Spice"],["Spice (white pepper, liquorice)"]],
+[19,"Tempranillo",["Oak"],["New oak (vanilla, smoke, cedar)"]],
+[20,"Carmenère",["Herbaceous","Oak"],["Oak (coffee, chocolate)","Cooler: Herbaceous (capsicum, tomato leaf)"]],
+[20,"Malbec",["Oak"],["New oak (clove, vanilla)"]],
+[20,"Pinotage",["Oak"],["Oak (coffee, chocolate, smoke)"]],
+[21,"Cortese",["Floral"],["Floral (blossom)"]],
+[21,"Garganega",["None"],[]],
+[21,"Verdicchio",["Herbal"],["Herbal (fennel)"]],
+[21,"Fiano",["None"],[]],
+[22,"Nebbiolo",["Herbal","Floral","Bottle age / Tertiary"],["Herbal (dried herbs)","Floral (rose, violet)","Tertiary (mushroom, tobacco, leather)"]],
+[22,"Barbera",["Spice"],["Spice (black pepper)"]],
+[22,"Corvina",["None"],[]],
+[23,"Sangiovese",["Herbal"],["Herbal (dried herbs)"]],
+[23,"Montepulciano",["None"],[]]];
+const NT=NQ.map(q=>({c:q[0],tag:"Other notes",q:`${q[1]}?`,id:"notes|"+q[1]+"?",o:NOPTS,pool:1,a:q[2],multi:1,x:q[3].length?q[3]:["None beyond fruit."],r:VX(q[1])}));
+// Every Select question; star key "s"+hash("selmat|"+(q.id||q.q)) (id keeps the same grape in two sets apart).
+const SMALL=[...RB,...CS,...NT];
+// Other notes: 4 options per showing: the right groups, None (if room; left off about 1 in 3), random wrong groups; in NOPTS order. Called by Select and Remember before each card.
+const deal4=q=>{if(!q.pool) return; const w=NOPTS.filter(o=>!q.a.includes(o)&&o!=="None").sort(()=>Math.random()-.5), pick=[...q.a];
+  if(!pick.includes("None")&&pick.length<4&&Math.random()<.65) pick.push("None"); pick.push(...w.slice(0,4-pick.length)); q.o=NOPTS.filter(o=>pick.includes(o))};
