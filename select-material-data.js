@@ -49,7 +49,7 @@ const WQ=[[8,"Riesling",["Citrus fruit","Green fruit","Stone fruit","Tropical fr
 ["Stone fruit (peach)","Tropical fruit (melon, mango)"]]];
 const OPTS=["Red fruit","Black fruit","Neither"];
 // Regions line for the note: the By Variety note for the grape (QV in select-data.js, which must load first).
-const VX=n=>{const v=(typeof QV!=="undefined"?QV:[]).find(q=>q.q===({"Grenache":"Grenache/Garnacha","Pinot Grigio/Gris":"Pinot Gris/Pinot Grigio"}[n]||n)); return v?v.x:""};
+const VX=n=>{const v=(typeof QV!=="undefined"?QV:[]).find(q=>q.q===({"Grenache":"Grenache/Garnacha","Pinot Grigio/Gris":"Pinot Gris/Pinot Grigio"}[n]||n)); if(!v)return ""; const M={}; (typeof QR!=="undefined"?QR:[]).forEach(r=>{if(r.m)M[r.q]=r.m.split(" – ")[0]}); const i=v.x.indexOf(": "); return v.x.slice(0,i+2)+v.x.slice(i+2).replace(/.$/,"").split(", ").map(n=>M[n]?n+" ("+M[n]+")":n).join(", ")+"."};
 // Every question as {c, tag, q, o:options, a:[right], multi, x:note lines, r:regions line (shown under a rule)}.
 const RB=SQ.map(q=>({c:q[0],tag:"Black grapes",q:`${q[1]}?`,o:OPTS,a:q[2]==="Both"?["Red fruit","Black fruit"]:[q[2]],multi:1,x:q[3],r:VX(q[1])}));
 const CS=WQ.map(q=>({c:q[0],tag:"White grapes",q:`${q[1]}?`,o:["Citrus fruit","Green fruit","Stone fruit","Tropical fruit"],a:q[2],multi:1,x:q[3],r:VX(q[1])}));
