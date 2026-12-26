@@ -91,11 +91,14 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .chip.sw{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .tip{position:absolute;z-index:10;padding:4px 8px;border-radius:6px;background:var(--fg);color:var(--bg);font-size:.75rem;white-space:nowrap;pointer-events:none}
 .chip.sw[data-k="all"] .trk{background:var(--accent)}
+.chip.sw.two .trk{width:32px}.chip.sw.two[aria-pressed="true"]{color:var(--accent)}.chip.sw.two[aria-pressed="true"] .trk{background:var(--accent)}.chip.sw.two[aria-pressed="true"] .trk::after{left:16px}   /* Notes switch: on = note shown before answering */
 .chip.sw[data-k="s"] .trk::after{left:2px}.chip.sw[data-k="f"] .trk::after{left:12px}.chip.sw[data-k="o"] .trk::after{left:21px}.chip.sw[data-k="all"] .trk::after{left:30px}
 .chip.sw:not([data-k="all"]) .trk{background:var(--muted)}
 @media (prefers-reduced-motion: reduce){.fill{transition:none}.chip.sw .trk,.chip.sw .trk::after{transition:none}}
-.chiprow{margin-top:0;align-items:flex-start}
-#restart{margin-left:auto;flex:none}
+.chiprow{margin-top:0;align-items:flex-start;flex-wrap:wrap;row-gap:6px}   /* set chips first; the 1 | 2 | 3, Random, Notes, Restart group drops to its own line when it doesn’t fit */
+.ctl{flex:1 0 100%;display:flex;justify-content:flex-end;align-items:center;gap:4px}   /* 1 | 2 | 3, Random, Notes: own line under Restart, right-aligned */
+#thirds{display:inline-flex;flex:none}#randsw{margin-left:8px;flex:none}#thirds .chip{border-radius:0;margin-left:-1px}#thirds .chip:first-child{border-radius:999px 0 0 999px;margin-left:0}#thirds .chip:last-child{border-radius:0 999px 999px 0}   /* 1 | 2 | 3: thirds of the selected sets */
+#notesw{margin-left:4px;flex:none}#restart{margin-left:auto;flex:none}   /* far right of the first line, as before */
 </style>
 <style>*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -111,7 +114,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
     <div class="bar"><span id="pos">Question 1 of 0</span><span>Score <b id="score">0/0 (0%)</b></span></div>
     <div class="track"><div class="fill" id="fill"></div></div>
   </div>
-  <div class="chiprow"><div class="chips" id="sets" role="group" aria-label="Question sets"></div><button class="chip" id="restart" title="Start the selection again from question 1">Restart</button></div>
+  <div class="chiprow"><div class="chips" id="sets" role="group" aria-label="Question sets"></div><button class="chip" id="restart" title="Start the selection again from question 1">Restart</button><div class="ctl"><span id="thirds" role="group" aria-label="Thirds of the question set"></span><button class="chip sw two" id="randsw" aria-pressed="false" title="Questions in random order (off: book order)"><span class="trk"></span>Random</button><button class="chip sw two" id="notesw" aria-pressed="false" title="Always show the note (off: only after answering)"><span class="trk"></span>Notes</button></div></div>
 </div>
 <script src="chapter-review-data.js"></script>
 <script src="select-data.js"></script>
@@ -127,8 +130,8 @@ const starDeck=()=>ALLQ.filter(q=>stars[key(q)]);
 function refreshStar(){const s=$("star"); if(!s||!deck[i]) return; const on=!!stars[key(deck[i])]; s.setAttribute("aria-pressed",String(on)); s.textContent=on?"★":"☆"; s.title=on?"Remove from Remember":"Remember this question"}
 function toggleStar(q){const k=key(q); if(stars[k]) delete stars[k]; else stars[k]={q:q.q,answer:q.a.join(" / "),starredAt:new Date().toISOString()};
   try{localStorage.setItem(STAR,JSON.stringify(stars))}catch(e){} refreshStar(); chips()}
-const SETS=[{k:"rb",name:"Red | Black",q:RB},{k:"cs",name:"Cit | Grn | Stn | Trop",q:CS},{k:"nt",name:"Other notes",q:NT}], PREF="wset2-selectmat-sets";
-let on=new Set(SETS.map(s=>s.k)); try{const v=JSON.parse(localStorage.getItem(PREF)); if(Array.isArray(v)) on=new Set(v)}catch(e){}
+const SETS=[{k:"rb",name:"Red | Black",q:RB},{k:"cs",name:"Cit | Grn | Stn | Trop",q:CS},{k:"nb",name:"Other (Black)",q:NB},{k:"nw",name:"Other (White)",q:NW}], PREF="wset2-selectmat-sets";
+let on=new Set(SETS.map(s=>s.k)); try{const v=JSON.parse(localStorage.getItem(PREF)); if(Array.isArray(v)) on=new Set(v.flatMap(k=>k==="nt"?["nb","nw"]:[k]))}catch(e){}  // old "nt" (Other notes) = both
 function chips(){const box=$("sets"); box.replaceChildren(...SETS.map(s=>{const b=document.createElement("button"); b.className="chip"; b.textContent=s.name; b.setAttribute("aria-pressed",!starMode&&on.has(s.k)); b.onclick=()=>{if(starMode){starMode=false;on=new Set([s.k])} else on.has(s.k)?on.delete(s.k):on.add(s.k); try{localStorage.setItem(PREF,JSON.stringify([...on]))}catch(e){} chips(); start()}; return b}));
   const n=starDeck().length, b=document.createElement("button"); b.className="chip miss"; b.textContent="★ ("+n+")"; b.title="Questions you starred";
   b.disabled=!n&&!starMode; b.setAttribute("aria-pressed",String(starMode)); b.onclick=()=>{starMode=true;chips();start()}; box.appendChild(b)}
@@ -138,11 +141,18 @@ const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(M
 function stats(){const n=deck.length;$("pos").textContent=`Question ${Math.min(i+1,n)} of ${n}`;$("score").textContent=`${right}/${answered} (${answered?Math.round(right/answered*100):0}%)`;$("fill").style.width=(n?answered/n*100:0)+"%"}
 // Book order, not shuffled (user): by chapter; within a chapter, the Signatures order (black grapes, then white).
 const book=a=>a.slice().sort((x,y)=>x.c-y.c);
-function start(list){deck=book(list||(starMode?starDeck():SETS.filter(s=>on.has(s.k)).flatMap(s=>s.q)));i=0;right=0;answered=0;missed=[];show()}
+// Thirds (1 | 2 | 3): independent on/off, all on by default, the last one on can't be turned off; cut the selected sets' deck (book order) into thirds. Not applied to ★ or Retry missed. Remembered as wset2-selectmat-thirds.
+let thirds=new Set([0,1,2]); try{const v=JSON.parse(localStorage.getItem("wset2-selectmat-thirds")); if(Array.isArray(v)&&v.length) thirds=new Set(v)}catch(e){}
+const third=a=>{const n=a.length; return thirds.size===3?a:a.filter((q,k)=>thirds.has(Math.min(2,Math.floor(k*3/n))))};
+function drawThirds(){const box=$("thirds"); box.replaceChildren(...[0,1,2].map(t=>{const b=document.createElement("button"); b.className="chip"; b.textContent=t+1; b.title=["First","Second","Third"][t]+" third"; b.setAttribute("aria-pressed",!starMode&&thirds.has(t)); b.disabled=starMode; b.onclick=()=>{if(thirds.has(t)){if(thirds.size===1) return; thirds.delete(t)} else thirds.add(t); try{localStorage.setItem("wset2-selectmat-thirds",JSON.stringify([...thirds]))}catch(e){} drawThirds(); start()}; return b}))}
+// Random switch: on = the deck (after thirds, which follow book order) is shuffled; also ★ and Retry missed. Remembered as wset2-selectmat-random.
+let randOn=false; try{randOn=localStorage.getItem("wset2-selectmat-random")==="1"}catch(e){}
+const order=a=>{if(!randOn) return a; a=a.slice(); for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1)); [a[k],a[j]]=[a[j],a[k]]} return a};
+function start(list){drawThirds(); deck=order(list?book(list):starMode?book(starDeck()):third(book(SETS.filter(s=>on.has(s.k)).flatMap(s=>s.q))));i=0;right=0;answered=0;missed=[];show()}
 function show(){
   stats(); if(!deck.length){$("card").className="card end"; $("card").innerHTML=`${starMode?'<div class="tag">Nothing starred</div><p class="sub">Tap ☆ on any question to remember it.</p>':'<div class="tag">Nothing selected</div><p class="sub">Turn on a question set below.</p>'}`; return}
   if(i>=deck.length) return end();
-  const q=deck[i], card=$("card"); deal4(q); card.className="card";
+  const q=deck[i], card=$("card"); deal4(q); card.className="card"; delete card.dataset.done;
   card.innerHTML=`<div class="top"><div class="tag"></div><button class="star" id="star" aria-pressed="false" aria-label="Remember">☆</button></div><p class="q"></p>${q.multi?'<p class="hint">Select all that apply.</p>':""}<div class="opts"></div><div class="foot"><span class="verdict" aria-live="polite"></span><button class="btn" id="next" ${q.multi?"":"hidden"}>Submit</button></div><p class="xnote" hidden></p>`;
   card.querySelector(".tag").textContent=`Chapter ${q.c} · ${CH[q.c]}`;
   card.querySelector(".q").textContent=q.q;
@@ -151,15 +161,19 @@ function show(){
   q.o.forEach((o,n)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="k">${"ABCDEFGHIJKL"[n]}</span><span></span><span class="tick"></span>`;b.children[1].textContent=o;
     if(q.multi){b.setAttribute("aria-pressed","false");b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")} else b.onclick=()=>pick([n],box,q);
     box.appendChild(b)});
+  note(q);
   if(q.multi) $("next").onclick=()=>pick([...box.children].flatMap((b,k)=>b.getAttribute("aria-pressed")==="true"?[k]:[]),box,q);
 }
+// Notes switch: on = the note shows as soon as the card does; off = only after answering. Remembered as wset2-selectmat-notes.
+let noteOn=false; try{noteOn=localStorage.getItem("wset2-selectmat-notes")==="1"}catch(e){}
+function note(q){const c=$("card"), x=c&&c.querySelector(".xnote"); if(!x||!q) return; x.replaceChildren(...q.x.flatMap((l,k)=>k?[document.createElement("br"),l]:[l]),...(q.r?[document.createElement("hr"),q.r]:[])); x.hidden=!(noteOn||c.dataset.done)}
 function pick(sel,box,q){
   const isA=k=>q.a.includes(q.o[k]), ok=q.o.every((o,k)=>isA(k)===sel.includes(k)); answered++; if(ok) right++; else missed.push(q);
   [...box.children].forEach((el,k)=>{el.disabled=true;const t=el.querySelector(".tick"),s=sel.includes(k);
     if(isA(k)){el.classList.add(s?"right":"missed");t.textContent=s?"✓":(q.multi?"missed":"answer")}
     else if(s){el.classList.add("wrong");t.textContent="✗"} else el.classList.add("dim")});
   const v=$("card").querySelector(".verdict"); v.textContent=ok?"Correct":"Incorrect"; v.className="verdict "+(ok?"g":"b");
-  const x=$("card").querySelector(".xnote"); x.replaceChildren(...q.x.flatMap((l,k)=>k?[document.createElement("br"),l]:[l]),...(q.r?[document.createElement("hr"),q.r]:[])); x.hidden=false;
+  $("card").dataset.done="1"; note(q);
   const nx=$("next"); nx.hidden=false; nx.textContent=i===deck.length-1?"See results":"Next"; nx.onclick=()=>{i++;show()}; nx.focus({preventScroll:true});
   stats();
 }
@@ -171,6 +185,8 @@ function end(){
   const r=document.createElement("button");r.className="btn ghost";r.textContent="Start over";r.onclick=()=>start();row.appendChild(r);
 }
 $("restart").onclick=()=>start();
+{const w=$("randsw"); w.setAttribute("aria-pressed",randOn); w.onclick=()=>{randOn=!randOn; w.setAttribute("aria-pressed",randOn); try{localStorage.setItem("wset2-selectmat-random",randOn?"1":"0")}catch(e){} start()}}
+{const w=$("notesw"); w.setAttribute("aria-pressed",noteOn); w.onclick=()=>{noteOn=!noteOn; w.setAttribute("aria-pressed",noteOn); try{localStorage.setItem("wset2-selectmat-notes",noteOn?"1":"0")}catch(e){} note(deck[i])}}
 chips(); start();
 </script>
 

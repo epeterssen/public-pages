@@ -87,8 +87,10 @@ const NQ=[[6,"Pinot Noir",["None"],[]],
 [23,"Sangiovese",["Herbal"],["Herbal (dried herbs)"]],
 [23,"Montepulciano",["None"],[]]];
 const NT=NQ.map(q=>({c:q[0],tag:"Other notes",q:`${q[1]}?`,id:"notes|"+q[1]+"?",o:NOPTS,pool:1,a:q[2],multi:1,x:q[3].length?q[3]:["None beyond fruit."],r:VX(q[1])}));
+// Other notes split by grape colour (black = the Red | Black grapes) for the Other (Black) / Other (White) chips.
+const NB=NT.filter(q=>SQ.some(r=>r[1]+"?"===q.q)), NW=NT.filter(q=>!NB.includes(q));
 // Every Select question; star key "s"+hash("selmat|"+(q.id||q.q)) (id keeps the same grape in two sets apart).
 const SMALL=[...RB,...CS,...NT];
-// Other notes: 4 options per showing: the right groups, None (if room; left off about 1 in 3), random wrong groups; in NOPTS order. Called by Select and Remember before each card.
+// Other notes: 4 options per showing: the right groups, None (only with 1–2 right; left off about 1 in 3), random wrong groups; in NOPTS order. Called by Select and Remember before each card.
 const deal4=q=>{if(!q.pool) return; const w=NOPTS.filter(o=>!q.a.includes(o)&&o!=="None").sort(()=>Math.random()-.5), pick=[...q.a];
-  if(!pick.includes("None")&&pick.length<4&&Math.random()<.65) pick.push("None"); pick.push(...w.slice(0,4-pick.length)); q.o=NOPTS.filter(o=>pick.includes(o))};
+  if(!pick.includes("None")&&pick.length<3&&Math.random()<.65) pick.push("None"); /* not with 3+ right: None would be the one wrong option and give the answer away */ pick.push(...w.slice(0,4-pick.length)); q.o=NOPTS.filter(o=>pick.includes(o))};
