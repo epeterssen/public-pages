@@ -98,10 +98,10 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .chip.sw:not([data-k="all"]) .trk{background:var(--muted)}
 @media (prefers-reduced-motion: reduce){.fill{transition:none}.chip.sw .trk,.chip.sw .trk::after{transition:none}}
 .chiprow{margin-top:0;align-items:flex-start;flex-wrap:wrap;row-gap:6px}   /* set chips first; the 1 | 2 | 3, Random, Notes, Restart group drops to its own line when it doesn’t fit */
-.ctl{flex:1 0 100%;display:flex;justify-content:flex-end;align-items:center;gap:4px}   /* 1 | 2 | 3, Random, Notes: own line under Restart, right-aligned */
+.ctl{flex:1 0 100%;display:flex;justify-content:flex-start;align-items:center;gap:4px}   /* Side by side, Random, Notes: own line under the chips, left-aligned (user) */
 #thirds{display:inline-flex;flex:none}#randsw{margin-left:8px;flex:none}#thirds .chip{border-radius:0;margin-left:-1px}#thirds .chip:first-child{border-radius:999px 0 0 999px;margin-left:0}#thirds .chip:last-child{border-radius:0 999px 999px 0}   /* 1 | 2 | 3: thirds of the selected sets */
 #notesw,#sbssw{margin-left:4px;flex:none}
-.ctl{flex-wrap:wrap-reverse;row-gap:6px}.ctl .sws{display:flex;align-items:center;gap:4px;margin-left:auto}   /* 1 | 2 | 3 at the far left, the switches at the far right; when they don’t fit (iPhone), wrap-reverse folds 1 | 2 | 3 to the line below (user) */
+.ctl .sws{display:flex;align-items:center;gap:4px}.ctl #sbssw{margin-left:0}#sets #thirds{margin-left:4px}   /* 1 | 2 | 3 follows the set chips (★ chip removed, user) */
 @media (max-width:600px){.wrap{padding-bottom:12px}}   /* phones: less bottom padding, so the extra line doesn’t make the page taller */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.cols .opt{padding:10px 10px;gap:8px}   /* Side by side: fruit left, other notes right */
 .colh{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 -2px}
@@ -122,7 +122,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
     <div class="bar"><span id="pos">Question 1 of 0</span><span>Score <b id="score">0/0 (0%)</b></span></div>
     <div class="track"><div class="fill" id="fill"></div></div>
   </div>
-  <div class="chiprow"><div class="chips" id="sets" role="group" aria-label="Question sets"></div><button class="chip" id="restart" title="Start the selection again from question 1">Restart</button><div class="ctl"><span id="thirds" role="group" aria-label="Thirds of the question set"></span><span class="sws"><button class="chip sw two" id="sbssw" aria-pressed="false" title="Fruit and other notes for the grape side by side, one card per grape"><span class="trk"></span>Side by side</button><button class="chip sw two" id="randsw" aria-pressed="false" title="Questions in random order (off: book order)"><span class="trk"></span>Random</button><button class="chip sw two" id="notesw" aria-pressed="false" title="Always show the note (off: only after answering)"><span class="trk"></span>Notes</button></span></div></div>
+  <div class="chiprow"><div class="chips" id="sets" role="group" aria-label="Question sets"></div><button class="chip" id="restart" title="Start the selection again from question 1">Restart</button><span id="thirds" role="group" aria-label="Thirds of the question set"></span><div class="ctl"><span class="sws"><button class="chip sw two" id="sbssw" aria-pressed="false" title="Fruit and other notes for the grape side by side, one card per grape"><span class="trk"></span>Side by side</button><button class="chip sw two" id="randsw" aria-pressed="false" title="Questions in random order (off: book order)"><span class="trk"></span>Random</button><button class="chip sw two" id="notesw" aria-pressed="false" title="Always show the note (off: only after answering)"><span class="trk"></span>Notes</button></span></div></div>
 </div>
 <script src="chapter-review-data.js"></script>
 <script src="select-data.js"></script>
@@ -141,9 +141,8 @@ function toggleStar(q){const ps=partsOf(q), all=ps.every(p=>stars[key(p)]); ps.f
   try{localStorage.setItem(STAR,JSON.stringify(stars))}catch(e){} refreshStar(); chips()}
 const SETS=[{k:"rb",name:"Red | Black",q:RB},{k:"cs",name:"Cit | Grn | Stn | Trop",q:CS},{k:"nb",name:"Other (Black)",q:NB},{k:"nw",name:"Other (White)",q:NW}], PREF="wset2-selectmat-sets";
 let on=new Set(SETS.map(s=>s.k)); try{const v=JSON.parse(localStorage.getItem(PREF)); if(Array.isArray(v)) on=new Set(v.flatMap(k=>k==="nt"?["nb","nw"]:[k]))}catch(e){}  // old "nt" (Other notes) = both
-function chips(){const box=$("sets"); box.replaceChildren(...SETS.map(s=>{const b=document.createElement("button"); b.className="chip"; b.textContent=s.name; b.setAttribute("aria-pressed",!starMode&&on.has(s.k)); b.onclick=()=>{if(starMode){starMode=false;on=new Set([s.k])} else on.has(s.k)?on.delete(s.k):on.add(s.k); try{localStorage.setItem(PREF,JSON.stringify([...on]))}catch(e){} chips(); start()}; return b}));
-  const n=starDeck().length, b=document.createElement("button"); b.className="chip miss"; b.textContent="★ ("+n+")"; b.title="Questions you starred";
-  b.disabled=!n&&!starMode; b.setAttribute("aria-pressed",String(starMode)); b.onclick=()=>{starMode=true;chips();start()}; box.appendChild(b)}
+function chips(){const box=$("sets"), th=$("thirds"); box.replaceChildren(...SETS.map(s=>{const b=document.createElement("button"); b.className="chip"; b.textContent=s.name; b.setAttribute("aria-pressed",!starMode&&on.has(s.k)); b.onclick=()=>{if(starMode){starMode=false;on=new Set([s.k])} else on.has(s.k)?on.delete(s.k):on.add(s.k); try{localStorage.setItem(PREF,JSON.stringify([...on]))}catch(e){} chips(); start()}; return b}));
+  box.appendChild(th)}   // no ★ chip on this page (user, 2026-12-30): stars still go to Remember; 1 | 2 | 3 sits after the set chips
 const $=id=>document.getElementById(id);
 let deck=[],i=0,right=0,answered=0,missed=[];
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
