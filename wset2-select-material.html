@@ -64,6 +64,8 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .opt.wrong .k,.opt.wrong .tick{color:var(--bad)}
 .opt.dim{opacity:.5}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.foot.an{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}.foot.an>div{display:flex;align-items:center;gap:10px;min-width:0}.foot.an .fl{justify-content:space-between}.foot.an .fr #next{margin-left:auto;width:calc(50% - 5px);min-width:0;flex:none;padding-left:6px;padding-right:6px}   /* fruit cards: verdict, then a half-width All/None at the right of each column's cell (Fruit, and Other side by side), then Submit */
+.opt.alln{width:calc(50% - 5px);flex:none;padding:0 10px;align-self:stretch;align-items:center;justify-content:center;font-weight:500;color:var(--muted);border-style:dashed}
 .verdict{font-weight:600;font-size:.95rem}
 .verdict.g{color:var(--good)} .verdict.b{color:var(--bad)}
 .btn{border:none;background:var(--accent);color:var(--surface);border-radius:10px;padding:11px 18px;font:600 .95rem var(--body);cursor:pointer}
@@ -162,16 +164,21 @@ function show(){
   stats(); if(!deck.length){$("card").className="card end"; $("card").innerHTML=`${starMode?'<div class="tag">Nothing starred</div><p class="sub">Tap ☆ on any question to remember it.</p>':'<div class="tag">Nothing selected</div><p class="sub">Turn on a question set below.</p>'}`; return}
   if(i>=deck.length) return end();
   const q=deck[i], card=$("card"); partsOf(q).forEach(deal4); card.className="card"; delete card.dataset.done;
-  card.innerHTML=`<div class="top"><div class="tag"></div><button class="star" id="star" aria-pressed="false" aria-label="Remember">☆</button></div><p class="q"></p>${q.multi?'<p class="hint">Select all that apply.</p>':""}${q.parts?'<div class="cols">'+q.parts.map((p,n)=>'<div class="opts"><p class="colh">'+(n?'Other':'Fruit')+'</p></div>').join("")+'</div>':'<div class="opts"></div>'}<div class="foot"><span class="verdict" aria-live="polite"></span><button class="btn" id="next" ${q.multi?"":"hidden"}>Submit</button></div><p class="xnote" hidden></p>`;
+  card.innerHTML=`<div class="top"><div class="tag"></div><button class="star" id="star" aria-pressed="false" aria-label="Remember">☆</button></div><p class="q"></p>${q.multi?'<p class="hint">Select all that apply.</p>':""}${q.parts?'<div class="cols">'+q.parts.map((p,n)=>'<div class="opts"><p class="colh">'+(n?'Other':'Fruit')+'</p></div>').join("")+'</div>':'<div class="opts"></div>'}${partsOf(q).some(p=>p.fruit)?'<div class="foot an"><div class="fl"><span class="verdict" aria-live="polite"></span><button class="opt alln" title="Select all or none of the options above">All</button></div><div class="fr">'+(q.parts?'<button class="opt alln" title="Select all or none of the options above">All</button>':'')+'<button class="btn" id="next">Submit</button></div></div>':`<div class="foot"><span class="verdict" aria-live="polite"></span><button class="btn" id="next" ${q.multi?"":"hidden"}>Submit</button></div>`}<p class="xnote" hidden></p>`;
   card.querySelector(".tag").textContent=`Chapter ${q.c} · ${CH[q.c]}`;
   card.querySelector(".q").textContent=q.q;
   $("star").onclick=()=>toggleStar(q); refreshStar();
-  if(q.parts){const boxes=[...card.querySelectorAll(".opts")]; q.parts.forEach((p,n)=>opts(p,boxes[n])); note(q);
+  if(q.parts){const boxes=[...card.querySelectorAll(".opts")]; q.parts.forEach((p,n)=>opts(p,boxes[n])); note(q); const ab=card.querySelectorAll(".alln"); boxes.forEach((b,n)=>allNone(b,ab[n])); gate(card);
     $("next").onclick=()=>{const ok=q.parts.map((p,n)=>mark(p,boxes[n],[...boxes[n].querySelectorAll(".opt")].flatMap((b,k)=>b.getAttribute("aria-pressed")==="true"?[k]:[]))).every(Boolean); done(q,ok)}; return}
-  const box=card.querySelector(".opts"); opts(q,box);
+  const box=card.querySelector(".opts"); opts(q,box); if(q.fruit) allNone(box,card.querySelector(".alln")); if(q.multi) gate(card);
   note(q);
   if(q.multi) $("next").onclick=()=>pick([...box.children].flatMap((b,k)=>b.getAttribute("aria-pressed")==="true"?[k]:[]),box,q);
 }
+// Submit stays disabled until every column has a ticked option (user); re-checked on any click in the card until answered.
+function gate(card){const f=()=>{if(card.dataset.done) return; const nx=$("next"); if(nx) nx.disabled=![...card.querySelectorAll(".opts")].every(b=>b.querySelector('.opt[aria-pressed="true"]'))}; card.onclick=f; f()}
+// All/None (fruit cards): selects every fruit option above it, or clears them when all are on; label follows the tiles.
+function allNone(box,b){if(!b||!box) return; const ts=()=>[...box.querySelectorAll(".opt")], lab=()=>{b.textContent=ts().every(t=>t.getAttribute("aria-pressed")==="true")?"None":"All"};
+  b.onclick=()=>{const v=b.textContent==="All"; ts().forEach(t=>t.setAttribute("aria-pressed",String(v))); lab()}; box.addEventListener("click",lab)}
 function opts(q,box){
   q.o.forEach((o,n)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="k">${"ABCDEFGHIJKL"[n]}</span><span></span><span class="tick"></span>`;b.children[1].textContent=o;
     if(q.multi){b.setAttribute("aria-pressed","false");b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")} else b.onclick=()=>pick([n],box,q);
@@ -188,10 +195,11 @@ function mark(q,box,sel){
     else if(s){el.classList.add("wrong");t.textContent="✗"} else el.classList.add("dim")});
   return ok}
 function done(q,ok){
+  $("card").querySelectorAll(".alln").forEach(b=>b.disabled=true);
   answered++; if(ok) right++; else missed.push(q);
   const v=$("card").querySelector(".verdict"); v.textContent=ok?"Correct":"Incorrect"; v.className="verdict "+(ok?"g":"b");
   $("card").dataset.done="1"; note(q);
-  const nx=$("next"); nx.hidden=false; nx.textContent=i===deck.length-1?"See results":"Next"; nx.onclick=()=>{i++;show()}; nx.focus({preventScroll:true});
+  const nx=$("next"); nx.hidden=false; nx.disabled=false; nx.textContent=i===deck.length-1?"See results":"Next"; nx.onclick=()=>{i++;show()}; nx.focus({preventScroll:true});
   stats();
 }
 function end(){

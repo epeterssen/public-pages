@@ -47,12 +47,12 @@ const WQ=[[8,"Riesling",["Citrus fruit","Green fruit","Stone fruit","Tropical fr
 ["Citrus fruit (lemon)","Green fruit (apple, pear)"]],
 [21,"Fiano",["Stone fruit","Tropical fruit"],
 ["Stone fruit (peach)","Tropical fruit (melon, mango)"]]];
-const OPTS=["Red fruit","Black fruit","Neither"];
+const OPTS=["Red fruit","Black fruit"];   // "Neither" dropped 2026-12-30 (no grape is neither; the page’s All/None button sits in its place)
 // Regions line for the note: the By Variety note for the grape (QV in select-data.js, which must load first).
 const VX=n=>{const v=(typeof QV!=="undefined"?QV:[]).find(q=>q.q===({"Grenache":"Grenache/Garnacha","Pinot Grigio/Gris":"Pinot Gris/Pinot Grigio"}[n]||n)); if(!v)return ""; const M={}; (typeof QR!=="undefined"?QR:[]).forEach(r=>{if(r.m)M[r.q]=r.m.split(" – ")[0]}); const i=v.x.indexOf(": "); return v.x.slice(0,i+2)+v.x.slice(i+2).replace(/.$/,"").split(", ").map(n=>M[n]?n+" ("+M[n]+")":n).join(", ")+"."};
 // Every question as {c, tag, q, o:options, a:[right], multi, x:note lines, r:regions line (shown under a rule)}.
-const RB=SQ.map(q=>({c:q[0],tag:"Black grapes",q:`${q[1]}?`,o:OPTS,a:q[2]==="Both"?["Red fruit","Black fruit"]:[q[2]],multi:1,x:q[3],r:VX(q[1])}));
-const CS=WQ.map(q=>({c:q[0],tag:"White grapes",q:`${q[1]}?`,o:["Citrus fruit","Green fruit","Stone fruit","Tropical fruit"],a:q[2],multi:1,x:q[3],r:VX(q[1])}));
+const RB=SQ.map(q=>({c:q[0],tag:"Black grapes",q:`${q[1]}?`,o:OPTS,a:q[2]==="Both"?["Red fruit","Black fruit"]:[q[2]],multi:1,fruit:1,x:q[3],r:VX(q[1])}));
+const CS=WQ.map(q=>({c:q[0],tag:"White grapes",q:`${q[1]}?`,o:["Citrus fruit","Green fruit","Stone fruit","Tropical fruit"],a:q[2],multi:1,fruit:1,x:q[3],r:VX(q[1])}));
 // Other notes (every grape in Signatures): [chapter, grape, [right groups], note lines]; everything but red/black/citrus/green/stone/tropical fruit,
 // structure and process lines. A grape with none has the answer None. Multi-answer.
 const NOPTS=["Dried fruit","Floral","Herbaceous","Herbal","Spice","MLC","Lees","Oak","Bottle age / Tertiary","Other","None"];
