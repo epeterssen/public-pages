@@ -101,6 +101,8 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 .ctl{flex:1 0 100%;display:flex;justify-content:flex-end;align-items:center;gap:4px}   /* 1 | 2 | 3, Random, Notes: own line under Restart, right-aligned */
 #thirds{display:inline-flex;flex:none}#randsw{margin-left:8px;flex:none}#thirds .chip{border-radius:0;margin-left:-1px}#thirds .chip:first-child{border-radius:999px 0 0 999px;margin-left:0}#thirds .chip:last-child{border-radius:0 999px 999px 0}   /* 1 | 2 | 3: thirds of the selected sets */
 #notesw,#sbssw{margin-left:4px;flex:none}
+.ctl{flex-wrap:wrap-reverse;row-gap:6px}.ctl .sws{display:flex;align-items:center;gap:4px;margin-left:auto}   /* 1 | 2 | 3 at the far left, the switches at the far right; when they don’t fit (iPhone), wrap-reverse folds 1 | 2 | 3 to the line below (user) */
+@media (max-width:600px){.wrap{padding-bottom:12px}}   /* phones: less bottom padding, so the extra line doesn’t make the page taller */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.cols .opt{padding:10px 10px;gap:8px}   /* Side by side: fruit left, other notes right */
 .colh{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 -2px}
 #restart{margin-left:auto;flex:none}   /* far right of the first line, as before */
@@ -120,7 +122,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
     <div class="bar"><span id="pos">Question 1 of 0</span><span>Score <b id="score">0/0 (0%)</b></span></div>
     <div class="track"><div class="fill" id="fill"></div></div>
   </div>
-  <div class="chiprow"><div class="chips" id="sets" role="group" aria-label="Question sets"></div><button class="chip" id="restart" title="Start the selection again from question 1">Restart</button><div class="ctl"><span id="thirds" role="group" aria-label="Thirds of the question set"></span><button class="chip sw two" id="sbssw" aria-pressed="false" title="Fruit and other notes for the grape side by side, one card per grape"><span class="trk"></span>Side by side</button><button class="chip sw two" id="randsw" aria-pressed="false" title="Questions in random order (off: book order)"><span class="trk"></span>Random</button><button class="chip sw two" id="notesw" aria-pressed="false" title="Always show the note (off: only after answering)"><span class="trk"></span>Notes</button></div></div>
+  <div class="chiprow"><div class="chips" id="sets" role="group" aria-label="Question sets"></div><button class="chip" id="restart" title="Start the selection again from question 1">Restart</button><div class="ctl"><span id="thirds" role="group" aria-label="Thirds of the question set"></span><span class="sws"><button class="chip sw two" id="sbssw" aria-pressed="false" title="Fruit and other notes for the grape side by side, one card per grape"><span class="trk"></span>Side by side</button><button class="chip sw two" id="randsw" aria-pressed="false" title="Questions in random order (off: book order)"><span class="trk"></span>Random</button><button class="chip sw two" id="notesw" aria-pressed="false" title="Always show the note (off: only after answering)"><span class="trk"></span>Notes</button></span></div></div>
 </div>
 <script src="chapter-review-data.js"></script>
 <script src="select-data.js"></script>
