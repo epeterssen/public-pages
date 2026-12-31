@@ -103,7 +103,11 @@ h1{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1;m
 #notesw,#sbssw{margin-left:4px;flex:none}
 .ctl .sws{display:flex;align-items:center;gap:4px}.ctl #sbssw{margin-left:0}#sets #thirds{margin-left:4px}#sets{flex:1 1 100%;min-width:0}   /* Restart is the last chip in this row, pushed right (margin-left:auto), so it wraps with the chips on the iPhone (user) */   /* 1 | 2 | 3 follows the set chips (★ chip removed, user) */
 @media (max-width:600px){.wrap{padding-bottom:12px}}   /* phones: less bottom padding, so the extra line doesn’t make the page taller */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.cols .opt{padding:10px 10px;gap:8px}   /* Side by side: fruit left, other notes right */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}.cols .opt{padding:10px 10px;gap:8px}   /* Side by side: fruit left, other notes right */
+/* No button text wraps (user, iPhone): too long = cut with … ; full text in the tooltip */
+.opts,.opt,.foot.an>div{min-width:0}.opt>span:nth-child(2){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn,.chip,.opt.alln,.verdict{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.opt.alln{display:block;text-align:center;line-height:39px}.foot.an .fr #next{text-overflow:ellipsis}
 .colh{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 -2px}
 #restart{margin-left:auto;flex:none}   /* far right of the first line, as before */
 </style>
@@ -181,7 +185,7 @@ function gate(card){const f=()=>{if(card.dataset.done) return; const nx=$("next"
 function allNone(box,b){if(!b||!box) return; const ts=()=>[...box.querySelectorAll(".opt")], lab=()=>{b.textContent=ts().every(t=>t.getAttribute("aria-pressed")==="true")?"None":"All"};
   b.onclick=()=>{const v=b.textContent==="All"; ts().forEach(t=>t.setAttribute("aria-pressed",String(v))); lab()}; box.addEventListener("click",lab)}
 function opts(q,box){
-  q.o.forEach((o,n)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="k">${"ABCDEFGHIJKL"[n]}</span><span></span><span class="tick"></span>`;b.children[1].textContent=o;
+  q.o.forEach((o,n)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<span class="k">${"ABCDEFGHIJKL"[n]}</span><span></span><span class="tick"></span>`;b.children[1].textContent=o;b.title=o;
     if(q.multi){b.setAttribute("aria-pressed","false");b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")} else b.onclick=()=>pick([n],box,q);
     box.appendChild(b)});
 }
